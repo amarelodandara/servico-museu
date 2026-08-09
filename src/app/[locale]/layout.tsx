@@ -6,7 +6,6 @@ import { Agentation } from "agentation";
 import { routing } from "@/i18n/routing";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Footer } from "@/components/footer";
 import { ColorPanel } from "@/components/color-panel";
 import "../globals.css";
 
@@ -116,7 +115,6 @@ export default async function LocaleLayout({
             </nav>
 
             {children}
-            <Footer />
           </div>
         </NextIntlClientProvider>
         {process.env.NODE_ENV === "development" && (

@@ -94,7 +94,7 @@ const BUTTONS_IN_USE: {
     variant: "secondary",
   },
   {
-    source: "[...rest]/page.tsx — 404 back home",
+    source: "not-found-content.tsx — 404 back home",
     label: "Voltar para a pesquisa",
     variant: "secondary",
   },

@@ -176,6 +176,7 @@
     "copied": "Link copied!"
   },
   "NotFound": {
+    "eyebrow": "this page doesn't exist",
     "message": "oops, <x></x> is not the theme of our research",
     "backHome": "Back to the research"
   },

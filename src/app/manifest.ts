@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "A serviço do museu",
-    short_name: "Serviço do museu",
+    name: "Uma Pesquisa a Serviço dos Museus",
+    short_name: "TCC: A Serviço do Museu",
     description:
-      "Diretrizes de experiência para a instituição museo-educativa — uma pesquisa de design explicada de forma amigável.",
+      "Uma explicação amigável de uma pesquisa de Design de Serviços e Informação no campo da Museologia. ",
     start_url: "/",
     display: "standalone",
-    background_color: "#F2F6F7",
-    theme_color: "#F2F6F7",
+    background_color: "#f4f6f8",
+    theme_color: "#f4f6f8",
   };
 }
