@@ -31,9 +31,9 @@ const SETTLE = { stiffness: 55, damping: 22, mass: 1 };
  *
  * Colour, shape and the feel knobs come from the Paper builder and should be
  * edited there, then pasted back. Grain is a first-class uniform (`noise`),
- * not an overlay, so unlike `.photo-grain` it's part of the image rather
- * than a tile laid on top — which is why the frame's own film layer is
- * switched off.
+ * not an overlay, so unlike the contributor portraits' grain tile it's part
+ * of the image rather than a layer laid on top — which is why the frame's
+ * own film layer is switched off.
  *
  * The wave runs on its own and stops under the pointer. Nothing else
  * responds: the composition never pans or scales, so what the reader looks

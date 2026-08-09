@@ -118,7 +118,7 @@ export function BookCarousel({ books }: { books: BookEntry[] }) {
                   src={entry.cover}
                   alt={`${entry.title} — ${entry.author}`}
                   className="h-full w-auto rounded-md"
-                  style={{ boxShadow: "var(--shadow-float)" }}
+                  style={{ boxShadow: "var(--shadow-higher)" }}
                   loading="lazy"
                   draggable={false}
                 />
@@ -127,7 +127,7 @@ export function BookCarousel({ books }: { books: BookEntry[] }) {
                   className="flex h-full flex-col overflow-hidden rounded-md bg-[var(--fig-card)] text-neutral-900"
                   style={{
                     width: SLOT_HEIGHT * (2 / 3),
-                    boxShadow: "var(--shadow-float)",
+                    boxShadow: "var(--shadow-higher)",
                   }}
                 >
                   <div

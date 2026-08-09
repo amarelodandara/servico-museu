@@ -23,8 +23,8 @@ import { FIELD_AREA_CLASS, FIELD_CLASS } from "@/components/contact-form";
  *   (`0 0 0 1px rgb(0 0 0 / 0.08)`, doing the job a border would) plus a
  *   *soft, negative-spread* ambient layer underneath it
  *   (`0 8px 8px -8px rgb(0 0 0 / 0.16)`) for the actual lift. Adopted into
- *   `--shadow-raise`/`--shadow-raise-high` — every `button-raised` variant
- *   uses it now, at the input's radius (`rounded-lg`) instead of the old
+ *   `--shadow-high`/`--shadow-high-hover` — every raised variant (`RAISED_BASE`
+ *   in `ui/button.ts`) uses it now, at the input's radius (`rounded-lg`) instead of the old
  *   pill. "C" below pushes the same recipe further, as an input built the
  *   button/card way — still open.
  * - Type system is three families doing three jobs: an editorial serif

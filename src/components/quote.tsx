@@ -22,7 +22,7 @@ export function Quote({
   return (
     <blockquote
       id={id}
-      className="my-6 pl-8 text-2xl text-[var(--quote-ink)] [&>p]:text-2xl"
+      className="my-6 pl-8 text-2xl text-[var(--blue-700)] dark:text-[var(--blue-200)] [&>p]:text-2xl"
     >
       {children}
       {/* No em dash. The attribution sits on its own line in a smaller,

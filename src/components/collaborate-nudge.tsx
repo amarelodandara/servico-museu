@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { ScrollLink } from "@/components/scroll-link";
 import { buttonClass } from "@/components/ui/button";
+import { OVERLAY_POPOVER } from "@/components/ui/overlay";
 
 /** How long a reader stays before the invitation is offered. */
 const DELAY_MS = 60_000;
@@ -82,7 +83,7 @@ export function CollaborateNudge() {
         role="status"
         data-open={open}
         style={{ "--popover-origin": "top right" } as React.CSSProperties}
-        className="overlay-popover absolute top-4 right-0 z-20 w-72 rounded-2xl bg-[var(--background-end)] p-5 text-left shadow-[var(--shadow-float)]"
+        className={`${OVERLAY_POPOVER} absolute top-4 right-0 z-20 w-72 rounded-2xl bg-[var(--background-end)] p-5 text-left shadow-[var(--shadow-higher)]`}
       >
         <p className="text-lg tracking-tight text-balance">{t("title")}</p>
         <p className="font-lato mt-2 text-sm text-neutral-600 dark:text-neutral-400">
@@ -119,8 +120,7 @@ export function CollaborateNudge() {
         data-open={travelled}
         className={buttonClass({
           variant: "secondary",
-          className:
-            "overlay-popover fixed right-6 bottom-6 z-40 shadow-[var(--shadow-float)]",
+          className: `${OVERLAY_POPOVER} fixed right-6 bottom-6 z-40 shadow-[var(--shadow-higher)]`,
         })}
       >
         {t("backToTop")}

@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { Drawer } from "vaul";
+import { OVERLAY_POPOVER, OVERLAY_SCRIM } from "@/components/ui/overlay";
 import { OverlayPortal } from "@/components/ui/overlay-portal";
 import ptBR from "@/content/glossary.pt-BR.json";
 import en from "@/content/glossary.en.json";
@@ -127,7 +128,7 @@ export function GlossaryTerm({
             tabIndex={-1}
             aria-hidden={!open}
             data-open={open}
-            className="overlay-scrim fixed inset-0 z-40 cursor-default"
+            className={`${OVERLAY_SCRIM} fixed inset-0 z-40 cursor-default`}
             onClick={close}
           />
           <div
@@ -143,7 +144,7 @@ export function GlossaryTerm({
                 "--popover-origin": origin,
               } as CSSProperties
             }
-            className="overlay-popover absolute z-50 rounded-md border border-neutral-300 bg-[var(--background-start)] p-4 text-sm shadow-lg dark:border-neutral-700"
+            className={`${OVERLAY_POPOVER} absolute z-50 rounded-md border border-neutral-300 bg-[var(--background-start)] p-4 text-sm shadow-lg dark:border-neutral-700`}
           >
             <p className="mb-1 font-semibold">{entry.term}</p>
             <p className="text-neutral-600 dark:text-neutral-400">

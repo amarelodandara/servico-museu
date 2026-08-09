@@ -30,12 +30,8 @@ const GROUPS: Group[] = [
   },
   {
     title: "Accent",
-    blurb:
-      "The accent blue and the hairline blue the sidenote rules are drawn in.",
-    tokens: [
-      { name: "--accent", label: "Accent" },
-      { name: "--rule-blue", label: "Rule blue (sidenote lines)" },
-    ],
+    blurb: "The accent blue.",
+    tokens: [{ name: "--accent", label: "Accent" }],
   },
   {
     title: "Dataviz series",

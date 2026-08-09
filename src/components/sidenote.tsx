@@ -11,6 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { OVERLAY_SHEET } from "@/components/ui/overlay";
 import { OverlayPortal } from "@/components/ui/overlay-portal";
 
 type SidenoteRegistry = {
@@ -88,16 +89,6 @@ export function Sidenote({ children }: { children: ReactNode }) {
   const [highlighted, setHighlighted] = useState(false);
   const panelId = useId();
 
-  /* Gold in place of the default blue, on both the marker and its note at
-     once — the one CSS custom property swap `.sidenote-rule` needs to
-     follow along, since its border and wash are both keyed off these. */
-  const highlightVars = highlighted
-    ? ({
-        "--rule-blue": "var(--sidenote-highlight)",
-        "--sidenote-tint":
-          "color-mix(in oklab, var(--sidenote-highlight) 35%, transparent)",
-      } as React.CSSProperties)
-    : undefined;
   const markerColor = highlighted
     ? "text-[var(--sidenote-highlight)]"
     : "text-[var(--accent)]";
@@ -138,16 +129,15 @@ export function Sidenote({ children }: { children: ReactNode }) {
       </sup>
 
       {isDesktop ? (
-        <span
-          className="aside-float sidenote-desktop"
-          role="note"
-          style={highlightVars}
-        >
+        <span className="aside-float sidenote-desktop" role="note">
           {/* The rule rides on this inner box, not on the floated one: the
               float has to keep its percentage width for the margin-column
               geometry, while the line is supposed to measure the note's own
               text. See `.sidenote-rule` in globals.css. */}
-          <span className="sidenote-rule">
+          <span
+            className="sidenote-rule"
+            data-highlighted={highlighted || undefined}
+          >
             <span className={`mr-1 font-medium ${markerColor}`}>{number}.</span>
             {children}
           </span>
@@ -160,7 +150,7 @@ export function Sidenote({ children }: { children: ReactNode }) {
             aria-modal="true"
             aria-hidden={!open}
             data-open={open}
-            className="overlay-sheet fixed inset-x-0 bottom-0 z-50 max-h-[60vh] overflow-y-auto border-t border-neutral-300 bg-[var(--background-start)] p-4 shadow-[0_-4px_16px_rgba(0,0,0,0.15)] dark:border-neutral-700"
+            className={`${OVERLAY_SHEET} fixed inset-x-0 bottom-0 z-50 max-h-[60vh] overflow-y-auto border-t border-neutral-300 bg-[var(--background-start)] p-4 shadow-[0_-4px_16px_rgba(0,0,0,0.15)] dark:border-neutral-700`}
           >
             <div className="mx-auto flex max-w-2xl flex-col gap-3">
               <button
@@ -177,12 +167,8 @@ export function Sidenote({ children }: { children: ReactNode }) {
               {/* Same tint and same sans face as the desktop margin note —
                   one presentation switch, not two different notes. */}
               <p
-                className="font-lato rounded-sm p-3 text-sm text-neutral-700 dark:text-neutral-300"
-                style={{
-                  backgroundColor: highlighted
-                    ? "color-mix(in oklab, var(--sidenote-highlight) 35%, transparent)"
-                    : "var(--sidenote-tint)",
-                }}
+                className="sidenote-panel-tint font-lato rounded-sm p-3 text-sm text-neutral-700 dark:text-neutral-300"
+                data-highlighted={highlighted || undefined}
               >
                 <span className={`mr-1 font-medium ${markerColor}`}>
                   {number}.

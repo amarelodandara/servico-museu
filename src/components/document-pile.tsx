@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { buttonClass, INTERACTION } from "@/components/ui/button";
+import { OVERLAY_PANEL, OVERLAY_SCRIM } from "@/components/ui/overlay";
 import { OverlayPortal } from "@/components/ui/overlay-portal";
 
 export type PileDocument = {
@@ -186,7 +187,7 @@ export function DocumentPile({ documents }: { documents: PileDocument[] }) {
           aria-modal="true"
           aria-label={doc.alt}
           data-open={expanded}
-          className="overlay-scrim fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-black/80 p-4"
+          className={`${OVERLAY_SCRIM} fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-black/80 p-4`}
           onClick={() => setExpanded(false)}
         >
           {everExpanded && (
@@ -195,7 +196,7 @@ export function DocumentPile({ documents }: { documents: PileDocument[] }) {
               src={doc.src}
               alt={doc.alt}
               data-open={expanded}
-              className="overlay-panel max-h-[85vh] w-auto max-w-full rounded-sm bg-white object-contain"
+              className={`${OVERLAY_PANEL} max-h-[85vh] w-auto max-w-full rounded-sm bg-white object-contain`}
               onClick={(event) => event.stopPropagation()}
             />
           )}

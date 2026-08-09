@@ -91,10 +91,15 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
-          {/* Carries the page wash (see `.page-gradient` in globals.css); it
-              has to span the whole document, so it takes over the body's
-              flex column rather than sitting inside it. */}
-          <div className="page-gradient flex min-h-full flex-1 flex-col">
+          {/* Carries the page wash — it has to span the whole document, so
+              it takes over the body's flex column rather than sitting
+              inside it. */}
+          <div
+            className={
+              "flex min-h-full flex-1 flex-col bg-[var(--background-end)] bg-no-repeat " +
+              "bg-[linear-gradient(to_bottom,var(--background-start)_0,var(--background-end)_100vh)]"
+            }
+          >
             <nav className="flex items-center justify-end px-6 py-4">
               {/* Hairline between the two, at the same weight as the rest of
                   the page's rules. It's doing real work here: the language

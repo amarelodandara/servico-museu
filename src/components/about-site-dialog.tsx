@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { OVERLAY_PANEL, OVERLAY_SCRIM } from "@/components/ui/overlay";
 
 /**
  * Footer action: opens a two-column panel — the site's development note on
@@ -140,14 +141,14 @@ export function AboutSiteDialog() {
         aria-hidden={!open}
         data-open={open}
         onClick={() => setOpen(false)}
-        className="overlay-scrim fixed inset-0 z-40 cursor-default bg-neutral-900/20"
+        className={`${OVERLAY_SCRIM} fixed inset-0 z-40 cursor-default bg-neutral-900/20`}
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={t("aboutTitle")}
         data-open={open}
-        className="overlay-panel fixed inset-x-4 top-1/2 z-50 max-h-[80vh] -translate-y-1/2 overflow-y-auto rounded-lg border border-neutral-300 bg-[var(--background-start)] p-8 text-left shadow-[var(--shadow-float)] sm:inset-x-auto sm:left-1/2 sm:w-[min(48rem,calc(100vw-3rem))] sm:-translate-x-1/2 sm:p-10 dark:border-neutral-700"
+        className={`${OVERLAY_PANEL} fixed inset-x-4 top-1/2 z-50 max-h-[80vh] -translate-y-1/2 overflow-y-auto rounded-lg border border-neutral-300 bg-[var(--background-start)] p-8 text-left shadow-[var(--shadow-higher)] sm:inset-x-auto sm:left-1/2 sm:w-[min(48rem,calc(100vw-3rem))] sm:-translate-x-1/2 sm:p-10 dark:border-neutral-700`}
       >
         <div className="flex justify-end">
           <button

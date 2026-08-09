@@ -57,13 +57,16 @@ export function FramedArtwork({
       {children}
       {grain && (
         <div
-          className="photo-grain pointer-events-none absolute inset-0"
           aria-hidden="true"
+          className={
+            "pointer-events-none absolute inset-0 bg-[url(/ui/grain.png)] bg-repeat opacity-[0.16] mix-blend-overlay " +
+            "[image-rendering:pixelated]"
+          }
         />
       )}
       <div
         className="pointer-events-none absolute inset-0 rounded-sm"
-        style={{ boxShadow: "var(--shadow-inset-frame)" }}
+        style={{ boxShadow: "var(--shadow-below)" }}
         aria-hidden="true"
       />
     </div>

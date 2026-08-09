@@ -159,7 +159,11 @@ export function InstitutionCta() {
                 <ul
                   id={listId}
                   role="listbox"
-                  className="combobox-list absolute z-10 mt-1 w-full overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-float)] dark:bg-neutral-900"
+                  className={
+                    "absolute z-10 mt-1 w-full overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-higher)] dark:bg-neutral-900 " +
+                    "transition-[opacity,transform] duration-150 ease-out " +
+                    "starting:opacity-0 starting:-translate-y-1 motion-reduce:starting:translate-y-0"
+                  }
                 >
                   {matches.map((match, index) => (
                     <li key={match.item.name}>
@@ -207,8 +211,12 @@ export function InstitutionCta() {
           {selected && (
             <div className="mx-auto w-full max-w-md text-left lg:mx-0">
               <div
-                className="match-card rounded-sm border border-neutral-200 bg-white px-8 py-8 text-left dark:border-neutral-800 dark:bg-neutral-900"
-                style={{ boxShadow: "var(--shadow-raise)" }}
+                className={
+                  "rounded-sm border border-neutral-200 bg-white px-8 py-8 text-left dark:border-neutral-800 dark:bg-neutral-900 " +
+                  "transition-[opacity,transform] duration-[220ms] ease-out " +
+                  "starting:opacity-0 starting:scale-[0.97] motion-reduce:starting:scale-100"
+                }
+                style={{ boxShadow: "var(--shadow-high)" }}
               >
                 <p className="font-lato mt-1 mb-6 text-sm text-neutral-600 dark:text-neutral-400">
                   {t("matchIntro")}
