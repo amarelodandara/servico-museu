@@ -35,8 +35,13 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  // TODO(user): swap for the real production domain once it exists —
-  // OG/twitter image URLs resolve against this base.
+  /*
+   * OG and Twitter image URLs resolve against this base, and a crawler or a
+   * WhatsApp preview can't fetch anything from localhost — so this is set in
+   * Vercel (Production and Preview) rather than left to the fallback. The
+   * localhost fallback exists for `next dev` alone; `sitemap.ts` and
+   * `robots.ts` read the same variable.
+   */
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
