@@ -3,7 +3,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { Neuton, Lato, Inter, Newsreader } from "next/font/google";
 import { Agentation } from "agentation";
-import { routing } from "@/i18n/routing";
+import { LOCALE_SWITCHING_ENABLED, routing } from "@/i18n/routing";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ColorPanel } from "@/components/color-panel";
@@ -105,11 +105,15 @@ export default async function LocaleLayout({
                   switch lies flat on the surface and the lamp has no frame
                   of its own, so without it the pair reads as one control. */}
               <div className="flex items-center gap-3">
-                <LocaleSwitcher />
-                <span
-                  aria-hidden
-                  className="h-4 w-px bg-black/10 dark:bg-white/15"
-                />
+                {LOCALE_SWITCHING_ENABLED && (
+                  <>
+                    <LocaleSwitcher />
+                    <span
+                      aria-hidden
+                      className="h-4 w-px bg-black/10 dark:bg-white/15"
+                    />
+                  </>
+                )}
                 <ThemeToggle variant="bare" />
               </div>
             </nav>
