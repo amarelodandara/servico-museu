@@ -38,7 +38,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
   }
 
-  const to = process.env.CONTACT_TO_EMAIL ?? "nicolysantos51@gmail.com";
+  /*
+   * The fallbacks are the pair that actually works together, not two
+   * independent guesses: the shared `onboarding@resend.dev` sender is only
+   * allowed to deliver to the Resend account's own address, so defaulting
+   * `to` at anything else would 403 every message the moment
+   * CONTACT_TO_EMAIL went missing in production. Both move together once a
+   * domain is verified.
+   */
+  const to = process.env.CONTACT_TO_EMAIL ?? "nicolydndr@gmail.com";
   const from =
     process.env.CONTACT_FROM_EMAIL ?? "A serviço do museu <onboarding@resend.dev>";
 
