@@ -2,19 +2,20 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import uemgPhoto from "../../public/contributors/uemg.jpg";
 import nicolyPhoto from "../../public/contributors/nicoly-dandara.jpg";
+import leticiaPhoto from "../../public/contributors/leticia-franca.jpg";
 
 /*
- * Only Nicoly's portrait exists so far, so it stands in for all three
- * frames — swap each `portrait` as the real photographs come in. The
- * portraits carry an empty `alt` on purpose: while one photograph doubles
- * for three people, naming the sitter would be wrong on two of them, and
- * the name is right there in text underneath either way.
+ * Simone's portrait is still missing, so Nicoly's stands in for that frame
+ * — swap the `portrait` once the real photograph comes in. The portraits
+ * carry an empty `alt` on purpose: one of them still doubles for someone
+ * else, so naming the sitter would be wrong, and the name is right there
+ * in text underneath either way.
  */
 export const CONTRIBUTORS = [
   {
     name: "Letícia França",
     roleKey: "researcher" as const,
-    portrait: nicolyPhoto,
+    portrait: leticiaPhoto,
   },
   {
     name: "Nicoly Dandara",

@@ -3,7 +3,6 @@ import { SidenoteProvider } from "@/components/sidenote";
 import { Contributors } from "@/components/contributors";
 import { InstitutionCta } from "@/components/institution-cta";
 import ContentPtBR from "@/content/pt-BR/index.mdx";
-import ContentEn from "@/content/en/index.mdx";
 import { buttonClass } from "@/components/ui/button";
 import { ScrollLink } from "@/components/scroll-link";
 import { DigestUnfold } from "@/components/digest-unfold";
@@ -12,9 +11,13 @@ import { CollaborateNudge } from "@/components/collaborate-nudge";
 import { ACADEMIC_WORD_COUNT, getDigestWordCount } from "@/lib/word-count";
 import type { AppLocale } from "@/i18n/routing";
 
+/*
+ * pt-BR only for launch — see `i18n/routing.ts`. The English MDX is
+ * deliberately not imported: it's still a placeholder translation, and an
+ * unrouted import would ship it in the bundle for nobody to read.
+ */
 const CONTENT = {
   "pt-BR": ContentPtBR,
-  en: ContentEn,
 };
 
 export default function DigestPage() {
