@@ -16,6 +16,10 @@ export default function DigestPage() {
 
   return (
     <div className="text-[var(--foreground)]">
+      {/* Fixed to the viewport, so it sits outside the reading column
+          entirely rather than in the section it used to hang off. */}
+      <CollaborateNudge />
+
       {/* `main` spans the full width and each section opts into the reading
           column itself, so the carousel can simply be 100% wide instead of
           fighting its way out of a centered container. */}
@@ -25,10 +29,6 @@ export default function DigestPage() {
             padding. `svh` rather than `vh` so the mobile browser chrome
             doesn't push the centre off the bottom of the screen. */}
         <header className="relative mx-auto flex min-h-[calc(100svh-6rem)] w-10/12 max-w-3xl flex-col items-center justify-center gap-10 px-6 text-center">
-          {/* Absolutely positioned, so it hangs in the corner of this
-              section without taking a slot in the centred column. */}
-          <CollaborateNudge />
-
           <p className="font-inter text-lg tracking-tight text-balance">
             {t("introParagraph1")}
           </p>

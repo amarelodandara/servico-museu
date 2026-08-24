@@ -40,6 +40,14 @@ export const OVERLAY_POPOVER =
   "starting:data-[open=true]:opacity-0 starting:data-[open=true]:scale-[0.97] " +
   "motion-reduce:data-[open=false]:scale-100 motion-reduce:starting:data-[open=true]:scale-100";
 
+/** Slides down from the top edge — the page-wide banner counterpart to OVERLAY_SHEET. */
+export const OVERLAY_BANNER =
+  "opacity-100 translate-y-0 " +
+  "transition-[opacity,transform,display] duration-[400ms] ease-drawer transition-discrete " +
+  "data-[open=false]:hidden data-[open=false]:opacity-0 data-[open=false]:-translate-y-full data-[open=false]:duration-200 " +
+  "starting:data-[open=true]:opacity-0 starting:data-[open=true]:-translate-y-full " +
+  "motion-reduce:data-[open=false]:translate-y-0 motion-reduce:starting:data-[open=true]:translate-y-0";
+
 export const OVERLAY_SHEET =
   "opacity-100 translate-y-0 " +
   "transition-[opacity,transform,display] duration-[250ms] ease-drawer transition-discrete " +

@@ -193,10 +193,8 @@
   },
   "Nudge": {
     "label": "Convite para participar da pesquisa",
-    "title": "Seu museu pode entrar nessa.",
-    "body": "A pesquisa depende de quem trabalha dentro dos museus. Se você é uma dessas pessoas, são cinco minutos para falar com a gente.",
+    "text": "Essa pesquisa depende de quem trabalha dentro dos museus.",
     "cta": "Quero participar",
-    "dismiss": "Agora não",
     "backToTop": "Voltar ao topo"
   }
 }
