@@ -75,6 +75,15 @@
     "caption": "Princípios de design da informação segundo Tufte.",
     "source": "Fonte: reinterpretado de Durand (2011, adaptado de Tufte, 1990)."
   },
+  "Audience": {
+    "title": "Entre quem não frequenta museus com regularidade",
+    "label_monotonous": "acham o museu monótono",
+    "label_fun": "acham o museu divertido",
+    "source": "Instituto Oi Futuro + Consumoteca, 2019 — pesquisa no Museu do Amanhã",
+    "caption": "Entre os participantes que justificaram não frequentar museus com regularidade, 52% consideram o local monótono e 20%, divertido. Fonte: Instituto Oi Futuro e Consumoteca (2019), pesquisa realizada no Museu do Amanhã.",
+    "alt": "Gráfico de barras: entre quem não frequenta museus com regularidade, 52% acham o museu monótono e 20% acham o museu divertido.",
+    "downloadPng": "Baixar como PNG"
+  },
   "Cronograma": {
     "phase_discovery": "Descoberta",
     "phase_ideation": "Ideação",

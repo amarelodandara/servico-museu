@@ -12,6 +12,7 @@ import { WordCountBars } from "@/components/word-count-bars";
 import { DocumentPile } from "@/components/document-pile";
 import { PlanningLevels } from "@/components/planning-levels";
 import { TuftePrinciples } from "@/components/tufte-principles";
+import { AudienceVerdict } from "@/components/audience-verdict";
 import { Cronograma } from "@/components/cronograma";
 import { ShareLink } from "@/components/share-link";
 import { BookCarousel } from "@/components/book-carousel";
@@ -37,6 +38,7 @@ const components: MDXComponents = {
   DocumentPile,
   PlanningLevels,
   TuftePrinciples,
+  AudienceVerdict,
   Cronograma,
   ShareLink,
   BookCarousel,
