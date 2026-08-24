@@ -3,13 +3,12 @@ import { useTranslations } from "next-intl";
 import uemgPhoto from "../../public/contributors/uemg.jpg";
 import nicolyPhoto from "../../public/contributors/nicoly-dandara.jpg";
 import leticiaPhoto from "../../public/contributors/leticia-franca.jpg";
+import simonePhoto from "../../public/contributors/simone-souza.jpg";
 
 /*
- * Simone's portrait is still missing, so Nicoly's stands in for that frame
- * — swap the `portrait` once the real photograph comes in. The portraits
- * carry an empty `alt` on purpose: one of them still doubles for someone
- * else, so naming the sitter would be wrong, and the name is right there
- * in text underneath either way.
+ * The portraits carry an empty `alt` on purpose: each frame is captioned
+ * with the sitter's name directly underneath, so an alt naming them again
+ * would only make a screen reader say it twice.
  */
 export const CONTRIBUTORS = [
   {
@@ -22,7 +21,11 @@ export const CONTRIBUTORS = [
     roleKey: "researcher" as const,
     portrait: nicolyPhoto,
   },
-  { name: "Simone Souza", roleKey: "advisor" as const, portrait: nicolyPhoto },
+  {
+    name: "Simone Souza",
+    roleKey: "advisor" as const,
+    portrait: simonePhoto,
+  },
 ];
 
 /**
