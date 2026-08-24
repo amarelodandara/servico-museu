@@ -127,8 +127,8 @@
     "body": "Trabalha em um museu de Belo Horizonte? Queremos conversar. Durante o segundo semestre de 2026 vamos levar essa pesquisa a campo, e ela só funciona com gente que faz museu no dia a dia.",
     "graphicTitle": "A pesquisa em uma imagem",
     "graphicIntro": "Se quiser apresentar a pesquisa para alguém do seu museu, essa imagem resume os números mais fortes do estudo — baixe e encaminhe à vontade.",
-    "formTitle": "Entre em contato",
-    "formIntro": "Conta pra gente onde você trabalha e como podemos conversar. Respondemos todo mundo."
+    "contactTitle": "Entre em contato",
+    "contactIntro": "Escolha o canal que for mais fácil para você. Respondemos todo mundo."
   },
   "Cta": {
     "title": "Seu museu combina com essa pesquisa?",
@@ -149,16 +149,18 @@
     "timelineFieldLabel": "Pesquisa de campo",
     "timelineFinalDefenseLabel": "Defesa final"
   },
-  "Contact": {
-    "name": "Nome",
-    "email": "Email",
-    "institution": "Instituição (opcional)",
-    "message": "Mensagem",
-    "send": "Enviar",
-    "sending": "Enviando…",
-    "sent": "Mensagem enviada — obrigada!",
-    "notConfigured": "O formulário ainda não está no ar. Enquanto isso, escreva direto para",
-    "error": "Não foi possível enviar agora. Tenta de novo em instantes?"
+  "Channels": {
+    "termsTitle": "Como funciona essa colaboração?",
+    "termsFirst": "Começa com uma conversa de uns 30 minutos, online, para eu entender o museu e o que faz sentido testar aí.",
+    "termsLength": "A pesquisa de campo acontece no segundo semestre de 2026, em alguns encontros combinados com a equipe — não é um compromisso de meses seguidos.",
+    "termsPlace": "Esses encontros são presenciais, no próprio museu; tudo que der para resolver por chamada e email fica remoto.",
+    "termsMethods": "Os métodos são entrevistas com a equipe educativa, observação de visitas escolares e testes de materiais com os visitantes. Nada é publicado sem a revisão do museu.",
+    "reachTitle": "Escolha por onde falar comigo:",
+    "email": "Me mandar um email",
+    "linkedin": "Chamar no LinkedIn",
+    "instagram": "Chamar no Instagram",
+    "mailSubject": "Colaboração com a pesquisa A serviço do museu",
+    "emailAddress": "Ou copie o endereço: {email}"
   },
   "Outreach": {
     "title": "Museus de Belo Horizonte em números",

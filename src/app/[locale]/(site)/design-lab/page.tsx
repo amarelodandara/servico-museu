@@ -6,7 +6,7 @@ import {
   type ButtonSurface,
   type ButtonVariant,
 } from "@/components/ui/button";
-import { FIELD_AREA_CLASS, FIELD_CLASS } from "@/components/contact-form";
+import { FIELD_AREA_CLASS, FIELD_CLASS } from "@/components/ui/field";
 
 /*
  * Scratch page for trying out button/input options against aiforui.dev's
@@ -39,7 +39,8 @@ import { FIELD_AREA_CLASS, FIELD_CLASS } from "@/components/contact-form";
  * important one"), not a look to copy from whatever button gets called
  * that — assigning a button to a tier means it takes on that tier's
  * existing appearance, not the other way round. Landed so far: `primary`
- * for the site's real calls-to-action (hero read, contact submit,
+ * for the site's real calls-to-action (hero read, the CTA's email
+ * shortcut,
  * collaborate's accept, share), `secondary` for lower-stakes-but-still-an-
  * action (hero + footer's download, which is one action shown twice, 404
  * back-home, PNG export), `tertiary` (its own raised-plate-then-flush
@@ -99,9 +100,14 @@ const BUTTONS_IN_USE: {
     variant: "secondary",
   },
   {
-    source: "contact-form.tsx — submit",
-    label: "Enviar",
+    source: "contact-channels.tsx — email me",
+    label: "Me mandar um email",
     variant: "primary",
+  },
+  {
+    source: "contact-channels.tsx — LinkedIn / Instagram DM",
+    label: "Chamar no LinkedIn",
+    variant: "secondary",
   },
   {
     source: "collaborate-nudge.tsx — accept",

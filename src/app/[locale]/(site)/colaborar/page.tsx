@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { OutreachGraphic } from "@/components/outreach-graphic";
-import { ContactForm } from "@/components/contact-form";
+import { ContactChannels } from "@/components/contact-channels";
 
 export default async function CollaboratePage({
   params,
@@ -24,11 +24,11 @@ export default async function CollaboratePage({
         <p className="text-neutral-700 dark:text-neutral-300">{t("body")}</p>
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">{t("formTitle")}</h2>
+          <h2 className="text-xl font-semibold">{t("contactTitle")}</h2>
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            {t("formIntro")}
+            {t("contactIntro")}
           </p>
-          <ContactForm />
+          <ContactChannels />
         </section>
 
         <section className="flex flex-col gap-2">
