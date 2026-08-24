@@ -2,9 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useRef, useState } from "react";
-import { ContactForm, FIELD_CLASS } from "@/components/contact-form";
+import { ContactChannels, CONTACT_EMAIL } from "@/components/contact-channels";
 import { ResearchTimeline } from "@/components/research-timeline";
 import { INSTITUTIONS, type Institution } from "@/content/institutions";
+import { FIELD_CLASS } from "@/components/ui/field";
 import { fuzzySearch, normalize } from "@/lib/fuzzy";
 
 /**
@@ -12,11 +13,11 @@ import { fuzzySearch, normalize } from "@/lib/fuzzy";
  * ends by telling museum workers that the way to help is to take part —
  * this is where that becomes an action.
  *
- * Search first, form second, and on purpose: the study covers a specific
- * set of institutions, so the search doubles as the filter. Someone whose
- * museum is in scope gets a form already knowing which museum they mean;
- * someone whose isn't gets told so plainly instead of writing a message
- * that goes nowhere.
+ * Search first, contact second, and on purpose: the study covers a
+ * specific set of institutions, so the search doubles as the filter.
+ * Someone whose museum is in scope is told so before they write; someone
+ * whose isn't is told that just as plainly, and still gets the same ways
+ * to reach out — the answer changes, the door doesn't.
  *
  * The institution list is a placeholder (`content/institutions.ts`) until
  * the real one arrives; nothing here reads anything but names and aliases,
@@ -27,6 +28,10 @@ export function InstitutionCta() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Institution | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  /* Not auto-opened on a failed search: someone who mistyped wants to try
+     again, not read about where the list came from. Opening it for them
+     would answer a question they haven't asked yet. */
+  const [showWhy, setShowWhy] = useState(false);
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -80,7 +85,7 @@ export function InstitutionCta() {
   return (
     /* `id` is the landing invitation's destination; `tabIndex` is what lets
        the scroll land focus here, so a keyboard reader who follows it
-       carries on from the form rather than from the top of the page. */
+       carries on from the search rather than from the top of the page. */
     <section
       id="colaborar"
       tabIndex={-1}
@@ -94,7 +99,7 @@ export function InstitutionCta() {
         what they'd be agreeing to.
 
         `items-start`: the right column changes height once a match opens
-        the form card, and centring the row would shift the aside up and
+        the contact card, and centring the row would shift the aside up and
         down with it — pinning both to the top keeps that column still.
       */}
       <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
@@ -110,8 +115,16 @@ export function InstitutionCta() {
             <ResearchTimeline />
           </div>
 
-          <div className="flex flex-col gap-2 text-lg text-balance">
+          <div className="flex flex-col gap-4 text-lg text-balance">
             <p className="w-3/4">{t("meetingIntro")}</p>
+
+            {/* Sits with the terms rather than by the search, because it
+                answers a question the search can't: the field asks which
+                museum you work at, and someone who left one has no answer
+                to give. Said here, before they get there. */}
+            <p className="font-lato w-3/4 text-sm text-neutral-600 dark:text-neutral-400">
+              {t("formerWorkers")}
+            </p>
           </div>
         </aside>
 
@@ -191,7 +204,27 @@ export function InstitutionCta() {
             <p aria-live="polite" className="mt-2 text-sm">
               {showNoMatch && (
                 <span className="text-neutral-600 dark:text-neutral-400">
-                  {t("noMatch")}
+                  {t("noMatch")}{" "}
+                  {/* Part of the sentence, not a control beside it. Someone
+                      who fails to find their museum has exactly one question,
+                      and it belongs at the end of the line that just told
+                      them no — a button under the field would read as a
+                      second, unrelated offer. Accent colour and an underline
+                      carry it; the button element stays because it toggles
+                      panel state rather than going anywhere. */}
+                  <button
+                    type="button"
+                    onClick={() => setShowWhy((open) => !open)}
+                    aria-expanded={showWhy}
+                    aria-controls={`${listId}-why`}
+                    className={
+                      "text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 " +
+                      "transition-[text-decoration-color] duration-150 ease-out hover:decoration-[var(--accent)] " +
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                    }
+                  >
+                    {t("whyLink")}
+                  </button>
                 </span>
               )}
               {selected && (
@@ -200,14 +233,38 @@ export function InstitutionCta() {
                 </span>
               )}
             </p>
+
+            {/* Outside the paragraph above because a panel isn't phrasing
+                content — and gated on the no-match state as well as on its
+                own toggle, so a stale open panel can't survive a search that
+                afterwards succeeds. */}
+            {showNoMatch && showWhy && (
+              <div
+                id={`${listId}-why`}
+                className={
+                  "font-lato mt-3 flex flex-col gap-2 rounded-lg bg-[var(--background-end)] px-4 py-3 text-sm text-neutral-600 dark:text-neutral-400 " +
+                  "transition-[opacity,transform] duration-150 ease-out " +
+                  "starting:opacity-0 starting:-translate-y-1 motion-reduce:starting:translate-y-0"
+                }
+              >
+                <p>{t("whySource")}</p>
+                <p>{t("whyScope")}</p>
+                <p>{t("whyWrong", { email: CONTACT_EMAIL })}</p>
+              </div>
+            )}
           </div>
 
-          {/* The form opens inside this column rather than under the whole
+          {/* The card opens inside this column rather than under the whole
               section: it belongs to the search that produced it, and letting
               it span both columns would leave the terms on the left orphaned
-              beside a full-width card. Only mounted once there's a match —
-              the match feedback above already covers the "found it" moment,
-              so the card doesn't need its own copy of that message. */}
+              beside a full-width card.
+
+              A match and only a match opens it. Out of scope is a real
+              answer, and following it immediately with the terms of taking
+              part would walk back the no it just gave — that reader gets the
+              explanation instead, one line up. The match feedback above
+              already covers the "found it" moment, so the card doesn't
+              repeat it. */}
           {selected && (
             <div className="mx-auto w-full max-w-md text-left lg:mx-0">
               <div
@@ -222,7 +279,7 @@ export function InstitutionCta() {
                   {t("matchIntro")}
                 </p>
 
-                <ContactForm institution={selected.name} />
+                <ContactChannels />
               </div>
             </div>
           )}
