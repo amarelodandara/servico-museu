@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { useEffect, useState } from "react";
 import { ScrollLink } from "@/components/scroll-link";
 import { buttonClass } from "@/components/ui/button";
@@ -35,7 +35,7 @@ const SEEN_KEY = "nudge-seen";
  * putting a context between them.
  */
 export function CollaborateNudge() {
-  const t = useTranslations("Nudge");
+  const t = copy("Nudge");
   const [open, setOpen] = useState(false);
   const [travelled, setTravelled] = useState(false);
 

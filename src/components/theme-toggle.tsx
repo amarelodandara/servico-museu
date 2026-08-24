@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { useEffect, useState } from "react";
 
 export const THEME_STORAGE_KEY = "theme";
@@ -17,7 +17,7 @@ export type ThemeToggleVariant = "wood" | "bare";
 export function ThemeToggle({
   variant = "wood",
 }: { variant?: ThemeToggleVariant } = {}) {
-  const t = useTranslations("Theme");
+  const t = copy("Theme");
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {

@@ -1,11 +1,9 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { copy } from "@/lib/copy";
 import { ACADEMIC_WORD_COUNT, getDigestWordCount } from "@/lib/word-count";
-import type { AppLocale } from "@/i18n/routing";
 
-export async function WordCountBars() {
-  const locale = (await getLocale()) as AppLocale;
-  const t = await getTranslations("Digest");
-  const digestWords = getDigestWordCount(locale);
+export function WordCountBars() {
+  const t = copy("Digest");
+  const digestWords = getDigestWordCount();
 
   const stats = [
     {
@@ -30,7 +28,7 @@ export async function WordCountBars() {
           <span
             className={` ${stat.valueClassName}`}
           >
-            {stat.value.toLocaleString(locale)}
+            {stat.value.toLocaleString("pt-BR")}
           </span>
           <span className="">
             {stat.label}

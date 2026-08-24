@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { copy } from "@/lib/copy";
+import Link from "next/link";
 import { PanoramaVenn } from "@/components/panorama-venn";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Panorama");
+  const t = copy("Panorama");
   return {
     title: t("title"),
     description: t("intro"),
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * onto the three fields, so the link stands on its own outside the digest.
  */
 export default async function PanoramaPage() {
-  const t = await getTranslations("Panorama");
+  const t = copy("Panorama");
 
   const fieldWorks = [
     { field: "field_museology", works: ["Lei nº 11.904/2009", "Resolução Normativa Ibram nº 40/2025 (PNEM)", "Desvallées & Mairesse — Conceitos-chave de museologia"] },

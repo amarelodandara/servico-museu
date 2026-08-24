@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { copy } from "@/lib/copy";
 import { NotFoundContent } from "@/components/not-found-content";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("NotFound");
+  const t = copy("NotFound");
   return {
     title: t("eyebrow"),
     robots: { index: false, follow: false },

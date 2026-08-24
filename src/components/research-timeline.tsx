@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 
 type Span = { from: number; to: number };
 
@@ -69,7 +69,7 @@ function SpanShadow({
  * readable in about a second.
  */
 export function ResearchTimeline() {
-  const t = useTranslations("Cta");
+  const t = copy("Cta");
   const fieldMid = ((FIELD_SPAN.from + FIELD_SPAN.to) / 2) * 100;
 
   return (

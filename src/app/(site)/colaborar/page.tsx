@@ -1,15 +1,10 @@
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { copy } from "@/lib/copy";
+import Link from "next/link";
 import { OutreachGraphic } from "@/components/outreach-graphic";
 import { ContactChannels } from "@/components/contact-channels";
 
-export default async function CollaboratePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const t = await getTranslations("Collaborate");
+export default function CollaboratePage() {
+  const t = copy("Collaborate");
 
   return (
     <div className="flex flex-1 flex-col text-[var(--foreground)]">
@@ -36,7 +31,7 @@ export default async function CollaboratePage({
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
             {t("graphicIntro")}
           </p>
-          <OutreachGraphic locale={locale} />
+          <OutreachGraphic />
         </section>
       </main>
     </div>

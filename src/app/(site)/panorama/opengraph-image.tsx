@@ -5,17 +5,10 @@ export const alt = "Panorama da pesquisa: museologia, design de serviços e desi
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const COPY = {
-  "pt-BR": {
-    title: "Panorama da pesquisa",
-    subtitle: "A serviço do museu",
-    fields: ["Museologia", "Design de serviços", "Design da informação"],
-  },
-  en: {
-    title: "Research panorama",
-    subtitle: "In service of the museum",
-    fields: ["Museology", "Service design", "Information design"],
-  },
+const copy = {
+  title: "Panorama da pesquisa",
+  subtitle: "A serviço do museu",
+  fields: ["Museologia", "Design de serviços", "Design da informação"],
 } as const;
 
 function circleStyle(color: string, left: number, top: number) {
@@ -31,13 +24,7 @@ function circleStyle(color: string, left: number, top: number) {
   };
 }
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const copy = COPY[locale as keyof typeof COPY] ?? COPY["pt-BR"];
+export default function Image() {
 
   return new ImageResponse(
     (

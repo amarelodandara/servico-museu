@@ -1,9 +1,4 @@
 {
-  "LocaleSwitcher": {
-    "label": "Idioma",
-    "switchToPtBR": "Leia em português",
-    "switchToEn": "Read in English"
-  },
   "Theme": {
     "label": "Tema",
     "switchToDark": "Apagar a luz (modo escuro)",

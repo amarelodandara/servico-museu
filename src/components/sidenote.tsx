@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import {
   createContext,
   useContext,
@@ -73,7 +73,7 @@ export function SidenoteProvider({ children }: { children: ReactNode }) {
  * way — matchMedia picks the presentation, no separate authoring path.
  */
 export function Sidenote({ children }: { children: ReactNode }) {
-  const t = useTranslations("Sidenote");
+  const t = copy("Sidenote");
   const ctx = useContext(SidenoteCounterContext);
   const order = useContext(SidenoteOrderContext);
   const id = useId();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { useRef } from "react";
 import { figurePalette } from "@/lib/figure-palette";
 import { downloadSvgAsPng } from "@/lib/svg-png";
@@ -21,27 +21,23 @@ const STATS = [
   {
     key: "educational",
     value: "61,5%",
-    valueEn: "61.5%",
     color: figurePalette.pink,
   },
   {
     key: "freeEntry",
     value: "87%",
-    valueEn: "87%",
     color: figurePalette.yellow,
   },
   {
     key: "guidedVisits",
     value: "68,3%",
-    valueEn: "68.3%",
     color: figurePalette.ink,
   },
 ] as const;
 
-export function OutreachGraphic({ locale }: { locale: string }) {
-  const t = useTranslations("Outreach");
+export function OutreachGraphic() {
+  const t = copy("Outreach");
   const svgRef = useRef<SVGSVGElement>(null);
-  const isEn = locale === "en";
 
   return (
     <figure className="my-8">
@@ -104,7 +100,6 @@ export function OutreachGraphic({ locale }: { locale: string }) {
           const row = Math.floor(index / 2);
           const x = 340 + col * 520;
           const y = 350 + row * 220;
-          const value = isEn && "valueEn" in stat ? stat.valueEn : stat.value;
           return (
             <g key={stat.key}>
               <text
@@ -115,7 +110,7 @@ export function OutreachGraphic({ locale }: { locale: string }) {
                 fontWeight="700"
                 fill={stat.color}
               >
-                {value}
+                {stat.value}
               </text>
               <text
                 x={x}

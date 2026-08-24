@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 
 /**
  * Coded rebuild of TCC Figura 2 — "Esquematização dos três níveis de
@@ -13,7 +13,7 @@ const LEVELS = [
 ] as const;
 
 export function PlanningLevels() {
-  const t = useTranslations("PlanningLevels");
+  const t = copy("PlanningLevels");
 
   return (
     <figure className="my-8">

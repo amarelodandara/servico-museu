@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 
 /**
  * Coded rebuild of TCC Figura 4 — the work schedule for Jul–Dez 2026.
@@ -39,7 +39,7 @@ const ROW_HEIGHT = 3.25; // rem per task row
 const HEADER_REM = 2.25;
 
 export function Cronograma() {
-  const t = useTranslations("Cronograma");
+  const t = copy("Cronograma");
   const phaseColor = Object.fromEntries(PHASES.map((p) => [p.key, p.color]));
   const bodyHeight = TASKS.length * ROW_HEIGHT + 1;
 

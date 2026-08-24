@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { buttonClass } from "@/components/ui/button";
 
 /*
@@ -24,7 +24,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/nicolydandara/";
  * click.
  */
 export function ContactChannels() {
-  const t = useTranslations("Channels");
+  const t = copy("Channels");
 
   /* Four bullets, held as a list so the copy stays in the locale files and
      the markup doesn't have to grow a key per line. */

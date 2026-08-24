@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { useRef } from "react";
 import { figurePalette } from "@/lib/figure-palette";
 import { downloadSvgAsPng } from "@/lib/svg-png";
@@ -46,7 +46,7 @@ const CIRCLES = [
 const RADIUS = 148;
 
 export function PanoramaVenn() {
-  const t = useTranslations("Panorama");
+  const t = copy("Panorama");
   const svgRef = useRef<SVGSVGElement>(null);
 
   const downloadPng = () => {

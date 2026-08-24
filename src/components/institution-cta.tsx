@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { useId, useMemo, useRef, useState } from "react";
 import { ContactChannels, CONTACT_EMAIL } from "@/components/contact-channels";
 import { ResearchTimeline } from "@/components/research-timeline";
@@ -24,7 +24,7 @@ import { fuzzySearch, normalize } from "@/lib/fuzzy";
  * so swapping the file is the whole migration.
  */
 export function InstitutionCta() {
-  const t = useTranslations("Cta");
+  const t = copy("Cta");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Institution | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);

@@ -1,19 +1,18 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { copy } from "@/lib/copy";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { buttonClass } from "@/components/ui/button";
 
 /**
- * Body of the locale-aware not-found boundary. A Client Component so it can
- * read the attempted path off the URL via next-intl's locale-stripping
- * `usePathname` — `not-found.tsx` can't receive route params the way the
- * old `[...rest]` catch-all page could, so this is how it still gets "oops,
- * {x} is not the theme of our research" without giving up the real 404
- * status a plain page-based catch-all can't produce.
+ * Body of the not-found boundary. A Client Component so it can read the
+ * attempted path off the URL with `usePathname` — `not-found.tsx` gets no
+ * route params of its own, so this is how it still says "oops, {x} is not
+ * the theme of our research" without giving up the real 404 status.
  */
 export function NotFoundContent() {
-  const t = useTranslations("NotFound");
+  const t = copy("NotFound");
   const pathname = usePathname();
   const attempted = decodeURIComponent(pathname.slice(1)).replaceAll("-", " ");
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import {
   useCallback,
   useEffect,
@@ -33,7 +33,7 @@ const FLICK_MIN_DISTANCE = 12;
  * while the sheets flip. Cards can be expanded to a full-screen view.
  */
 export function DocumentPile({ documents }: { documents: PileDocument[] }) {
-  const t = useTranslations("DocumentPile");
+  const t = copy("DocumentPile");
   const [current, setCurrent] = useState(0);
   const [moving, setMoving] = useState(false);
   const [expanded, setExpanded] = useState(false);

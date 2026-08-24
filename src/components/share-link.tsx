@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { useState } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { LabelSwap, SwapLabel } from "@/components/ui/label-swap";
@@ -24,7 +24,7 @@ export function ShareLink({
   hash?: string;
   surface?: "page" | "light";
 }) {
-  const t = useTranslations("Share");
+  const t = copy("Share");
   const [copied, setCopied] = useState(false);
 
   const share = async () => {

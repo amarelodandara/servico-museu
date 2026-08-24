@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { useState } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { LabelSwap, SwapLabel } from "@/components/ui/label-swap";
@@ -72,7 +72,7 @@ function citation(entry: BookEntry): string {
  * from the pointer, so only the one on show is ever reachable.
  */
 export function BookCarousel({ books }: { books: BookEntry[] }) {
-  const t = useTranslations("BookCarousel");
+  const t = copy("BookCarousel");
   const [current, setCurrent] = useState(0);
   const [copiedAll, setCopiedAll] = useState(false);
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { useLocale } from "next-intl";
 import {
   useCallback,
   useEffect,
@@ -13,23 +12,18 @@ import {
 import { Drawer } from "vaul";
 import { OVERLAY_POPOVER, OVERLAY_SCRIM } from "@/components/ui/overlay";
 import { OverlayPortal } from "@/components/ui/overlay-portal";
-import ptBR from "@/content/glossary.pt-BR.json";
-import en from "@/content/glossary.en.json";
+import glossary from "@/content/glossary.json";
 
 type GlossaryEntry = { term: string; definition: string };
-type GlossaryData = Record<string, GlossaryEntry>;
 
-const DATA: Record<string, GlossaryData> = {
-  "pt-BR": ptBR,
-  en,
-};
+const DATA: Record<string, GlossaryEntry> = glossary;
 
 const PANEL_WIDTH = 256;
 
 /**
  * Wraps a term in the running text. Click opens a definition panel
  * positioned at the term's own vertical offset on desktop; a bottom sheet
- * on mobile — same lookup data (`content/glossary.{locale}.json`), same
+ * on mobile — same lookup data (`content/glossary.json`), same
  * component, matchMedia decides the presentation.
  *
  * This is the only glossary surface on the site: the standalone
@@ -57,8 +51,7 @@ export function GlossaryTerm({
   id: string;
   children: ReactNode;
 }) {
-  const locale = useLocale();
-  const entry = DATA[locale]?.[id];
+  const entry = DATA[id];
   const [open, setOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const [pos, setPos] = useState({ top: 0, left: 0 });

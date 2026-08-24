@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { AppLocale } from "@/i18n/routing";
 
 // The TCC pre-project is a fixed, already-submitted PDF — its word count
 // doesn't move the way the digest's does, so it isn't computed dynamically.
@@ -12,13 +11,8 @@ export const ACADEMIC_WORD_COUNT = 7000;
  * whitespace. Not exact, but tracks the prose as it's edited instead of
  * being hand-maintained.
  */
-export function getDigestWordCount(locale: AppLocale): number {
-  const filePath = path.join(
-    process.cwd(),
-    "src/content",
-    locale,
-    "index.mdx",
-  );
+export function getDigestWordCount(): number {
+  const filePath = path.join(process.cwd(), "src/content/index.mdx");
   const raw = fs.readFileSync(filePath, "utf8");
 
   const text = raw

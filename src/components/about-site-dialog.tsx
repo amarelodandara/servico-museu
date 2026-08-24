@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import { useEffect, useState } from "react";
 import { OVERLAY_PANEL, OVERLAY_SCRIM } from "@/components/ui/overlay";
 
@@ -23,7 +23,7 @@ const GITHUB_HREF = "#";
 const PAPER_SHADERS_HREF = "#";
 
 export function AboutSiteDialog() {
-  const t = useTranslations("Footer");
+  const t = copy("Footer");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

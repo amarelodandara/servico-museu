@@ -1,11 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { copy } from "@/lib/copy";
 import { AboutSiteDialog } from "@/components/about-site-dialog";
 import { Contributors } from "@/components/contributors";
 import { ShareLink } from "@/components/share-link";
 import { buttonClass } from "@/components/ui/button";
 
 /**
- * Site-wide footer, full-bleed like the `nav` in the locale layout (no
+ * Site-wide footer, full-bleed like the `nav` in the root layout (no
  * max-width wrapper — just the same `px-6` gutter) rather than boxed
  * inside the digest's reading column.
  *
@@ -25,8 +25,8 @@ import { buttonClass } from "@/components/ui/button";
  * credits sit on untouched paper.
  */
 export async function Footer() {
-  const t = await getTranslations("Footer");
-  const tDigest = await getTranslations("Digest");
+  const t = copy("Footer");
+  const tDigest = copy("Digest");
   const year = new Date().getFullYear();
 
   return (

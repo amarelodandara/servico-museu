@@ -45,7 +45,7 @@ import { FIELD_AREA_CLASS, FIELD_CLASS } from "@/components/ui/field";
  * action (hero + footer's download, which is one action shown twice, 404
  * back-home, PNG export), `tertiary` (its own raised-plate-then-flush
  * look, not `quiet`'s) for anything low-stakes (collaborate's dismiss, the
- * locale switch, book carousel's copy action). `outline` (document pile's
+ * book carousel's copy action). `outline` (document pile's
  * prev/next arrows) is the one still open, and `quiet`/`solid` are unused
  * by any real component now. Every size override is gone too, so padding
  * is uniform across all of them.
@@ -143,11 +143,6 @@ const BUTTONS_IN_USE: {
   {
     source: "book-carousel.tsx — copy reading list",
     label: "Copiar lista de leitura",
-    variant: "tertiary",
-  },
-  {
-    source: "locale-switcher.tsx",
-    label: "Read in English",
     variant: "tertiary",
   },
   {

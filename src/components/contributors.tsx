@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 import uemgPhoto from "../../public/contributors/uemg.jpg";
 import nicolyPhoto from "../../public/contributors/nicoly-dandara.jpg";
 import leticiaPhoto from "../../public/contributors/leticia-franca.jpg";
@@ -93,7 +93,7 @@ export function Contributors({
   showInstitution?: boolean;
   textClassName?: string;
 }) {
-  const t = useTranslations("Digest");
+  const t = copy("Digest");
 
   return (
     <div className={className}>

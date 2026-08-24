@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { copy } from "@/lib/copy";
 
 /**
  * Coded rebuild of TCC Figura 3 — Tufte's information-design principles
@@ -109,7 +109,7 @@ const PRINCIPLES = [
 ];
 
 export function TuftePrinciples() {
-  const t = useTranslations("TuftePrinciples");
+  const t = copy("TuftePrinciples");
 
   return (
     <figure className="my-8">
