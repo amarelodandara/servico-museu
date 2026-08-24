@@ -13,4 +13,3 @@ const FIELD_BASE =
   "dark:border-white/10 dark:bg-neutral-900 dark:text-neutral-100";
 
 export const FIELD_CLASS = FIELD_BASE;
-export const FIELD_AREA_CLASS = `${FIELD_BASE} py-3`;

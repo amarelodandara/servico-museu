@@ -1,22 +1,20 @@
 /*
- * `primary` and `secondary` are the raised tier — controls that sit on top
- * of the page surface rather than flush with it (`RAISED_BASE` below).
- * Reach for those. The appearance-named three below them are the flat
- * originals, kept for the places where a control genuinely is part of the
- * surface: inline links, list rows, chrome inside a card.
+ * `primary`, `secondary` and `tertiary` are the raised tier — controls that
+ * sit on top of the page surface rather than flush with it (`RAISED_BASE`
+ * below). Reach for those. `outline` is the one flat original left, for the
+ * place where a control genuinely is part of the surface it sits on: the
+ * document pile's arrows, inside the image.
  */
-export type ButtonVariant =
-  "primary" | "secondary" | "tertiary" | "solid" | "outline" | "quiet";
-export type ButtonSize = "sm" | "md" | "lg";
-export type ButtonSurface = "page" | "light";
+type ButtonVariant = "primary" | "secondary" | "tertiary" | "outline";
+type ButtonSize = "sm" | "md";
 
 const BASE_STATIC =
   "font-lato inline-block rounded-lg text-sm " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
 
 /*
- * Flat variants (solid/outline/quiet) animate background/border/color on
- * hover, plus a press scale from PRESS below. Raised variants own `transform`
+ * The flat variant animates background/border/color on hover, plus a press
+ * scale from PRESS below. Raised variants own `transform`
  * themselves (RAISED_BASE, translateY + the shadow crossfade) so they carry
  * their own transition instead of this one — one CSS property, one utility
  * class claiming it, no same-layer conflict between two `transition-*`
@@ -26,7 +24,7 @@ const FLAT_TRANSITION =
   "transition-[background-color,border-color,color,text-decoration-color,transform] duration-150 ease-out";
 
 /*
- * Press recoil for the flat variants. Held apart from BASE_STATIC because the
+ * Press recoil for the flat variant. Held apart from BASE_STATIC because the
  * raised ones drive `transform` themselves — they translate as well as
  * scale — and two sources writing the same property would leave the winner
  * to stylesheet order rather than intent.
@@ -38,10 +36,9 @@ export const INTERACTION = `${BASE_STATIC} ${FLAT_TRANSITION} ${PRESS}`;
 const SIZE: Record<ButtonSize, string> = {
   sm: "px-3 py-1",
   md: "px-4 py-2",
-  lg: "px-5 py-2",
 };
 
-/** The raised variants own their own press transform; the flat ones take PRESS. */
+/** The raised variants own their own press transform; the flat one takes PRESS. */
 const RAISED: ReadonlySet<ButtonVariant> = new Set([
   "primary",
   "secondary",
@@ -99,9 +96,7 @@ const GRAIN_FILL =
 
 const PLATE_FILL = "bg-[var(--raise-plate)] text-[var(--foreground)]";
 
-function variantClass(variant: ButtonVariant, surface: ButtonSurface): string {
-  const dark = surface === "page";
-
+function variantClass(variant: ButtonVariant): string {
   switch (variant) {
     case "primary":
       return `${RAISED_BASE} ${RAISE_CROSSFADE} ${GRAIN_FILL} font-medium`;
@@ -111,47 +106,30 @@ function variantClass(variant: ButtonVariant, surface: ButtonSurface): string {
       /* Flat text until hovered, then it comes up to the resting step —
          FLUSH overrides the raised tier's rest state. */
       return `${RAISED_BASE} ${FLUSH} text-[var(--foreground)]`;
-    case "solid":
-      return (
-        FLAT_TRANSITION +
-        " bg-neutral-900 font-medium text-white hover:bg-neutral-700" +
-        (dark
-          ? " dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
-          : "")
-      );
     case "outline":
       return (
         FLAT_TRANSITION +
         " border border-black/8 hover:bg-neutral-100" +
-        (dark ? " dark:border-white/10 dark:hover:bg-neutral-800" : "")
-      );
-    case "quiet":
-      return (
-        FLAT_TRANSITION +
-        " text-neutral-500 underline decoration-neutral-400 underline-offset-4 " +
-        "hover:text-neutral-900 hover:decoration-neutral-600" +
-        (dark ? " dark:hover:text-neutral-100" : "")
+        " dark:border-white/10 dark:hover:bg-neutral-800"
       );
   }
 }
 
 export function buttonClass({
-  variant = "solid",
+  variant,
   size = "md",
-  surface = "page",
   className = "",
 }: {
-  variant?: ButtonVariant;
+  variant: ButtonVariant;
   size?: ButtonSize;
-  surface?: ButtonSurface;
   className?: string;
-} = {}): string {
+}): string {
   const raised = RAISED.has(variant);
   return [
     BASE_STATIC,
     raised ? "" : PRESS,
     SIZE[size],
-    variantClass(variant, surface),
+    variantClass(variant),
     className,
   ]
     .filter(Boolean)

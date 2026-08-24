@@ -24,7 +24,7 @@ type Key<N extends Namespace> = (keyof Copy[N] & string) | (string & {});
 type Values = Record<string, string | number>;
 type Tags = Record<string, (chunks: ReactNode) => ReactNode>;
 
-export type Translator<N extends Namespace> = {
+type Translator<N extends Namespace> = {
   /** `t("key")`, with `{placeholder}` substitution when values are passed. */
   (key: Key<N>, values?: Values): string;
   /** `t.rich("key", { tag: (chunks) => <a…>{chunks}</a> })`. */

@@ -88,7 +88,7 @@ export default function RootLayout({
           }
         >
           <nav className="flex items-center justify-end px-6 py-4">
-            <ThemeToggle variant="bare" />
+            <ThemeToggle />
           </nav>
 
           {children}

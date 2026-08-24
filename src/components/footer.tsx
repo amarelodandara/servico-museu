@@ -65,7 +65,7 @@ export async function Footer() {
         />
 
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <ShareLink surface="light" />
+          <ShareLink />
           <a
             href="/academic.pdf"
             download

@@ -1,4 +1,4 @@
-export function cubicBezier(
+function cubicBezier(
   x1: number,
   y1: number,
   x2: number,

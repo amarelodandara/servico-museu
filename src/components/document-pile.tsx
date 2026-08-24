@@ -12,7 +12,7 @@ import { buttonClass, INTERACTION } from "@/components/ui/button";
 import { OVERLAY_PANEL, OVERLAY_SCRIM } from "@/components/ui/overlay";
 import { OverlayPortal } from "@/components/ui/overlay-portal";
 
-export type PileDocument = {
+type PileDocument = {
   src: string;
   alt: string;
   /** Shown in the annotation column while the pile is at rest. */

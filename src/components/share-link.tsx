@@ -17,21 +17,12 @@ import { LabelSwap, SwapLabel } from "@/components/ui/label-swap";
  * paper mat, which stays white in either scheme — there, dark-mode styling
  * would put a dark hover fill under dark text.
  */
-export function ShareLink({
-  hash,
-  surface = "page",
-}: {
-  hash?: string;
-  surface?: "page" | "light";
-}) {
+export function ShareLink() {
   const t = copy("Share");
   const [copied, setCopied] = useState(false);
 
   const share = async () => {
-    const url =
-      window.location.origin +
-      window.location.pathname +
-      (hash ? `#${hash}` : "");
+    const url = window.location.origin + window.location.pathname;
     if (navigator.share) {
       try {
         await navigator.share({ url });
@@ -51,11 +42,7 @@ export function ShareLink({
     <button
       type="button"
       onClick={share}
-      className={buttonClass({
-        variant: "primary",
-        surface,
-        className: "w-fit",
-      })}
+      className={buttonClass({ variant: "primary", className: "w-fit" })}
     >
       <LabelSwap>
         <SwapLabel visible={!copied}>{idle}</SwapLabel>

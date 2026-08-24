@@ -69,14 +69,14 @@ function subsequenceScore(query: string, target: string): number {
   return query.length / span;
 }
 
-export type Match<T> = { item: T; score: number };
+type Match<T> = { item: T; score: number };
 
 /**
  * Scores `query` against one name. 0 means no match; higher is better.
  * The bands don't overlap, so a substring hit always outranks a token-prefix
  * hit, which always outranks a bare subsequence.
  */
-export function scoreName(query: string, name: string): number {
+function scoreName(query: string, name: string): number {
   const haystack = normalize(name);
   const needle = normalize(query);
   if (!needle || !haystack) return 0;

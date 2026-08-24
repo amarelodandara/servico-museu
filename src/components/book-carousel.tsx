@@ -5,7 +5,7 @@ import { useState } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { LabelSwap, SwapLabel } from "@/components/ui/label-swap";
 
-export type BookEntry = {
+type BookEntry = {
   title: string;
   author: string;
   year: string;

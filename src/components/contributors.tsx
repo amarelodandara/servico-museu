@@ -10,7 +10,7 @@ import simonePhoto from "../../public/contributors/simone-souza.jpg";
  * with the sitter's name directly underneath, so an alt naming them again
  * would only make a screen reader say it twice.
  */
-export const CONTRIBUTORS = [
+const CONTRIBUTORS = [
   {
     name: "Letícia França",
     roleKey: "researcher" as const,
