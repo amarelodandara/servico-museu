@@ -86,7 +86,30 @@ export function AudienceVerdict() {
   const statementLines = lines(t("cardStatement"));
 
   return (
-    <figure className="my-12">
+    <figure className="figure-stack my-12">
+      {/* Margin column from `lg` up, stacked under the card below that —
+          see `.figure-stack` in globals.css. It comes before the card in
+          source because that is where the float needs it to sit level with
+          the card's top; the single-column order is fixed in CSS. */}
+      <div className="aside-float flex flex-col items-start gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            if (!svgRef.current) return;
+            void downloadSvgAsPng(
+              svgRef.current,
+              "52-por-cento-acham-museus-monotonos.png",
+              VIEW.w,
+              VIEW.h,
+            );
+          }}
+          className={buttonClass({ variant: "secondary", className: "w-fit" })}
+        >
+          {t("downloadPng")}
+        </button>
+        <ShareLink labelKey="shareFigure" />
+      </div>
+
       <svg
         ref={svgRef}
         xmlns="http://www.w3.org/2000/svg"
@@ -159,28 +182,6 @@ export function AudienceVerdict() {
           </tspan>
         </text>
       </svg>
-      {/* In the reading column under the card, not floated into the margin.
-          The margin column is desktop-only, so anything living there is a
-          second layout to reason about; these are the actions the card
-          exists for, and they belong in the one column every reader gets. */}
-      <div className="mt-4 flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={() => {
-            if (!svgRef.current) return;
-            void downloadSvgAsPng(
-              svgRef.current,
-              "52-por-cento-acham-museus-monotonos.png",
-              VIEW.w,
-              VIEW.h,
-            );
-          }}
-          className={buttonClass({ variant: "secondary", className: "w-fit" })}
-        >
-          {t("downloadPng")}
-        </button>
-        <ShareLink labelKey="shareFigure" />
-      </div>
     </figure>
   );
 }

@@ -22,9 +22,10 @@ import { buttonClass } from "@/components/ui/button";
  * below builds the three-arc curved triangle from the circles themselves,
  * so it stays exact if the geometry is ever retuned.
  *
- * Rendered in the reading column rather than the margin: the margin column
- * only exists from `lg` up, so a figure placed there is really two layouts,
- * and this one is part of the argument rather than an aside to it.
+ * Authored inside an `Aside`, so from `lg` up the whole figure — plate,
+ * caption and actions — sits in the margin column beside the paragraph that
+ * says what each field lends the work. Below `lg` there is no margin
+ * column, and it stacks into the single column in its authored position.
  *
  * Set in Lato, the face the site already uses for everything that labels
  * something rather than says it: captions, sidenotes, buttons — including
@@ -256,9 +257,11 @@ export function PanoramaVenn() {
         {t("vennCaption")}
       </figcaption>
 
-      {/* A row: the figure sits in the reading column now, which has the
-          measure for both buttons on one line. */}
-      <div className="mt-4 flex flex-wrap gap-3">
+      {/* Stacked rather than side by side: from `lg` up this figure is
+          authored inside an `Aside`, so it sits in the margin column with
+          roughly three quarters of the reading measure — two buttons on one
+          row would wrap raggedly at that width. */}
+      <div className="mt-4 flex flex-col items-start gap-3">
         <button
           type="button"
           onClick={downloadPng}
