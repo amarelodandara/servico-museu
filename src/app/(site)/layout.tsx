@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";
 
 /**
- * Adds the site footer to every real page (home, panorama, colaborar, the
- * dev labs) without the root layout — shared by the 404
- * catch-all too — carrying it. A route group so it costs no URL segment.
+ * Adds the site footer to the digest without the root layout — which the
+ * 404 boundary also renders under — carrying it. A route group so it costs
+ * no URL segment.
  */
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (

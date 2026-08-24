@@ -14,8 +14,6 @@
     "downloadPdf": "Baixar a versão acadêmica",
     "downloadPdfNote": "Disponível em formato PDF",
     "readDigest": "Ler resumo",
-    "panoramaLink": "Panorama",
-    "collaborateLink": "Como colaborar",
     "researcher": "Pesquisadora",
     "advisor": "Orientadora",
     "institution": "UEMG",
@@ -110,29 +108,14 @@
     "source": "Fonte: elaborado pelas autoras (2026)."
   },
   "Panorama": {
-    "title": "Panorama da pesquisa",
-    "back": "Voltar ao resumo",
-    "intro": "Essa pesquisa acontece na intersecção de três campos: a museologia, o design de serviços e o design da informação. O diagrama abaixo pode ser baixado como imagem e compartilhado à vontade.",
     "field_museology": "Museologia",
     "field_serviceDesign": "Design de serviços",
     "field_informationDesign": "Design da informação",
-    "fieldIntersection": "Na intersecção dos campos do design",
     "centerLine1": "esta",
     "centerLine2": "pesquisa",
     "vennAlt": "Diagrama de Venn com três círculos: museologia, design de serviços e design da informação. Esta pesquisa está na intersecção dos três.",
     "vennCaption": "O panorama da pesquisa: cada campo empresta suas ferramentas, e o trabalho vive onde os três se encontram.",
-    "downloadPng": "Baixar como PNG",
-    "worksTitle": "Onde cada obra se localiza",
-    "worksIntro": "A bibliografia principal do estudo, distribuída pelos campos do diagrama."
-  },
-  "Collaborate": {
-    "title": "Colaborar",
-    "back": "Voltar ao resumo",
-    "body": "Trabalha em um museu de Belo Horizonte? Queremos conversar. Durante o segundo semestre de 2026 vamos levar essa pesquisa a campo, e ela só funciona com gente que faz museu no dia a dia.",
-    "graphicTitle": "A pesquisa em uma imagem",
-    "graphicIntro": "Se quiser apresentar a pesquisa para alguém do seu museu, essa imagem resume os números mais fortes do estudo — baixe e encaminhe à vontade.",
-    "contactTitle": "Entre em contato",
-    "contactIntro": "Escolha o canal que for mais fácil para você. Respondemos todo mundo."
+    "downloadPng": "Baixar como PNG"
   },
   "Cta": {
     "title": "Seu museu combina com essa pesquisa?",

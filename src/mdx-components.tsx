@@ -13,6 +13,8 @@ import { DocumentPile } from "@/components/document-pile";
 import { PlanningLevels } from "@/components/planning-levels";
 import { TuftePrinciples } from "@/components/tufte-principles";
 import { AudienceVerdict } from "@/components/audience-verdict";
+import { OutreachGraphic } from "@/components/outreach-graphic";
+import { PanoramaVenn } from "@/components/panorama-venn";
 import { Cronograma } from "@/components/cronograma";
 import { ShareLink } from "@/components/share-link";
 import { BookCarousel } from "@/components/book-carousel";
@@ -39,6 +41,8 @@ const components: MDXComponents = {
   PlanningLevels,
   TuftePrinciples,
   AudienceVerdict,
+  OutreachGraphic,
+  PanoramaVenn,
   Cronograma,
   ShareLink,
   BookCarousel,
