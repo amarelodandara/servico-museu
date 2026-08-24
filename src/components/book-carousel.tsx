@@ -22,12 +22,12 @@ type BookEntry = {
   cover?: string;
 };
 
-const FIELD_COLOR: Record<BookEntry["field"], string> = {
+const FIELD_COLOR = {
   museology: "var(--fig-pink)",
   serviceDesign: "var(--fig-yellow)",
   informationDesign: "var(--fig-magenta)",
   intersection: "var(--fig-ink)",
-};
+} satisfies Record<BookEntry["field"], string>;
 
 /** Shared height every cover is shown at — width follows each cover's own
  * aspect ratio, like books of different thickness on one shelf. */

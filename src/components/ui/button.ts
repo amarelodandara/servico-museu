@@ -33,10 +33,10 @@ const PRESS = "active:scale-[0.97] motion-reduce:active:scale-100";
 
 export const INTERACTION = `${BASE_STATIC} ${FLAT_TRANSITION} ${PRESS}`;
 
-const SIZE: Record<ButtonSize, string> = {
+const SIZE = {
   sm: "px-3 py-1",
   md: "px-4 py-2",
-};
+} satisfies Record<ButtonSize, string>;
 
 /** The raised variants own their own press transform; the flat one takes PRESS. */
 const RAISED: ReadonlySet<ButtonVariant> = new Set([

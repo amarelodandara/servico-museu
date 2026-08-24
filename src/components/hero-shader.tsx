@@ -1,5 +1,8 @@
 "use client";
 
+/* oxlint-disable anti-slop/no-shape-in-symbol-names --
+   `shape` is Paper Shaders' own prop on GrainGradient, naming which
+   pattern it draws. Not a symbol this codebase gets to rename. */
 import { useState } from "react";
 import { GrainGradient } from "@paper-design/shaders-react";
 import { FramedArtwork } from "@/components/contributors";

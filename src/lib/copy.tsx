@@ -63,19 +63,18 @@ function render(template: string, tags: Tags): ReactNode {
 }
 
 export function copy<N extends Namespace>(namespace: N): Translator<N> {
-  const entries = data[namespace] as Record<string, string>;
+  const entries: Record<string, string> = data[namespace];
 
   const read = (key: string) => {
     const value = entries[key];
-    if (typeof value !== "string") {
+    if (value === undefined) {
       throw new Error(`Missing copy: ${String(namespace)}.${key}`);
     }
     return value;
   };
 
-  const t = ((key: Key<N>, values?: Values) =>
-    fill(read(key), values)) as Translator<N>;
-  t.rich = (key, tags) => render(read(key), tags);
-
-  return t;
+  return Object.assign(
+    (key: Key<N>, values?: Values) => fill(read(key), values),
+    { rich: (key: Key<N>, tags: Tags) => render(read(key), tags) },
+  );
 }

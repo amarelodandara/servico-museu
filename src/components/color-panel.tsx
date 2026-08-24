@@ -126,6 +126,10 @@ export function ColorPanel() {
       const stored = window.localStorage.getItem(STORAGE_KEY);
       if (!stored) return;
       try {
+        /* SAFETY: this key is written only by this panel, always as a
+           flat map of custom-property name to CSS value. Anything else in
+           there is hand-edited, and both a parse failure and a bad value
+           land in the catch below. */
         const parsed = JSON.parse(stored) as Record<string, string>;
         setOverrides(parsed);
         for (const [name, value] of Object.entries(parsed)) {

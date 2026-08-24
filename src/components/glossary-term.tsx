@@ -129,6 +129,10 @@ export function GlossaryTerm({
             role="dialog"
             aria-modal={open}
             data-open={open}
+            /* SAFETY: every field but the last is a real CSSProperties
+               key, and React passes a `--`-prefixed key straight through to
+               the DOM. The cast is only because CSSProperties has no index
+               signature for custom properties. */
             style={
               {
                 top: pos.top,
