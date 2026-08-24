@@ -55,7 +55,7 @@ export function PlanningLevels() {
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
+      <figcaption className="font-lato mt-3 text-sm text-neutral-600 dark:text-neutral-400">
         {t("caption")} <span className="text-neutral-400">{t("source")}</span>
       </figcaption>
     </figure>

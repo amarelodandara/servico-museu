@@ -15,7 +15,7 @@ type Copy = typeof data;
 type Namespace = keyof Copy;
 /*
  * A literal key of the namespace, or any string: some callers build the key
- * from data (`task_${task.key}`, the Cronograma rows), which no literal
+ * from data (`field_${circle.key}`, the panorama circles), which no literal
  * union can cover. `string & {}` keeps editor autocomplete on the literals
  * while letting those through; a key that doesn't exist throws on read.
  */

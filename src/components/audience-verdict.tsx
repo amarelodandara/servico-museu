@@ -8,141 +8,169 @@ import { ShareLink } from "@/components/share-link";
 import { buttonClass } from "@/components/ui/button";
 
 /**
- * The digest's one data figure: what people who don't go to museums say
- * about museums, from a single source and a single universe — the Oi
- * Futuro/Consumoteca survey. Two bars on one scale, because two bars is
- * what survives being looked at as an OG thumbnail; the Belo Horizonte
- * supply numbers stay in the running text rather than sharing an axis with
- * a differently-sampled study.
+ * The digest's one data figure, and the thing the site gets shared as: of
+ * the people who only visit museums now and then, 52% find museums
+ * monotonous — Oi Futuro/Consumoteca, 2019.
  *
- * Same 1200x630 frame as the OG card in `(site)/opengraph-image.tsx`, which
- * redraws these bars in `next/og` — keep the two in step.
+ * A scaled-up number, not a chart (datavizproject.com/data-type/number):
+ * the form for a single value that needs no scale to be understood.
+ *
+ * Typeset from a drawing rather than derived from the earlier figures, and
+ * it drops most of what they do. No picture frame, no mat, no rules, no
+ * wordmark, no caption, nothing centred: one flush-left column of text on
+ * plain white, set entirely in Inter. The museum-figure language (Neuton,
+ * the frame, the magenta) belongs to diagrams sitting inside an article,
+ * and this is a card that has to work alone on someone else's screen.
+ *
+ * Colour does the reading order. The percentage and the clause it lands on
+ * ("acham museus monótonos") are both the accent blue; the setup around
+ * them is ink. So the eye takes the claim first and the qualification
+ * second, in one pass, without a single word changing size to say so.
+ *
+ * The card carries its own attribution in the lead line, which is why it
+ * has no figcaption — a caption underneath would name the same survey a
+ * second time, and would not travel with the file anyway.
+ *
+ * `(site)/opengraph-image.tsx` says the same thing in a preview-shaped
+ * frame. It is a separate adaptation of this design, deliberately not a
+ * crop of it: keep the wording and the colour rule in step, and let the
+ * geometry be its own.
  */
-const VIEW = { w: 1200, h: 630 };
 
-/** 8px of bar per percentage point, shared by both rows. */
-const SCALE = 8;
-const BAR_X = 340;
+/**
+ * 4:3, in the drawing's own coordinate space — every position below is
+ * lifted straight off the artboard rather than converted, so comparing the
+ * two means comparing like with like. Exports at 2x, so 4000x3000.
+ */
+const VIEW = { w: 2000, h: 1500 };
 
-const BARS = [
-  { key: "monotonous", percent: 52, color: figurePalette.magenta },
-  { key: "fun", percent: 20, color: figurePalette.yellow },
-] as const;
+/** Everything hangs off one flush-left margin. */
+const MARGIN_X = 175;
+
+/**
+ * Baselines down the card. Named and listed together because the vertical
+ * rhythm *is* the design here — there is no data geometry to derive it
+ * from, so these numbers are the layout and are meant to be read as a set.
+ *
+ * The block sits a little above centre rather than where the drawing put
+ * it, which was about 150 units below: that reads as bottom-heavy once the
+ * card is on its own, and optical centring wants the mass slightly high.
+ */
+const Y = {
+  lead: 322,
+  value: 837,
+  statement: 970,
+} as const;
+
+/** Line advance within each block, at that block's size. */
+const LEAD_LEADING = 68;
+const STATEMENT_LEADING = 90;
+
+const PERCENT = 52;
+
+/**
+ * SVG has no line breaking, so the breaks are authored into the copy with
+ * `\n` and split back out here. That keeps them where they belong — a break
+ * in a card this size is a typographic decision about the phrase, not
+ * something a measuring routine should be guessing at.
+ */
+function lines(text: string): string[] {
+  return text.split("\n");
+}
 
 export function AudienceVerdict() {
   const t = copy("Audience");
   const svgRef = useRef<SVGSVGElement>(null);
 
+  const leadLines = lines(t("cardLead"));
+  const statementLines = lines(t("cardStatement"));
+
   return (
-    <figure className="my-8">
+    <figure className="my-12">
       <svg
         ref={svgRef}
         xmlns="http://www.w3.org/2000/svg"
         viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
         role="img"
         aria-label={t("alt")}
-        className="w-full max-w-2xl"
-        style={{ fontFamily: "var(--font-lato), sans-serif" }}
+        className="w-full"
+        fontFamily="var(--font-inter), sans-serif"
       >
-        {/* Picture-frame motif: outer frame, mat, inner sheet. */}
+        {/* White in both themes, and deliberately: this is a print, and the
+            file that leaves the site has to be the file people see. */}
         <rect
           x="0"
           y="0"
           width={VIEW.w}
           height={VIEW.h}
-          fill={figurePalette.surface}
-        />
-        <rect
-          x="24"
-          y="24"
-          width={VIEW.w - 48}
-          height={VIEW.h - 48}
-          fill="none"
-          stroke={figurePalette.ink}
-          strokeWidth="10"
-        />
-        <rect
-          x="52"
-          y="52"
-          width={VIEW.w - 104}
-          height={VIEW.h - 104}
           fill={figurePalette.card}
         />
-        <rect
-          x="88"
-          y="88"
-          width={VIEW.w - 176}
-          height={VIEW.h - 176}
-          fill="none"
-          stroke={figurePalette.ink}
-          strokeWidth="1.5"
-        />
 
+        {/* Who is speaking and when — the framing a scaled-up number can't
+            carry on its own, since it has no axis to be read off. */}
         <text
-          x="140"
-          y="180"
-          fontSize="34"
-          fill={figurePalette.ink}
-          opacity="0.75"
+          x={MARGIN_X}
+          y={Y.lead}
+          fontSize="52"
+          fill={figurePalette.foreground}
         >
-          {t("title")}
+          {leadLines.map((line, index) => (
+            <tspan key={line} x={MARGIN_X} dy={index === 0 ? 0 : LEAD_LEADING}>
+              {line}
+            </tspan>
+          ))}
         </text>
 
-        {BARS.map((bar, index) => {
-          const y = 300 + index * 130;
-          return (
-            <g key={bar.key}>
-              <text
-                x="140"
-                y={y}
-                fontSize="92"
-                fontWeight="700"
-                fill={bar.color}
-              >
-                {bar.percent}%
-              </text>
-              <rect
-                x={BAR_X}
-                y={y - 56}
-                width={bar.percent * SCALE}
-                height="64"
-                fill={bar.color}
-              />
-              <text
-                x={BAR_X + bar.percent * SCALE + 20}
-                y={y - 8}
-                fontSize="28"
-                fill={figurePalette.ink}
-              >
-                {t(`label_${bar.key}`)}
-              </text>
-            </g>
-          );
-        })}
+        <text
+          x={MARGIN_X}
+          y={Y.value}
+          fontSize="420"
+          fontWeight="700"
+          fill={figurePalette.accent}
+        >
+          {PERCENT}%
+        </text>
 
         <text
-          x="140"
-          y="530"
-          fontSize="24"
-          fill={figurePalette.ink}
-          opacity="0.75"
+          x={MARGIN_X}
+          y={Y.statement}
+          fontSize="72"
+          fontWeight="700"
+          fill={figurePalette.foreground}
         >
-          {t("source")}
+          {statementLines.map((line, index) => (
+            <tspan
+              key={line}
+              x={MARGIN_X}
+              dy={index === 0 ? 0 : STATEMENT_LEADING}
+            >
+              {line}
+            </tspan>
+          ))}
+          {/* Same block, same size, same weight — only the colour changes,
+              so the clause reads as the end of the sentence it is and not
+              as a separate line of display type. */}
+          <tspan
+            x={MARGIN_X}
+            dy={STATEMENT_LEADING}
+            fill={figurePalette.accent}
+          >
+            {t("cardStatementAccent")}
+          </tspan>
         </text>
       </svg>
-
-      <figcaption className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-        {t("caption")}
-      </figcaption>
-
+      {/* In the reading column under the card, not floated into the margin.
+          The margin column is desktop-only, so anything living there is a
+          second layout to reason about; these are the actions the card
+          exists for, and they belong in the one column every reader gets. */}
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"
           onClick={() => {
             if (!svgRef.current) return;
-            downloadSvgAsPng(
+            void downloadSvgAsPng(
               svgRef.current,
-              "o-que-o-publico-acha-do-museu.png",
+              "52-por-cento-acham-museus-monotonos.png",
               VIEW.w,
               VIEW.h,
             );
@@ -151,7 +179,7 @@ export function AudienceVerdict() {
         >
           {t("downloadPng")}
         </button>
-        <ShareLink />
+        <ShareLink labelKey="shareFigure" />
       </div>
     </figure>
   );

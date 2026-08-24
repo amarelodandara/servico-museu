@@ -19,9 +19,7 @@
     "institution": "UEMG",
     "institutionLabel": "Instituição",
     "institutionAlt": "Foto do prédio da UEMG",
-    "wordCountShort": "palavras",
-    "wordCountDigest": "palavras nessa versão",
-    "wordCountAcademic": "palavras no documento acadêmico"
+    "wordCountShort": "palavras"
   },
   "Sidenote": {
     "back": "Voltar"
@@ -40,25 +38,6 @@
     "colophonShadersLabel": "Shaders",
     "colophonStylingLabel": "Estilização"
   },
-  "BookCarousel": {
-    "label": "Carrossel de livros",
-    "previous": "Livro anterior",
-    "next": "Próximo livro",
-    "field_museology": "Museologia",
-    "field_serviceDesign": "Design de serviços",
-    "field_informationDesign": "Design da informação",
-    "field_intersection": "Intersecção dos campos",
-    "copyAll": "Copiar lista de leitura",
-    "listCopied": "Lista copiada"
-  },
-  "DocumentPile": {
-    "label": "Pilha de documentos",
-    "counter": "Documento {current} de {total}",
-    "previous": "Documento anterior",
-    "next": "Próximo documento",
-    "expand": "Ampliar documento",
-    "close": "Fechar"
-  },
   "PlanningLevels": {
     "strategicLabel": "Estratégico",
     "strategicDescription": "O que deve ser feito",
@@ -70,38 +49,11 @@
     "source": "Fonte: adaptado de IBRAM (2026)."
   },
   "Audience": {
-    "title": "Entre quem não frequenta museus com regularidade",
-    "label_monotonous": "acham o museu monótono",
-    "label_fun": "acham o museu divertido",
-    "source": "Instituto Oi Futuro + Consumoteca, 2019 — pesquisa no Museu do Amanhã",
-    "caption": "Entre os participantes que justificaram não frequentar museus com regularidade, 52% consideram o local monótono e 20%, divertido. Fonte: Instituto Oi Futuro e Consumoteca (2019), pesquisa realizada no Museu do Amanhã.",
-    "alt": "Gráfico de barras: entre quem não frequenta museus com regularidade, 52% acham o museu monótono e 20% acham o museu divertido.",
+    "cardLead": "Pesquisa do Instituto Oi Futuro e da\nConsumoteca em 2019, revelou:",
+    "cardStatement": "das pessoas que frequentam\nmuseus esporadicamente,",
+    "cardStatementAccent": "acham museus monótonos",
+    "alt": "Pesquisa do Instituto Oi Futuro e da Consumoteca em 2019: 52% das pessoas que frequentam museus esporadicamente acham museus monótonos.",
     "downloadPng": "Baixar como PNG"
-  },
-  "Cronograma": {
-    "phase_discovery": "Descoberta",
-    "phase_ideation": "Ideação",
-    "phase_prototyping": "Prototipação",
-    "phase_delivery": "Entrega",
-    "month_jul": "Julho",
-    "month_aug": "Agosto",
-    "month_sep": "Setembro",
-    "month_oct": "Outubro",
-    "month_nov": "Novembro",
-    "month_dec": "Dezembro",
-    "task_deskResearch": "Pesquisa Desk",
-    "task_fieldPlanning": "Planejamento pesquisa de campo",
-    "task_fieldExecution": "Execução pesquisa de campo: entrevistas e visitações",
-    "task_dataAnalysis": "Análise dos dados da pesquisa",
-    "task_alternatives": "Geração de alternativas framework",
-    "task_prototype": "Material de apresentação do Framework (protótipo)",
-    "task_dossierReview": "Revisão do Dossiê",
-    "task_presentation": "Elaboração da apresentação TCC",
-    "milestone_vacation": "Férias",
-    "milestone_alternativeSelection": "Seleção alternativa",
-    "milestone_finalDelivery": "Entrega final",
-    "caption": "Esquematização do cronograma de trabalho, julho a dezembro de 2026.",
-    "source": "Fonte: elaborado pelas autoras (2026)."
   },
   "Panorama": {
     "field_museology": "Museologia",
@@ -150,19 +102,9 @@
     "mailSubject": "Colaboração com a pesquisa A serviço do museu",
     "emailAddress": "Ou copie o endereço: {email}"
   },
-  "Outreach": {
-    "title": "Museus de Belo Horizonte em números",
-    "stat_museums": "museus na cidade",
-    "stat_educational": "com atividades educativas",
-    "stat_freeEntry": "com entrada gratuita",
-    "stat_guidedVisits": "oferecem visitas guiadas",
-    "footer": "A serviço do museu — pesquisa em design de serviços, UEMG, 2026",
-    "alt": "Quadro com quatro números sobre os museus de Belo Horizonte: 223 museus na cidade, 61,5% com atividades educativas, 87% com entrada gratuita e 68,3% oferecendo visitas guiadas.",
-    "caption": "O retrato dos museus de Belo Horizonte segundo o Cadastro Nacional de Museus (2025), com cálculos das autoras.",
-    "downloadPng": "Baixar como PNG"
-  },
   "Share": {
     "share": "Compartilhar pesquisa",
+    "shareFigure": "Compartilhar dado",
     "copied": "Link copiado!"
   },
   "NotFound": {

@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
 import { Drawer } from "vaul";
@@ -43,6 +44,14 @@ const PANEL_WIDTH = 256;
  * to the term's own vertical offset, and nothing about a pointer wants
  * drag physics. It keeps its own Escape handler and returns focus to the
  * term it came from — the two things Vaul is giving the mobile branch.
+ *
+ * The trigger is a `span` with a button role rather than a `<button>`, and
+ * that is the whole point of it. A `button` is an atomic inline-level box:
+ * even at `display: inline` a browser will not break its text across two
+ * lines, so a four-word term at the end of a line jumps to the next one
+ * whole and leaves a ragged hole behind it. The term is running text — it
+ * has to wrap like running text. The cost is wiring Enter and Space by
+ * hand, which is `onKeyDown` below.
  */
 export function GlossaryTerm({
   id,
@@ -56,7 +65,7 @@ export function GlossaryTerm({
   const [isDesktop, setIsDesktop] = useState(false);
   const [pos, setPos] = useState({ top: 0, left: 0 });
   const [origin, setOrigin] = useState("center");
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLSpanElement>(null);
   const panelId = useId();
 
   useEffect(() => {
@@ -72,7 +81,7 @@ export function GlossaryTerm({
     setOpen(false);
     // Focus goes back to the term rather than the top of the document, so
     // a keyboard reader resumes at the word they asked about.
-    buttonRef.current?.focus();
+    triggerRef.current?.focus();
   }, []);
 
   useEffect(() => {
@@ -87,7 +96,7 @@ export function GlossaryTerm({
   if (!entry) return <>{children}</>;
 
   const handleOpen = () => {
-    const rect = buttonRef.current?.getBoundingClientRect();
+    const rect = triggerRef.current?.getBoundingClientRect();
     if (rect) {
       const left = Math.min(
         rect.right + 16,
@@ -100,18 +109,29 @@ export function GlossaryTerm({
     setOpen(true);
   };
 
+  /* Enter and Space, because a `span` with a button role gets neither for
+     free — the element below is not a `button`, on purpose. See the note
+     on the component. */
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLSpanElement>) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    handleOpen();
+  };
+
   return (
-    <span className="relative">
-      <button
-        ref={buttonRef}
-        type="button"
+    <>
+      <span
+        ref={triggerRef}
+        role="button"
+        tabIndex={0}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={handleOpen}
-        className="inline appearance-none whitespace-nowrap cursor-help underline decoration-[var(--accent)] decoration-dotted underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        onKeyDown={onKeyDown}
+        className="cursor-help underline decoration-[var(--accent)] decoration-dotted underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
       >
         {children}
-      </button>
+      </span>
 
       {isDesktop ? (
         <OverlayPortal>
@@ -172,6 +192,6 @@ export function GlossaryTerm({
           </Drawer.Portal>
         </Drawer.Root>
       )}
-    </span>
+    </>
   );
 }

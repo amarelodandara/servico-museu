@@ -39,6 +39,14 @@
 
     --accent: var(--blue-500);
 
+    /* How far the sidenote's tint falls from its rule before the note
+       is just sitting on the page. */
+    --sidenote-fade: 4.5rem;
+
+    /* Air between anything in the margin column and the reading
+       column it sits beside. */
+    --aside-gutter: 2.5rem;
+
     --shadow-hairline: 0 0 0 1px rgb(0 0 0 / 0.06);
     --shadow-inset-frame:
       inset 0 0 0 1px rgb(0 0 0 / 0.035), inset 0 1px 4px rgb(0 0 0 / 0.02);
@@ -191,11 +199,18 @@ body {
     clear: right;
     width: 75%;
     margin-right: -75%;
+
+    /* The gutter between the margin column and the reading column, and it
+       belongs here rather than on `.sidenote-desktop` where it used to sit:
+       every aside needs the same air, not just the numbered notes. Padding
+       rather than margin so the 75%/-75% geometry above still lands the box
+       on the same grid columns — the gap is taken out of the content, not
+       added to the box. */
+    padding-left: var(--aside-gutter);
   }
 
   .sidenote-desktop {
     display: block;
-    padding-left: 2.5rem;
     margin-top: 0.75rem;
     margin-bottom: 0.75rem;
     font-family: var(--font-lato), sans-serif;
@@ -248,12 +263,21 @@ body {
     width: fit-content;
     border-top: 1px solid var(--blue-200);
 
+    /* The tint is a fade off the rule, not a wash over the whole note: it
+       runs a fixed `--sidenote-fade` down from the top and the rest of the
+       block sits on the page background, so a long note doesn't get a
+       proportionally longer gradient than a short one. `background-size`
+       fixes the length; the stops stay percentages of that box, and the
+       dark and highlighted variants below only swap `background-image`, so
+       they inherit the sizing from here. */
     background-image: linear-gradient(
       to bottom,
       var(--blue-50) 0%,
       color-mix(in oklab, var(--blue-50) 35%, transparent) 55%,
       transparent 100%
     );
+    background-size: 100% var(--sidenote-fade);
+    background-repeat: no-repeat;
 
     padding: 0.6rem 0.75rem;
     margin-left: -0.75rem;

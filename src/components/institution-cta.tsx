@@ -5,7 +5,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import { ContactChannels, CONTACT_EMAIL } from "@/components/contact-channels";
 import { ResearchTimeline } from "@/components/research-timeline";
 import { INSTITUTIONS, type Institution } from "@/content/institutions";
-import { FIELD_CLASS } from "@/components/ui/field";
+import { FIELD_CLASS, FIELD_MATCHED_CLASS } from "@/components/ui/field";
 import { fuzzySearch, normalize } from "@/lib/fuzzy";
 
 /**
@@ -165,7 +165,7 @@ export function InstitutionCta() {
                   setActiveIndex(0);
                 }}
                 onKeyDown={onKeyDown}
-                className={FIELD_CLASS}
+                className={selected ? FIELD_MATCHED_CLASS : FIELD_CLASS}
               />
 
               {showList && (

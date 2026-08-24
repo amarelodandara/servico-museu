@@ -9,49 +9,166 @@ import { buttonClass } from "@/components/ui/button";
 
 /**
  * The research-panorama Venn: museology ∩ service design ∩ information
- * design, with this research at the center. Drawn with literal hexes from
- * figure-palette.ts (not CSS vars) so the SVG serializes cleanly into the
- * PNG download the pitch specs for email attachments.
+ * design, with this research at the centre.
+ *
+ * The three fields are drawn as provisional things — soft tints behind
+ * dashed outlines, one pastel each — and the intersection is drawn as a
+ * settled one: a solid outline and a filled accent-blue interior, the only
+ * saturated shape in the figure. That contrast is the argument. The fields
+ * are territories the work borrows from; the overlap is where the work
+ * actually is.
+ *
+ * The centre is a real path, not a disc faked over the top: `lensPath`
+ * below builds the three-arc curved triangle from the circles themselves,
+ * so it stays exact if the geometry is ever retuned.
+ *
+ * Rendered in the reading column rather than the margin: the margin column
+ * only exists from `lg` up, so a figure placed there is really two layouts,
+ * and this one is part of the argument rather than an aside to it.
+ *
+ * Set in Lato, the face the site already uses for everything that labels
+ * something rather than says it: captions, sidenotes, buttons — including
+ * this figure's own caption, directly underneath. Inter at semibold read as
+ * chunky and generic here. `audience-verdict.tsx` stays on Inter because it
+ * is a poster that travels on its own, not apparatus inside an article.
+ *
+ * Every colour is a literal hex rather than a CSS variable: the PNG export
+ * serializes this SVG into an isolated document that cannot resolve custom
+ * properties. See `lib/svg-png.ts`.
  */
-const VIEW = { w: 640, h: 540 };
-const CIRCLES = [
+const VIEW = { w: 800, h: 815 };
+
+/** Radius of each field circle, and the centre-to-centre distance between
+ *  them — separation slightly under the radius, so every circle very nearly
+ *  passes through the other two centres and the shared middle is generous
+ *  enough to set two words in. */
+const RADIUS = 232;
+const SEPARATION = 226;
+
+/** Equilateral, apex down, sitting a little above the frame's middle to
+ *  leave the bottom label its room. */
+const CIRCUMRADIUS = SEPARATION / Math.sqrt(3);
+const CLUSTER = { x: VIEW.w / 2, y: 360 };
+
+/**
+ * Barely-there washes: pale and pulled well down in chroma, closer to three
+ * greys that remember a hue than to three colours. That is the point —
+ * everything saturated in this figure should be the intersection, and the
+ * fields only have to be told apart from each other, not noticed. Blue is
+ * left out of the three on purpose, since blue is what the middle means.
+ */
+const FIELDS = [
   {
     key: "museology",
-    cx: 248,
-    cy: 210,
-    color: figurePalette.pink,
-    labelX: 130,
-    labelY: 66,
+    /** Degrees clockwise from 3 o'clock, in SVG's y-down space. */
+    angle: 210,
+    tint: "#F5EBEF",
+    line: "#C9AEB8",
+    labelX: 24,
+    labelY: 46,
     anchor: "start",
   },
   {
     key: "serviceDesign",
-    cx: 392,
-    cy: 210,
-    color: figurePalette.yellow,
-    labelX: 510,
-    labelY: 66,
+    angle: 330,
+    tint: "#F4F0E6",
+    line: "#C3B9A0",
+    labelX: VIEW.w - 24,
+    labelY: 46,
     anchor: "end",
   },
   {
     key: "informationDesign",
-    cx: 320,
-    cy: 336,
-    color: figurePalette.magenta,
-    labelX: 320,
-    labelY: 512,
+    angle: 90,
+    tint: "#ECEAF2",
+    line: "#AFA9BE",
+    labelX: VIEW.w / 2,
+    labelY: 782,
     anchor: "middle",
   },
 ] as const;
-const RADIUS = 148;
+
+/**
+ * Two steps down the blue ramp from the fill rather than one. At one step
+ * the outline and the interior read as the same flat shape, and the middle
+ * lost the drawn, deliberate edge that is half of what separates it from
+ * the dashed provisional circles around it.
+ */
+const CENTER_LINE = "#10437e";
+
+const DASH = "14 11";
+
+type Point = { x: number; y: number };
+
+function center(angle: number): Point {
+  const radians = (angle * Math.PI) / 180;
+  return {
+    x: CLUSTER.x + CIRCUMRADIUS * Math.cos(radians),
+    y: CLUSTER.y + CIRCUMRADIUS * Math.sin(radians),
+  };
+}
+
+/** The two points where two equal circles cross. */
+function crossings(a: Point, b: Point): [Point, Point] {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const span = Math.hypot(dx, dy);
+  const midX = a.x + dx / 2;
+  const midY = a.y + dy / 2;
+  const reach = Math.sqrt(RADIUS * RADIUS - (span / 2) * (span / 2));
+  const offsetX = (-dy / span) * reach;
+  const offsetY = (dx / span) * reach;
+  return [
+    { x: midX + offsetX, y: midY + offsetY },
+    { x: midX - offsetX, y: midY - offsetY },
+  ];
+}
+
+/** Of two crossings, the one that also falls inside the third circle. */
+function innerCrossing(a: Point, b: Point, third: Point): Point {
+  const [first, second] = crossings(a, b);
+  return Math.hypot(first.x - third.x, first.y - third.y) < RADIUS
+    ? first
+    : second;
+}
+
+/**
+ * The three-arc curved triangle every circle shares.
+ *
+ * Each corner sits on two circles, so the arc joining two corners belongs
+ * to the circle they have in common: the corner from A∩B and the corner
+ * from A∩C are both on A, and so on. All three arcs are minor and run
+ * clockwise, which holds for any equal-radius triangle arranged like this
+ * one — hence the constant `0 1` flags rather than computed ones.
+ */
+function lensPath(a: Point, b: Point, c: Point): string {
+  const onA = innerCrossing(a, b, c);
+  const onB = innerCrossing(b, c, a);
+  const onC = innerCrossing(a, c, b);
+
+  const arc = (to: Point) =>
+    `A ${RADIUS} ${RADIUS} 0 0 1 ${to.x.toFixed(2)} ${to.y.toFixed(2)}`;
+
+  return [
+    `M ${onB.x.toFixed(2)} ${onB.y.toFixed(2)}`,
+    arc(onC),
+    arc(onA),
+    arc(onB),
+    "Z",
+  ].join(" ");
+}
 
 export function PanoramaVenn() {
   const t = copy("Panorama");
   const svgRef = useRef<SVGSVGElement>(null);
 
+  const centres = FIELDS.map((field) => center(field.angle));
+  const [museology, serviceDesign, informationDesign] = centres;
+  const lens = lensPath(museology, serviceDesign, informationDesign);
+
   const downloadPng = () => {
     if (!svgRef.current) return;
-    downloadSvgAsPng(
+    void downloadSvgAsPng(
       svgRef.current,
       "panorama-a-servico-do-museu.png",
       VIEW.w,
@@ -67,57 +184,80 @@ export function PanoramaVenn() {
         viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
         role="img"
         aria-label={t("vennAlt")}
-        className="w-full max-w-xl"
-        style={{
-          fontFamily: "var(--font-lato), sans-serif",
-        }}
+        className="w-full"
+        fontFamily="var(--font-lato), sans-serif"
       >
-        {CIRCLES.map((circle) => (
+        {/* An explicit ground, not the page showing through. The tints are
+            mixed for white and the labels are set in near-black, so on a dark
+            page the figure would lose its labels entirely — and the exported
+            PNG has to be the same picture as the one on screen. */}
+        <rect
+          x="0"
+          y="0"
+          width={VIEW.w}
+          height={VIEW.h}
+          fill={figurePalette.card}
+        />
+
+        {FIELDS.map((field, index) => (
           <circle
-            key={circle.key}
-            cx={circle.cx}
-            cy={circle.cy}
+            key={field.key}
+            cx={centres[index].x}
+            cy={centres[index].y}
             r={RADIUS}
-            fill={circle.color}
-            fillOpacity="0.28"
-            stroke={circle.color}
+            fill={field.tint}
+            fillOpacity="0.72"
+            stroke={field.line}
             strokeWidth="2.5"
+            strokeDasharray={DASH}
           />
         ))}
-        {CIRCLES.map((circle) => (
+
+        <path
+          d={lens}
+          fill={figurePalette.accent}
+          stroke={CENTER_LINE}
+          strokeWidth="3"
+        />
+
+        {FIELDS.map((field) => (
           <text
-            key={`${circle.key}-label`}
-            x={circle.labelX}
-            y={circle.labelY}
-            textAnchor={circle.anchor}
-            fontSize="20"
-            fontWeight="700"
-            fill={figurePalette.ink}
+            key={`${field.key}-label`}
+            x={field.labelX}
+            y={field.labelY}
+            textAnchor={field.anchor}
+            fontSize="28"
+            fill={figurePalette.foreground}
           >
-            {t(`field_${circle.key}`)}
+            {t(`field_${field.key}`)}
           </text>
         ))}
+
+        {/* White, because it is set on the one saturated shape in the
+            figure. */}
         <text
-          x="320"
-          y="248"
+          x={CLUSTER.x}
+          y="362"
           textAnchor="middle"
-          fontSize="17"
+          fontSize="30"
           fontWeight="700"
-          fill={figurePalette.ink}
+          fill={figurePalette.card}
         >
-          <tspan x="320" dy="0">
+          <tspan x={CLUSTER.x} dy="0">
             {t("centerLine1")}
           </tspan>
-          <tspan x="320" dy="22">
+          <tspan x={CLUSTER.x} dy="40">
             {t("centerLine2")}
           </tspan>
         </text>
       </svg>
 
-      <figcaption className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+      <figcaption className="font-lato mt-2 text-sm text-neutral-600 dark:text-neutral-400">
         {t("vennCaption")}
       </figcaption>
 
+      {/* A row: the figure sits in the reading column now, which has the
+          measure for both buttons on one line. */}
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"
@@ -126,7 +266,7 @@ export function PanoramaVenn() {
         >
           {t("downloadPng")}
         </button>
-        <ShareLink />
+        <ShareLink labelKey="shareFigure" />
       </div>
     </figure>
   );

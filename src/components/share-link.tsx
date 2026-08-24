@@ -7,17 +7,20 @@ import { LabelSwap, SwapLabel } from "@/components/ui/label-swap";
 
 /**
  * Share action for a page or a specific figure: uses the native share sheet
- * where available, falling back to copying the URL. `hash` targets a
- * heading/figure id so individual viz pieces get their own shareable link.
- * One copy everywhere it appears — no `label` override — so it reads as
- * the same action wherever it shows up.
+ * where available, falling back to copying the URL.
  *
- * `surface` says what the button is sitting on. The default follows the
- * page into dark mode; `"light"` drops the dark variants for the footer's
- * paper mat, which stays white in either scheme — there, dark-mode styling
- * would put a dark hover fill under dark text.
+ * `labelKey` picks which of the two `Share` strings the button carries. It
+ * used to be one copy everywhere on the grounds that it's one action — but
+ * next to a figure that isn't true from the reader's side: the button sits
+ * under a chart, beside a "download this as PNG", and "compartilhar
+ * pesquisa" there promises the whole study rather than the number they're
+ * looking at. `"shareFigure"` says what's actually being passed along.
  */
-export function ShareLink() {
+export function ShareLink({
+  labelKey = "share",
+}: {
+  labelKey?: "share" | "shareFigure";
+}) {
   const t = copy("Share");
   const [copied, setCopied] = useState(false);
 
@@ -36,7 +39,7 @@ export function ShareLink() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const idle = t("share");
+  const idle = t(labelKey);
 
   return (
     <button
