@@ -8,11 +8,14 @@ import { ScrollLink } from "@/components/scroll-link";
 import { DigestUnfold } from "@/components/digest-unfold";
 import { HeroShader } from "@/components/hero-shader";
 import { CollaborateNudge } from "@/components/collaborate-nudge";
+import { ResearchJsonLd } from "@/components/research-jsonld";
 
 export default function DigestPage() {
   const t = copy("Digest");
   return (
     <div className="text-[var(--foreground)]">
+      <ResearchJsonLd />
+
       {/* Fixed to the viewport, so it sits outside the reading column
           entirely rather than in the section it used to hang off. */}
       <CollaborateNudge />

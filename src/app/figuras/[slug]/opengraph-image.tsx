@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { copy } from "@/lib/copy";
 import { figureLight } from "@/lib/figure-palette";
-import { FIGURE_SLUGS } from "@/content/figures";
+import { FIGURE_SLUGS, findFigure } from "@/content/figures";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -52,6 +52,14 @@ export default async function Image({
   const { slug } = await params;
   const t = copy("Figure");
 
+  /* The banner named the audience card on both previews — a Venn diagram
+     went out over WhatsApp calling itself "um dado da pesquisa". Each
+     figure carries its own label now, lowercased where it runs on from the
+     title, the way the digest's subtitle is. `findFigure` is allowed to
+     miss; here it cannot, since the route prerenders from `FIGURE_SLUGS`. */
+  const found = findFigure(slug);
+  const figure = found ? copy(found.namespace)("figureLabel").toLowerCase() : "";
+
   return new ImageResponse(
     (
       <div
@@ -73,7 +81,7 @@ export default async function Image({
             color: "#606771",
           }}
         >
-          {t("previewTitle")}
+          {t("previewTitle", { figure })}
         </div>
 
         <div

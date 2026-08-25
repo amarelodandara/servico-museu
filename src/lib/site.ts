@@ -1,0 +1,44 @@
+import { copy } from "@/lib/copy";
+
+/**
+ * The site's own address, and the metadata that has to say the same thing
+ * on every page.
+ *
+ * `SITE_URL` was written out three times — `layout.tsx`, `sitemap.ts` and
+ * `robots.ts` each read the variable and each carried its own localhost
+ * fallback. One copy, so a change to the fallback cannot reach two of the
+ * three and leave the third pointing somewhere else.
+ */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+/** The name the site calls itself, from the same string the hero prints. */
+export const SITE_NAME = copy("Digest")("title");
+
+/**
+ * The Open Graph fields that describe the *site* rather than a page:
+ * whose it is, what language it is in, what to call it in a card's
+ * attribution line.
+ *
+ * They are exported rather than declared once in the root layout because
+ * metadata merges shallowly — a segment that sets `openGraph` at all
+ * replaces the parent's whole object, so a page adding its own title would
+ * silently drop the locale and the site name unless it spreads these back
+ * in.
+ */
+export const OPEN_GRAPH_SITE = {
+  type: "website",
+  locale: "pt_BR",
+  siteName: SITE_NAME,
+} as const;
+
+/**
+ * Who wrote it, in the order the page introduces them. The advisor is
+ * named in the structured data as a contributor rather than here: a
+ * `<meta name="author">` naming her would say she wrote it.
+ */
+export const AUTHORS = [{ name: "Letícia França" }, { name: "Nicoly Dandara" }];
+
+/** The advisor, and the institution the research was done at. */
+export const ADVISOR = "Simone Souza";
+export const INSTITUTION = "Universidade do Estado de Minas Gerais";

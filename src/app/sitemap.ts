@@ -1,23 +1,21 @@
 import type { MetadataRoute } from "next";
-import { FIGURE_SLUGS } from "@/content/figures";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { SITE_URL } from "@/lib/site";
 
 /**
- * The digest, and the two figure pages that exist so a shared figure has
- * something of its own to be. They are listed at a lower priority than the
- * digest on purpose: each is a single drawing and a way back, worth finding
- * but not worth finding *first*.
+ * The digest, and nothing else.
+ *
+ * The two figure routes were listed here until they were given a canonical
+ * of `/` — they exist so that passing a figure on passes on the figure,
+ * not so that a search lands on one drawing with the argument it belongs to
+ * a press away. Listing a page while its own head names a different address
+ * as the real one asks a crawler to settle a contradiction; saying it once
+ * is better. Sharing is untouched by this: a card is built from the tags on
+ * the page a scraper fetched, and neither the sitemap nor the canonical
+ * has any part in it.
+ *
+ * `academic.pdf` is deliberately absent for the same reason — a PDF that
+ * ranks is a PDF that takes the reader past the site.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  return [
-    { url: `${SITE_URL}/`, lastModified, priority: 1 },
-    ...FIGURE_SLUGS.map((slug) => ({
-      url: `${SITE_URL}/figuras/${slug}`,
-      lastModified,
-      priority: 0.5,
-    })),
-  ];
+  return [{ url: `${SITE_URL}/`, lastModified: new Date(), priority: 1 }];
 }

@@ -51,6 +51,7 @@
     "cardStatement": "das pessoas que frequentam\nmuseus esporadicamente,",
     "cardStatementAccent": "acham museus monótonos",
     "alt": "Pesquisa do Instituto Oi Futuro e da Consumoteca em 2019: 52% das pessoas que frequentam museus esporadicamente acham museus monótonos.",
+    "figureLabel": "Um dado da pesquisa",
     "downloadPng": "Baixar como PNG",
     "downloadFailed": "Não deu para baixar"
   },
@@ -62,14 +63,13 @@
     "centerLine2": "pesquisa",
     "vennAlt": "Diagrama de Venn com três círculos: museologia, design de serviços e design da informação. Esta pesquisa está na intersecção dos três.",
     "vennCaption": "O panorama da pesquisa: cada campo empresta suas ferramentas, e o trabalho vive onde os três se encontram.",
+    "figureLabel": "O panorama da pesquisa",
     "downloadPng": "Baixar como PNG",
     "downloadFailed": "Não deu para baixar"
   },
   "Figure": {
-    "title": "Um dado da pesquisa",
-    "eyebrow": "um dado da pesquisa",
     "backToDigest": "Ler a pesquisa",
-    "previewTitle": "A serviço do museu — um dado da pesquisa"
+    "previewTitle": "A serviço do museu — {figure}"
   },
   "Cta": {
     "title": "Seu museu combina com essa pesquisa?",

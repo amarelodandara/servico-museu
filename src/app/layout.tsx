@@ -4,6 +4,7 @@ import { Agentation } from "agentation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FrameMark } from "@/components/frame-mark";
 import { ColorPanel } from "@/components/color-panel";
+import { AUTHORS, OPEN_GRAPH_SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const neuton = Neuton({
@@ -36,12 +37,10 @@ export const metadata: Metadata = {
    * OG and Twitter image URLs resolve against this base, and a crawler or a
    * WhatsApp preview can't fetch anything from localhost — so this is set in
    * Vercel (Production and Preview) rather than left to the fallback. The
-   * localhost fallback exists for `next dev` alone; `sitemap.ts` and
-   * `robots.ts` read the same variable.
+   * localhost fallback exists for `next dev` alone, and lives in
+   * `lib/site.ts` — `sitemap.ts` and `robots.ts` read it from there too.
    */
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  ),
+  metadataBase: new URL(SITE_URL),
   /*
    * A template, so a child segment's own title says which site it belongs
    * to. The 404's title used to read "esta página não existe" and nothing
@@ -52,6 +51,24 @@ export const metadata: Metadata = {
     template: "%s — A serviço do museu",
   },
   description: "Diretrizes de experiência para a instituição museo-educativa.",
+
+  /*
+   * One address for the digest, so the tracking parameters a share picks up
+   * on the way out — LinkedIn appends its own — don't read as a separate
+   * page each. Every route sets this to `/`: see the figure routes, which
+   * are share targets rather than destinations of their own.
+   */
+  alternates: { canonical: "/" },
+
+  authors: AUTHORS,
+
+  /*
+   * Title and description are filled in from the two above when a segment
+   * leaves them out, but the three site-level fields are not — without
+   * them a card has no attribution line and a crawler has to guess at the
+   * language.
+   */
+  openGraph: { ...OPEN_GRAPH_SITE, url: "/" },
 
   /*
    * Declared rather than left to the `icon.png` file convention, because
