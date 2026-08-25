@@ -22,21 +22,41 @@ export function ShareLink({
   labelKey?: "share" | "shareFigure";
 }) {
   const t = copy("Share");
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+
+  const flash = (next: "copied" | "failed") => {
+    setState(next);
+    setTimeout(() => setState("idle"), next === "copied" ? 2000 : 4000);
+  };
 
   const share = async () => {
     const url = window.location.origin + window.location.pathname;
+
     if (navigator.share) {
       try {
         await navigator.share({ url });
         return;
-      } catch {
-        // dismissed the sheet — fall through to copy
+      } catch (error) {
+        /* A dismissed sheet rejects with `AbortError`, and a dismissal is
+           not a failure — the reader thought better of it, and copying the
+           link anyway is the opposite of what they asked for. Anything else
+           is a real failure of the sheet, and copying is the right fallback
+           for that. */
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
       }
     }
-    await navigator.clipboard.writeText(url);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+
+    try {
+      /* No `navigator.clipboard` at all on a page the browser does not treat
+         as secure, so this is reached as a property access on undefined
+         rather than a rejection. */
+      await navigator.clipboard.writeText(url);
+      flash("copied");
+    } catch {
+      flash("failed");
+    }
   };
 
   const idle = t(labelKey);
@@ -44,12 +64,13 @@ export function ShareLink({
   return (
     <button
       type="button"
-      onClick={share}
+      onClick={() => void share()}
       className={buttonClass({ variant: "primary", className: "w-fit" })}
     >
       <LabelSwap>
-        <SwapLabel visible={!copied}>{idle}</SwapLabel>
-        <SwapLabel visible={copied}>{t("copied")}</SwapLabel>
+        <SwapLabel visible={state === "idle"}>{idle}</SwapLabel>
+        <SwapLabel visible={state === "copied"}>{t("copied")}</SwapLabel>
+        <SwapLabel visible={state === "failed"}>{t("failed")}</SwapLabel>
       </LabelSwap>
     </button>
   );

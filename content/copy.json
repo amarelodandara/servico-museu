@@ -107,7 +107,8 @@
   "Share": {
     "share": "Compartilhar pesquisa",
     "shareFigure": "Compartilhar dado",
-    "copied": "Link copiado!"
+    "copied": "Link copiado!",
+    "failed": "Não deu para copiar"
   },
   "NotFound": {
     "eyebrow": "esta página não existe",
