@@ -119,6 +119,7 @@
     "label": "Convite para participar da pesquisa",
     "text": "Essa pesquisa depende de quem trabalha dentro dos museus.",
     "cta": "Quero participar",
-    "backToTop": "Voltar ao topo"
+    "backToTop": "Voltar ao topo",
+    "close": "Fechar o convite"
   }
 }

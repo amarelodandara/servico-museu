@@ -1,7 +1,7 @@
 "use client";
 
 import { copy } from "@/lib/copy";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrollLink } from "@/components/scroll-link";
 import { buttonClass } from "@/components/ui/button";
 import { OVERLAY_BANNER, OVERLAY_POPOVER } from "@/components/ui/overlay";
@@ -19,19 +19,25 @@ const TARGET_ID = "colaborar";
  */
 const SEEN_KEY = "nudge-seen";
 
+/** Air between the banner and whatever edge it is currently hanging from. */
+const GAP = "0.75rem";
+
 /**
- * A minute in, a full-width banner slides down from the top of the page
- * inviting the reader to take part; taking it up scrolls to the form at the
- * foot of the page and leaves a way back.
+ * A minute in, a card floats in at the top of the page inviting the reader
+ * to take part; taking it up scrolls to the form at the foot of the page and
+ * leaves a way back.
  *
  * The delay is the whole point. Asking on arrival asks someone who has not
  * yet read what they would be agreeing to; a minute is long enough that
  * anyone still here is reading rather than passing through, which is the
  * only population worth interrupting.
  *
- * There is no "not now": the banner is a strip at the edge of the page
- * rather than something covering what is being read, so the way past it is
- * to keep reading. Accepting is what dismisses it.
+ * It is a card inset from all four sides rather than a strip pinned across
+ * the window, and it hangs off the navigation bar's bottom edge rather than
+ * the viewport's: at the top of the page it sits below the lamp, and as the
+ * reader scrolls and the bar leaves, it rides up and settles a hair below
+ * the top edge. That is what keeps the lamp reachable — the site's only
+ * other chrome control used to spend the rest of the visit underneath this.
  *
  * Both pieces live in one component because they are two halves of one
  * gesture — the return button exists precisely because the invitation moved
@@ -42,16 +48,58 @@ export function CollaborateNudge() {
   const t = copy("Nudge");
   const [open, setOpen] = useState(false);
   const [travelled, setTravelled] = useState(false);
+  const bannerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (sessionStorage.getItem(SEEN_KEY)) return;
-    const timer = setTimeout(() => setOpen(true), DELAY_MS);
+    const timer = setTimeout(() => {
+      setOpen(true);
+      /* Marked seen on being *shown*, not on being accepted. The reader who
+         ignores the banner is exactly the reader who has answered it, and
+         asking them again on the next reload is the interruption this delay
+         exists to avoid. */
+      sessionStorage.setItem(SEEN_KEY, "1");
+    }, DELAY_MS);
     return () => clearTimeout(timer);
   }, []);
 
+  /*
+   * The handoff from the navigation bar to the viewport edge. The bar is in
+   * the normal flow, so its bottom edge in viewport coordinates *is* the
+   * offset wanted — it walks up on its own as the page scrolls, and
+   * clamping at zero is what parks the card at the top once the bar is
+   * gone. Written to a custom property through the ref rather than to
+   * state: this runs on every scroll frame, and re-rendering the subtree at
+   * that rate to move one element is work nobody asked for.
+   */
+  useEffect(() => {
+    const banner = bannerRef.current;
+    if (!banner || !open) return;
+
+    let frame = 0;
+    const place = () => {
+      frame = 0;
+      const nav = document.querySelector("nav");
+      const below = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+      banner.style.setProperty("--nudge-top", `${below}px`);
+    };
+    const schedule = () => {
+      if (frame !== 0) return;
+      frame = requestAnimationFrame(place);
+    };
+
+    place();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      if (frame !== 0) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [open]);
+
   const accept = () => {
     setOpen(false);
-    sessionStorage.setItem(SEEN_KEY, "1");
     setTravelled(true);
   };
 
@@ -78,13 +126,15 @@ export function CollaborateNudge() {
         with a focusable control that materialised unannounced.
       */}
       <aside
+        ref={bannerRef}
         aria-label={t("label")}
         role="status"
         data-open={open}
-        className={`${OVERLAY_BANNER} fixed inset-x-0 top-0 z-50 flex items-center gap-4 bg-[var(--accent)] px-4 py-3 text-white shadow-[var(--shadow-high)] sm:justify-center sm:gap-6`}
+        style={{ top: `calc(${GAP} + var(--nudge-top, 0px))` }}
+        className={`${OVERLAY_BANNER} fixed inset-x-[10%] z-50 flex items-center gap-4 rounded-2xl border border-black/8 bg-[var(--raise-plate)] px-4 py-3 text-[var(--foreground)] shadow-[var(--shadow-higher)] sm:justify-center sm:gap-6 dark:border-white/10`}
       >
         {/*
-          Below `sm` the line is wider than the strip, so the track carries
+          Below `sm` the line is wider than the card, so the track carries
           it twice and loops; from `sm` up it fits and simply centres. The
           duplicate is the loop's second half, not content — hidden from
           assistive tech, and gone entirely once the animation is off.
@@ -102,13 +152,46 @@ export function CollaborateNudge() {
           targetId={TARGET_ID}
           onNavigate={accept}
           className={buttonClass({
-            variant: "secondary",
+            variant: "primary",
             size: "sm",
             className: "shrink-0",
           })}
         >
           {t("cta")}
         </ScrollLink>
+
+        {/*
+          An icon and nothing else. A worded dismissal next to a worded
+          invitation reads as a second offer and asks to be compared with
+          the first; an X is the one control on a card whose meaning nobody
+          has to weigh.
+        */}
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label={t("close")}
+          title={t("close")}
+          className={buttonClass({
+            variant: "tertiary",
+            size: "sm",
+            className: "shrink-0 px-2",
+          })}
+        >
+          <svg
+            viewBox="0 0 16 16"
+            aria-hidden
+            focusable="false"
+            className="h-4 w-4"
+          >
+            <path
+              d="M4 4 L12 12 M12 4 L4 12"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </svg>
+        </button>
       </aside>
 
       {/*
@@ -116,18 +199,28 @@ export function CollaborateNudge() {
         the other end of the document — and only ever shown to someone this
         component sent there, so it is a return ticket rather than a general
         scroll-to-top affordance.
+
+        The entrance rides a wrapper rather than the button itself. Both the
+        raised control and the popover entrance drive `scale`, and putting
+        both on one element leaves the winner to Tailwind's generation order
+        rather than to intent — so the wrapper owns appearing and the button
+        owns being pressed.
       */}
-      <button
-        type="button"
-        onClick={backToTop}
+      <div
         data-open={travelled}
-        className={buttonClass({
-          variant: "secondary",
-          className: `${OVERLAY_POPOVER} fixed right-6 bottom-6 z-40 shadow-[var(--shadow-higher)]`,
-        })}
+        className={`${OVERLAY_POPOVER} fixed right-6 bottom-6 z-40`}
       >
-        {t("backToTop")}
-      </button>
+        <button
+          type="button"
+          onClick={backToTop}
+          className={buttonClass({
+            variant: "secondary",
+            className: "shadow-[var(--shadow-higher)]",
+          })}
+        >
+          {t("backToTop")}
+        </button>
+      </div>
     </>
   );
 }
