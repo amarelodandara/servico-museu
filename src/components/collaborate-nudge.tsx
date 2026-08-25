@@ -3,7 +3,7 @@
 import { copy } from "@/lib/copy";
 import { useEffect, useRef, useState } from "react";
 import { ScrollLink } from "@/components/scroll-link";
-import { buttonClass } from "@/components/ui/button";
+import { QUIET_ICON, buttonClass } from "@/components/ui/button";
 import { OVERLAY_BANNER, OVERLAY_POPOVER } from "@/components/ui/overlay";
 
 /**
@@ -136,31 +136,31 @@ export function CollaborateNudge() {
         role="status"
         data-open={open}
         style={{ top: `calc(${GAP} + var(--nudge-top, 0px))` }}
-        className={`${OVERLAY_BANNER} fixed inset-x-[10%] z-50 flex items-center gap-4 rounded-2xl border border-black/8 bg-[var(--raise-plate)] px-4 py-3 text-[var(--foreground)] shadow-[var(--shadow-higher)] sm:justify-center sm:gap-6 dark:border-white/10`}
+        /* Sized by what it says, not by the window. It was pinned to
+           `inset-x-[10%]`, which stretched one short sentence across most
+           of a desktop screen and left the invitation floating in the
+           middle of a mostly empty plate. `w-fit` centred on the viewport,
+           with a max-width so a phone still gets its margins. */
+        className={`${OVERLAY_BANNER} fixed left-1/2 z-50 flex w-fit max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-4 rounded-2xl border border-black/8 bg-[var(--raise-plate)] px-5 py-3 text-[var(--foreground)] shadow-[var(--shadow-higher)] sm:gap-6 dark:border-white/10`}
       >
         {/*
-          Below `sm` the line is wider than the card, so the track carries
-          it twice and loops; from `sm` up it fits and simply centres. The
-          duplicate is the loop's second half, not content — hidden from
-          assistive tech, and gone entirely once the animation is off.
+          The line wraps rather than scrolling. It used to be a marquee: the
+          card was pinned across most of the window, one sentence set
+          `nowrap` overflowed it on a phone, and a second copy of the text
+          made the loop seamless. A card sized by its own content cannot
+          overflow on a wide screen, so the marquee had nothing left to do
+          there and would have scrolled a line that already fitted; on a
+          narrow one it is a sentence, and a sentence is allowed two lines.
         */}
-        <div className="min-w-0 flex-1 overflow-hidden sm:flex-none sm:overflow-visible">
-          <div className="font-lato flex w-max animate-marquee text-sm whitespace-nowrap sm:w-auto sm:animate-none motion-reduce:w-auto motion-reduce:animate-none motion-reduce:whitespace-normal">
-            <span className="pr-10 sm:pr-0">{t("text")}</span>
-            <span aria-hidden className="pr-10 sm:hidden motion-reduce:hidden">
-              {t("text")}
-            </span>
-          </div>
-        </div>
+        <p className="font-lato min-w-0 text-sm text-balance">{t("text")}</p>
 
         <ScrollLink
           targetId={TARGET_ID}
           onNavigate={accept}
-          className={buttonClass({
-            variant: "primary",
-            size: "sm",
-            className: "shrink-0",
-          })}
+          /* The same control as the landing page's "Ler resumo": `primary`
+             at the default size. It was a size down, which read as a
+             lesser version of the same offer. */
+          className={buttonClass({ variant: "primary", className: "shrink-0" })}
         >
           {t("cta")}
         </ScrollLink>
@@ -170,17 +170,17 @@ export function CollaborateNudge() {
           invitation reads as a second offer and asks to be compared with
           the first; an X is the one control on a card whose meaning nobody
           has to weigh.
+
+          `QUIET_ICON` rather than a button variant: the raised tiers all
+          rise a plate under the pointer, which is far too much ceremony
+          for a dismissal sitting beside the thing being offered.
         */}
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label={t("close")}
           title={t("close")}
-          className={buttonClass({
-            variant: "tertiary",
-            size: "sm",
-            className: "shrink-0 px-2",
-          })}
+          className={`${QUIET_ICON} shrink-0`}
         >
           <svg
             viewBox="0 0 16 16"

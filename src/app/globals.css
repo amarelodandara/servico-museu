@@ -121,21 +121,6 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-
-  /* The nudge banner's small-screen loop. The track holds the line twice,
-     so a -50% travel lands the second copy exactly where the first began
-     and the seam never shows. Slow on purpose: it is a line to read, not
-     an animation to watch. */
-  --animate-marquee: marquee 26s linear infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 @property --background-start {

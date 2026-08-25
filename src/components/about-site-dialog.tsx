@@ -3,6 +3,7 @@
 import { copy } from "@/lib/copy";
 import { useCallback, useRef, useState } from "react";
 import { OVERLAY_PANEL, OVERLAY_SCRIM } from "@/components/ui/overlay";
+import { QUIET_ICON } from "@/components/ui/button";
 import { useModalDialog } from "@/lib/modal-dialog";
 
 /**
@@ -153,7 +154,7 @@ export function AboutSiteDialog() {
             type="button"
             aria-label={t("aboutClose")}
             onClick={close}
-            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] -mr-1 -mt-1 rounded-full p-2 text-neutral-500 transition-colors duration-150 ease-out hover:text-neutral-900 dark:hover:text-neutral-100"
+            className={`${QUIET_ICON} -mt-1 -mr-1`}
           >
             <svg
               viewBox="0 0 16 16"

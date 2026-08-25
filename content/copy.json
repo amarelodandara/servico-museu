@@ -80,7 +80,7 @@
     "matchIntro": "Conte pra gente: que atividades educativas o museu já oferece, quantas turmas escolares vocês recebem por mês e qual o melhor jeito de seguir essa conversa.",
     "readyTitle": "Com a aprovação da nossa tese de pesquisa, é hora de levar a pesquisa teórica de encontro com o mundo real.",
     "readyHighlight": "Essa etapa pode acontecer no seu museu!",
-    "meetingIntro": "Vamos bater um papo inicial para entender quais ferramentas e metodologias nós podemos executar in-loco com a sua equipe e/ou os seus visitantes.",
+    "meetingIntro": "É um papo de 1 hora com todo do seu museu que topar conversar conosco. Se preferirem, nós vamos até vocês.",
     "formerWorkers": "Já trabalhou em museu e hoje não trabalha mais? Sua experiência vale igual — quem saiu costuma ver com clareza coisas que quem está dentro não consegue dizer. Fale comigo do mesmo jeito.",
     "timelineTitle": "Cronograma da pesquisa",
     "timelineYear": "2026",
@@ -118,7 +118,7 @@
   },
   "Nudge": {
     "label": "Convite para participar da pesquisa",
-    "text": "Essa pesquisa depende de quem trabalha dentro dos museus.",
+    "text": "Essa pesquisa depende de você, trabalhador museal!",
     "cta": "Quero participar",
     "backToTop": "Voltar ao topo",
     "close": "Fechar o convite"

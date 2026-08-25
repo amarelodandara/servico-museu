@@ -38,6 +38,22 @@ const FLAT_TRANSITION =
  */
 const PRESS = "active:scale-[0.97] motion-reduce:active:scale-100";
 
+/*
+ * A dismissal, not an action — the X on a card, the close on a panel.
+ *
+ * Deliberately outside the variant tiers rather than one of them. Every
+ * raised variant announces itself: a plate rises, a shadow crossfades, the
+ * control lifts a pixel. That is right for something being offered and
+ * wrong for the one control whose whole job is to make the offer go away,
+ * which should sit below the things around it and only come up under the
+ * pointer. Low contrast at rest, simply darker on hover.
+ */
+export const QUIET_ICON =
+  "rounded-full p-2 text-neutral-500 " +
+  "transition-colors duration-150 ease-out " +
+  "hoverable:text-neutral-900 dark:hoverable:text-neutral-100 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+
 const SIZE = {
   sm: "px-3 py-1",
   md: "px-4 py-2",
