@@ -59,12 +59,26 @@ const SIZE = {
   md: "px-4 py-2",
 } satisfies Record<ButtonSize, string>;
 
-/** The raised variants own their own press transform; the flat one takes PRESS. */
+/** The raised variants own their own press transform; the flat ones take PRESS. */
 const RAISED: ReadonlySet<ButtonVariant> = new Set([
   "primary",
   "secondary",
   "tertiary",
 ]);
+
+/*
+ * `ghost` skips SIZE's horizontal padding and keeps only the vertical.
+ *
+ * A tier that reads as text has to *start* where text starts: with `px-3`
+ * on it, the first control in a row sat three units in from the figure it
+ * belongs to, and no amount of `justify-start` on the container could pull
+ * it flush — the gap was inside the button. The vertical padding stays,
+ * because a tap target still has to be worth aiming at.
+ */
+const FLUSH_SIZE = {
+  sm: "py-1",
+  md: "py-2",
+} satisfies Record<ButtonSize, string>;
 
 /*
  * Two stacked pseudo-elements crossfade the shadow instead of transitioning
@@ -164,7 +178,7 @@ export function buttonClass({
   return [
     BASE_STATIC,
     raised ? "" : PRESS,
-    SIZE[size],
+    variant === "ghost" ? FLUSH_SIZE[size] : SIZE[size],
     variantClass(variant),
     className,
   ]

@@ -167,7 +167,11 @@ export function PanoramaVenn() {
   const lens = lensPath(museology, serviceDesign, informationDesign);
 
   return (
-    <figure className="my-8">
+    /* `max-w-xs` is the width this has in the margin column, held onto
+       once the digest stacks to one column. The figure was drawn for the
+       sideline and reads as a plate there; run full-bleed it becomes the
+       loudest thing on the page. */
+    <figure className="my-8 max-w-xs lg:max-w-none">
       <svg
         ref={svgRef}
         xmlns="http://www.w3.org/2000/svg"

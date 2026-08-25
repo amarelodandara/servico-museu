@@ -120,34 +120,40 @@ export function InstitutionCta() {
                 {t("readyHighlight")}
               </span>
             </p>
-            <ResearchTimeline />
+            {/* Hidden rather than reflowed below `lg`: the track is a
+                fixed twelve-month scale with three overlapping bars on it,
+                and there is no honest way to draw a year in a phone's
+                width. The section reads without it. */}
+            <div className="hidden lg:block">
+              <ResearchTimeline />
+            </div>
           </div>
 
           <div className="flex flex-col gap-4 text-lg text-balance">
-            <p className="w-3/4">{t("meetingIntro")}</p>
+            {/* Three quarters of the measure only where there *is* a
+                second column to leave room for. Stacked, the narrowing is
+                an indent with nothing beside it. */}
+            <p className="w-full lg:w-3/4">{t("meetingIntro")}</p>
 
-            {/* Sits with the terms rather than by the search, because it
-                answers a question the search can't: the field asks which
-                museum you work at, and someone who left one has no answer
-                to give. Said here, before they get there. */}
-            <p className="font-lato w-3/4 text-sm text-neutral-600 dark:text-neutral-400">
-              {t("formerWorkers")}
-            </p>
           </div>
         </aside>
 
-        <div className="grid gap-6 text-center lg:text-left">
+        {/* Flush left at every width. It used to centre below `lg` and go
+            left from there, which put the section's heading, its
+            introduction and its search field on three different axes as
+            soon as the two columns stacked. */}
+        <div className="grid gap-6 text-left">
           <h2
             id={`${listId}-title`}
             className="text-3xl tracking-tight text-balance"
           >
             {t("title")}
           </h2>
-          <p className="mx-auto max-w-xl text-balance text-neutral-600 lg:mx-0 dark:text-neutral-400">
+          <p className="max-w-xl text-balance text-neutral-600 dark:text-neutral-400">
             {t("intro")}
           </p>
 
-          <div className="mx-auto w-full max-w-md text-left lg:mx-0">
+          <div className="w-full max-w-md text-left">
             <label
               id={`${listId}-input-label`}
               htmlFor={`${listId}-input`}
@@ -297,7 +303,7 @@ export function InstitutionCta() {
               already covers the "found it" moment, so the card doesn't
               repeat it. */}
           {selected && (
-            <div className="mx-auto w-full max-w-md text-left lg:mx-0">
+            <div className="w-full max-w-md text-left">
               <div
                 className={
                   "rounded-sm border border-neutral-200 bg-white px-8 py-8 text-left dark:border-neutral-800 dark:bg-neutral-900 " +
@@ -321,7 +327,7 @@ export function InstitutionCta() {
               do. The channels are shown unconditionally where nothing can
               search, and hidden again the moment something can, so the
               search keeps doubling as the scope filter for everyone else. */}
-          <div className="contact-fallback mx-auto w-full max-w-md text-left lg:mx-0">
+          <div className="contact-fallback w-full max-w-md text-left">
             <ContactChannels />
           </div>
         </div>

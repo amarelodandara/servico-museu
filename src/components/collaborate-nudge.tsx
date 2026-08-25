@@ -136,12 +136,16 @@ export function CollaborateNudge() {
         role="status"
         data-open={open}
         style={{ top: `calc(${GAP} + var(--nudge-top, 0px))` }}
-        /* Sized by what it says, not by the window. It was pinned to
-           `inset-x-[10%]`, which stretched one short sentence across most
-           of a desktop screen and left the invitation floating in the
-           middle of a mostly empty plate. `w-fit` centred on the viewport,
-           with a max-width so a phone still gets its margins. */
-        className={`${OVERLAY_BANNER} fixed left-1/2 z-50 flex w-fit max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-4 rounded-2xl border border-black/8 bg-[var(--raise-plate)] px-5 py-3 text-[var(--foreground)] shadow-[var(--shadow-higher)] sm:gap-6 dark:border-white/10`}
+        /* Two layouts, because three things in a row do not fit a phone.
+           From `sm` up the card is sized by what it says — it was pinned
+           to `inset-x-[10%]`, which stretched one short sentence across
+           most of a desktop screen. Below `sm` that same `w-fit` collapsed
+           the sentence into a column barely wider than the button beside
+           it, so the card takes the width it is given and stacks: the line
+           on its own, the invitation under it, and the dismissal out of
+           the flow in the corner. `pr-12` is the room the corner X needs;
+           `items-stretch` is what makes the button full width there. */
+        className={`${OVERLAY_BANNER} fixed left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col items-stretch gap-3 rounded-2xl border border-black/8 bg-[var(--raise-plate)] py-3 pr-12 pl-5 text-[var(--foreground)] shadow-[var(--shadow-higher)] sm:w-fit sm:flex-row sm:items-center sm:gap-6 sm:pr-5 dark:border-white/10`}
       >
         {/*
           The line wraps rather than scrolling. It used to be a marquee: the
@@ -153,6 +157,7 @@ export function CollaborateNudge() {
           narrow one it is a sentence, and a sentence is allowed two lines.
         */}
         <p className="font-lato min-w-0 text-sm text-balance">{t("text")}</p>
+
 
         <ScrollLink
           targetId={TARGET_ID}
@@ -180,7 +185,7 @@ export function CollaborateNudge() {
           onClick={() => setOpen(false)}
           aria-label={t("close")}
           title={t("close")}
-          className={`${QUIET_ICON} shrink-0`}
+          className={`${QUIET_ICON} absolute top-1.5 right-1.5 shrink-0 sm:static`}
         >
           <svg
             viewBox="0 0 16 16"
