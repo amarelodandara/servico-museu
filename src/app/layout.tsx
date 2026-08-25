@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Neuton, Lato, Inter, Newsreader } from "next/font/google";
 import { Agentation } from "agentation";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { FrameMark } from "@/components/frame-mark";
 import { ColorPanel } from "@/components/color-panel";
 import "./globals.css";
 
@@ -51,6 +52,23 @@ export const metadata: Metadata = {
     template: "%s — A serviço do museu",
   },
   description: "Diretrizes de experiência para a instituição museo-educativa.",
+
+  /*
+   * Declared rather than left to the `icon.png` file convention, because
+   * these are generated from one master by `tools/render-mark.py` and the
+   * manifest needs to point at the same files — the convention serves from
+   * a hashed path that nothing else can name.
+   *
+   * The tab icon keeps its transparency so the frame reads on whatever
+   * chrome it lands in. The touch icon cannot: iOS composites it onto black
+   * and squares off the corners itself, so it carries the light ground.
+   */
+  icons: {
+    icon: [{ url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" }],
+    apple: [
+      { url: "/icons/apple-icon-180.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 /*
@@ -108,7 +126,11 @@ export default function RootLayout({
             "bg-[linear-gradient(to_bottom,var(--background-start)_0,var(--background-end)_100vh)]"
           }
         >
-          <nav className="flex items-center justify-end px-6 py-4">
+          {/* The mark and the lamp, one at each end. The bar held only the
+              lamp before, flush right; the mark is what gives the other
+              corner something to be. */}
+          <nav className="flex items-center justify-between px-6 py-4">
+            <FrameMark className="h-7 w-7" />
             <ThemeToggle />
           </nav>
 

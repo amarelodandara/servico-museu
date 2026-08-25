@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 /**
  * The link preview is the digest's card, reset for landscape:
- * `components/audience-verdict.tsx` is 2:3 and this cannot be, because
+ * `components/audience-verdict.tsx` is 5:3 and this cannot be, because
  * previews are cropped to roughly 1.91:1. Same flush-left column, same
  * white ground, same rule about colour — the percentage and the clause it
  * lands on carry the accent, the setup around them is ink.
