@@ -42,8 +42,20 @@ export function ThemeToggle() {
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    window.localStorage.setItem(THEME_STORAGE_KEY, next);
     setTheme(next);
+
+    /* Guarded, and last. A browser set to block site data throws here, and
+       with the redraw behind it the page turned over while the lamp stayed
+       drawn in the old theme — so the next press was computed from a stale
+       reading and re-applied the theme the reader was already in. Losing
+       the preference across reloads is the cost of blocking storage;
+       losing the toggle is not. The pre-paint script in the layout guards
+       its own read for the same reason. */
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Site data blocked — the theme still applies for this visit.
+    }
   };
 
   const lit = theme === "light";

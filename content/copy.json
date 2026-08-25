@@ -92,7 +92,9 @@
     "timelineYearEnd": "Dez",
     "timelineTheoryLabel": "Pesquisa teórica",
     "timelineFieldLabel": "Pesquisa de campo",
-    "timelineFinalDefenseLabel": "Defesa final"
+    "timelineFinalDefenseLabel": "Defesa final",
+    "resultCountOne": "{count} instituição encontrada",
+    "resultCountMany": "{count} instituições encontradas"
   },
   "Channels": {
     "termsTitle": "Como funciona essa colaboração?",

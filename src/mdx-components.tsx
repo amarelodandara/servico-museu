@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { H2, H3 } from "@/components/headings";
 import { P } from "@/components/paragraph";
+import { Ol, Ul, Li } from "@/components/list";
 import { Quote } from "@/components/quote";
 import { Sidenote } from "@/components/sidenote";
 import { GlossaryTerm } from "@/components/glossary-term";
@@ -15,6 +16,9 @@ const components: MDXComponents = {
   h2: H2,
   h3: H3,
   p: P,
+  ol: Ol,
+  ul: Ul,
+  li: Li,
   Quote,
   Sidenote,
   GlossaryTerm,

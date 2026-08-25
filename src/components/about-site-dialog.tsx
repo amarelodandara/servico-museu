@@ -1,8 +1,9 @@
 "use client";
 
 import { copy } from "@/lib/copy";
-import { useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { OVERLAY_PANEL, OVERLAY_SCRIM } from "@/components/ui/overlay";
+import { useModalDialog } from "@/lib/modal-dialog";
 
 /**
  * Footer action: opens a two-column panel — the site's development note on
@@ -22,15 +23,13 @@ const PAPER_SHADERS_HREF = "https://paper.design/shaders";
 export function AboutSiteDialog() {
   const t = copy("Footer");
   const [open, setOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+  /* Escape used to be the only half of `aria-modal` this panel kept. The
+     hook brings the rest: focus in on opening, trapped while open, and
+     back on the trigger when it closes, with the page behind it locked. */
+  const close = useCallback(() => setOpen(false), []);
+  useModalDialog(open, panelRef, close);
 
   /*
    * Colophon rows: a label and a linked value, dotted-leader between them.
@@ -137,13 +136,15 @@ export function AboutSiteDialog() {
         tabIndex={-1}
         aria-hidden={!open}
         data-open={open}
-        onClick={() => setOpen(false)}
+        onClick={close}
         className={`${OVERLAY_SCRIM} fixed inset-0 z-40 cursor-default bg-neutral-900/20`}
       />
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label={t("aboutTitle")}
+        tabIndex={-1}
         data-open={open}
         className={`${OVERLAY_PANEL} fixed inset-x-4 top-1/2 z-50 max-h-[80vh] -translate-y-1/2 overflow-y-auto rounded-lg border border-neutral-300 bg-[var(--background-start)] p-8 text-left shadow-[var(--shadow-higher)] sm:inset-x-auto sm:left-1/2 sm:w-[min(48rem,calc(100vw-3rem))] sm:-translate-x-1/2 sm:p-10 dark:border-neutral-700`}
       >
@@ -151,7 +152,7 @@ export function AboutSiteDialog() {
           <button
             type="button"
             aria-label={t("aboutClose")}
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] -mr-1 -mt-1 rounded-full p-2 text-neutral-500 transition-colors duration-150 ease-out hover:text-neutral-900 dark:hover:text-neutral-100"
           >
             <svg

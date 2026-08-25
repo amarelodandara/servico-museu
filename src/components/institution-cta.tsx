@@ -140,7 +140,11 @@ export function InstitutionCta() {
           </p>
 
           <div className="mx-auto w-full max-w-md text-left lg:mx-0">
-            <label htmlFor={`${listId}-input`} className="font-lato text-sm">
+            <label
+              id={`${listId}-input-label`}
+              htmlFor={`${listId}-input`}
+              className="font-lato text-sm"
+            >
               {t("searchLabel")}
             </label>
 
@@ -168,10 +172,18 @@ export function InstitutionCta() {
                 className={selected ? FIELD_MATCHED_CLASS : FIELD_CLASS}
               />
 
+              {/* The options are the listbox's own children. They used to
+                  be buttons wrapped in list items, which puts a
+                  non-option element between a listbox and its options —
+                  some screen readers then report neither correctly. A
+                  `div` rather than a `ul` for the same reason: the roles
+                  are doing the work, and a list whose items are not `li`
+                  is a list in name only. */}
               {showList && (
-                <ul
+                <div
                   id={listId}
                   role="listbox"
+                  aria-labelledby={`${listId}-input-label`}
                   className={
                     "absolute z-10 mt-1 w-full overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-higher)] dark:bg-neutral-900 " +
                     "transition-[opacity,translate] duration-150 ease-out " +
@@ -179,27 +191,38 @@ export function InstitutionCta() {
                   }
                 >
                   {matches.map((match, index) => (
-                    <li key={match.item.name}>
-                      <button
-                        type="button"
-                        id={`${listId}-option-${index}`}
-                        role="option"
-                        aria-selected={index === activeIndex}
-                        onMouseEnter={() => setActiveIndex(index)}
-                        onClick={() => choose(match.item)}
-                        className={`font-lato block w-full px-5 py-2 text-left text-sm transition-colors duration-100 ease-out ${
-                          index === activeIndex
-                            ? "bg-neutral-100 dark:bg-neutral-800"
-                            : ""
-                        }`}
-                      >
-                        {match.item.name}
-                      </button>
-                    </li>
+                    <div
+                      key={match.item.name}
+                      id={`${listId}-option-${index}`}
+                      role="option"
+                      aria-selected={index === activeIndex}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      onClick={() => choose(match.item)}
+                      className={`font-lato block w-full cursor-pointer px-5 py-2 text-left text-sm transition-colors duration-100 ease-out ${
+                        index === activeIndex
+                          ? "bg-neutral-100 dark:bg-neutral-800"
+                          : ""
+                      }`}
+                    >
+                      {match.item.name}
+                    </div>
                   ))}
-                </ul>
+                </div>
               )}
             </div>
+
+            {/* The count of what the search turned up. `aria-live` on the
+                message paragraph below only ever announced the failure and
+                the match — a reader working through the list by keyboard
+                was never told how long it was. */}
+            <p className="sr-only" aria-live="polite">
+              {showList
+                ? t(
+                    matches.length === 1 ? "resultCountOne" : "resultCountMany",
+                    { count: matches.length },
+                  )
+                : ""}
+            </p>
 
             <p aria-live="polite" className="mt-2 text-sm">
               {showNoMatch && (

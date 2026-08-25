@@ -3,16 +3,19 @@
 import { copy } from "@/lib/copy";
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useId,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
-import { OVERLAY_SHEET } from "@/components/ui/overlay";
+import { OVERLAY_SCRIM, OVERLAY_SHEET } from "@/components/ui/overlay";
 import { OverlayPortal } from "@/components/ui/overlay-portal";
+import { useModalDialog } from "@/lib/modal-dialog";
 
 type SidenoteRegistry = {
   register: (id: string) => void;
@@ -88,6 +91,13 @@ export function Sidenote({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [highlighted, setHighlighted] = useState(false);
   const panelId = useId();
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  /* The sheet declared itself a modal dialogue and behaved like none: it
+     trapped no focus, locked no scroll, moved focus nowhere on opening,
+     answered no Escape, and had nothing to press outside itself. */
+  const close = useCallback(() => setOpen(false), []);
+  useModalDialog(open && !isDesktop, sheetRef, close);
 
   /* `-ink`, not the highlight itself: the marker is a numeral, and the
      highlight yellow only carries text on the dark page. */
@@ -162,18 +172,32 @@ export function Sidenote({ children }: { children: ReactNode }) {
           Inside it the number is always known, so it is written plainly. */}
       {!isDesktop && (
         <OverlayPortal>
+          {/* Something to press outside the sheet, and the visual signal
+              that the page behind it is now inert — the same scrim the
+              about panel and the glossary popover use. */}
+          <button
+            type="button"
+            aria-label={t("back")}
+            tabIndex={-1}
+            aria-hidden={!open}
+            data-open={open}
+            onClick={close}
+            className={`${OVERLAY_SCRIM} fixed inset-0 z-40 cursor-default bg-neutral-900/20`}
+          />
           <div
+            ref={sheetRef}
             id={panelId}
             role="dialog"
             aria-modal="true"
             aria-hidden={!open}
+            tabIndex={-1}
             data-open={open}
             className={`${OVERLAY_SHEET} fixed inset-x-0 bottom-0 z-50 max-h-[60vh] overflow-y-auto border-t border-neutral-300 bg-[var(--background-start)] p-4 shadow-[0_-4px_16px_rgba(0,0,0,0.15)] dark:border-neutral-700`}
           >
             <div className="mx-auto flex max-w-2xl flex-col gap-3">
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={close}
                 className={
                   "w-fit text-sm font-medium text-[var(--accent)] " +
                   "transition-transform duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 " +

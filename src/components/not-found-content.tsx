@@ -6,6 +6,22 @@ import { usePathname } from "next/navigation";
 import { buttonClass } from "@/components/ui/button";
 
 /**
+ * `decodeURIComponent` throws a `URIError` on a malformed escape sequence
+ * (`/a%E0%A4`), and this runs during render in a Client Component with no
+ * error boundary above it — so a broken URL turned a 404 into the
+ * framework's generic crash screen. An undecodable path is shown raw: it is
+ * the reader's own typo either way, and the page's whole job is to repeat
+ * it back to them.
+ */
+function readable(path: string): string {
+  try {
+    return decodeURIComponent(path).replaceAll("-", " ");
+  } catch {
+    return path.replaceAll("-", " ");
+  }
+}
+
+/**
  * Body of the not-found boundary. A Client Component so it can read the
  * attempted path off the URL with `usePathname` — `not-found.tsx` gets no
  * route params of its own, so this is how it still says "oops, {x} is not
@@ -14,7 +30,7 @@ import { buttonClass } from "@/components/ui/button";
 export function NotFoundContent() {
   const t = copy("NotFound");
   const pathname = usePathname();
-  const attempted = decodeURIComponent(pathname.slice(1)).replaceAll("-", " ");
+  const attempted = readable(pathname.slice(1));
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-24 text-center text-[var(--foreground)]">
