@@ -1,16 +1,15 @@
 /*
  * `primary`, `secondary` and `tertiary` are the raised tier — controls that
  * sit on top of the page surface rather than flush with it (`RAISED_BASE`
- * below). Reach for those. `outline` is the one flat original left, for the
- * place where a control genuinely is part of the surface it sits on: the
- * document pile's arrows, inside the image.
+ * below). Reach for those.
  *
- * `ghost` is flat too, and it is for a control that should not read as a
- * button at all — the download/share pair beside a figure, where two raised
- * plates in a row compete with the drawing they belong to. Colour and an
- * underline are the whole control.
+ * `ghost` is the one flat tier, and it is for a control that should not
+ * read as a button at all — the download/share pair beside a figure, where
+ * two raised plates in a row compete with the drawing they belong to, and
+ * the footer's about trigger. Colour and an underline are the whole
+ * control.
  */
-type ButtonVariant = "primary" | "secondary" | "tertiary" | "outline" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost";
 type ButtonSize = "sm" | "md";
 
 const BASE_STATIC =
@@ -154,12 +153,6 @@ function variantClass(variant: ButtonVariant): string {
       /* Flat text until hovered, then it comes up to the resting step —
          FLUSH overrides the raised tier's rest state. */
       return `${RAISED_BASE} ${FLUSH} text-[var(--foreground)]`;
-    case "outline":
-      return (
-        FLAT_TRANSITION +
-        " border border-black/8 hover:bg-neutral-100" +
-        " dark:border-white/10 dark:hover:bg-neutral-800"
-      );
     case "ghost":
       return `${FLAT_TRANSITION} ${GHOST_LINK}`;
   }

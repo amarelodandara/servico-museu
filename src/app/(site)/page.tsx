@@ -8,7 +8,6 @@ import { ScrollLink } from "@/components/scroll-link";
 import { DigestUnfold } from "@/components/digest-unfold";
 import { HeroShader } from "@/components/hero-shader";
 import { CollaborateNudge } from "@/components/collaborate-nudge";
-import { ACADEMIC_WORD_COUNT, DIGEST_WORD_COUNT } from "@/lib/word-count";
 
 export default function DigestPage() {
   const t = copy("Digest");
@@ -39,41 +38,21 @@ export default function DigestPage() {
             className="flex flex-wrap justify-center gap-6"
           />
 
-          <div className="flex flex-wrap items-start justify-center gap-x-6 gap-y-4">
-            <div className="flex flex-col items-center gap-1.5">
-              <ScrollLink
-                targetId="digest-content"
-                className={buttonClass({
-                  variant: "primary",
-                  className: "w-fit",
-                })}
-              >
-                {t("readDigest")}
-              </ScrollLink>
-              {/* Blue here is a live test, not a decision — the other count
-                  below is still the neutral it was, for comparison. */}
-              <span className="font-lato text-xs text-[var(--accent)]">
-                {DIGEST_WORD_COUNT.toLocaleString("pt-BR")}{" "}
-                {t("wordCountShort")}
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+            <ScrollLink
+              targetId="digest-content"
+              className={buttonClass({ variant: "primary", className: "w-fit" })}
+            >
+              {t("readDigest")}
+            </ScrollLink>
 
-            <div className="flex flex-col items-center gap-1.5">
-              <a
-                href="/academic.pdf"
-                download
-                className={buttonClass({
-                  variant: "secondary",
-                  className: "w-fit",
-                })}
-              >
-                {t("downloadPdf")}
-              </a>
-              <span className="font-lato text-xs text-neutral-500 dark:text-neutral-400">
-                {ACADEMIC_WORD_COUNT.toLocaleString("pt-BR")}{" "}
-                {t("wordCountShort")}
-              </span>
-            </div>
+            <a
+              href="/academic.pdf"
+              download
+              className={buttonClass({ variant: "secondary", className: "w-fit" })}
+            >
+              {t("downloadPdf")}
+            </a>
           </div>
         </header>
 

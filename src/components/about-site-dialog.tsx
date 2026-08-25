@@ -3,7 +3,7 @@
 import { copy } from "@/lib/copy";
 import { useCallback, useRef, useState } from "react";
 import { OVERLAY_PANEL, OVERLAY_SCRIM } from "@/components/ui/overlay";
-import { QUIET_ICON } from "@/components/ui/button";
+import { QUIET_ICON, buttonClass } from "@/components/ui/button";
 import { useModalDialog } from "@/lib/modal-dialog";
 
 /**
@@ -127,7 +127,16 @@ export function AboutSiteDialog() {
 
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>
+      {/* `ghost`, so it reads as something that can be pressed. It was
+          bare — no class at all — which left it plain small grey text
+          beside the authorship line it sits next to, with no underline, no
+          hover and no cursor change to tell the two apart. */}
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+        className={buttonClass({ variant: "ghost", size: "sm" })}
+      >
         {t("about")}
       </button>
 

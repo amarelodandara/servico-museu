@@ -89,7 +89,17 @@ export function HeroShader() {
      * round: the plate that was here before this existed was a 3:2
      * placeholder, and holding the shader to it would crop the composition.
      */
-    <div onPointerEnter={hold} onPointerLeave={resume}>
+    /* `role="presentation"` and hidden from assistive tech: the plate
+       carries no information — it is a tuned composition, not a picture of
+       anything — so a reader using a screen reader was getting either
+       silence or an announced empty element depending on which one. Marked
+       decorative, it is skipped deliberately rather than by accident. */
+    <div
+      role="presentation"
+      aria-hidden
+      onPointerEnter={hold}
+      onPointerLeave={resume}
+    >
       <FramedArtwork
         className="mx-auto w-11/12"
         style={{ aspectRatio: `${WORLD.width} / ${WORLD.height}` }}
