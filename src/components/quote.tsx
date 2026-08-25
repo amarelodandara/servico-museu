@@ -5,10 +5,15 @@ import type { ReactNode } from "react";
  * `Blockquote`, which styles a plain markdown `>` with no attribution).
  * `id` makes it anchor-linkable, same as `rehype-slug` does for headings.
  *
- * Marked out by colour and indent — no rule, no italic. The indent does the
- * work the border used to: stepping the whole block in from the measure is
- * what makes it read as set apart, and it does that without drawing a mark
- * of its own.
+ * Marked out by colour, indent and face — no rule, no italic. The indent
+ * does the work the border used to: stepping the whole block in from the
+ * measure is what makes it read as set apart, and it does that without
+ * drawing a mark of its own.
+ *
+ * Set in Lato rather than the body's Neuton. A quote is someone else
+ * speaking, and switching the face says so before the attribution does —
+ * the same reasoning that puts captions, sidenotes and figure labels on the
+ * sans while the running prose stays on the serif.
  */
 export function Quote({
   id,
@@ -22,7 +27,7 @@ export function Quote({
   return (
     <blockquote
       id={id}
-      className="my-6 pl-8 text-2xl text-[var(--blue-700)] dark:text-[var(--blue-200)] [&>p]:text-2xl"
+      className="font-lato my-6 pl-8 text-2xl tracking-tight text-[var(--blue-700)] dark:text-[var(--blue-200)] [&>p]:text-2xl"
     >
       {children}
       {/* No em dash. The attribution sits on its own line in a smaller,

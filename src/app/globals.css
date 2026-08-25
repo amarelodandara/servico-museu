@@ -211,32 +211,6 @@ body {
 }
 
 /*
- * A figure whose actions live in the margin column on desktop, but have to
- * read after the plate in the single-column layout.
- *
- * The float needs those actions *before* the plate in source to sit level
- * with its top. Below `lg` there is no margin column, and buttons ahead of
- * the thing they act on read as stray. Flex fixes the order without a
- * second copy of the markup — and since floats do not apply to flex items,
- * the container goes back to `block` at `lg`, where `.aside-float` takes
- * over again.
- */
-.figure-stack {
-  display: flex;
-  flex-direction: column;
-}
-
-.figure-stack > .aside-float {
-  order: 1;
-}
-
-@media (min-width: 1024px) {
-  .figure-stack {
-    display: block;
-  }
-}
-
-/*
  * Sidenote numbering, in document order, with or without script.
  *
  * The number a marker shows comes from registration order — see the note in

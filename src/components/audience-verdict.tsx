@@ -97,22 +97,7 @@ export function AudienceVerdict() {
   const statementLines = lines(t("cardStatement"));
 
   return (
-    <figure className="figure-stack my-12">
-      {/* Margin column from `lg` up, stacked under the card below that —
-          see `.figure-stack` in globals.css. It comes before the card in
-          source because that is where the float needs it to sit level with
-          the card's top; the single-column order is fixed in CSS. */}
-      <div className="aside-float flex flex-row flex-wrap items-center gap-2">
-        <DownloadPngButton
-          svgRef={svgRef}
-          filename="52-por-cento-acham-museus-monotonos.png"
-          width={VIEW.w}
-          height={VIEW.h}
-          namespace="Audience"
-        />
-        <ShareLink labelKey="shareFigure" variant="ghost" size="sm" />
-      </div>
-
+    <figure className="my-12">
       <svg
         ref={svgRef}
         xmlns="http://www.w3.org/2000/svg"
@@ -185,6 +170,21 @@ export function AudienceVerdict() {
           </tspan>
         </text>
       </svg>
+
+      {/* Under the drawing and flush with its left edge, the same place the
+          Venn's pair sits. They used to float into the margin column, which
+          put the two loudest things on the row beside a card that is doing
+          nothing but being looked at. */}
+      <div className="mt-4 flex flex-row flex-wrap items-center justify-start gap-2 text-left">
+        <DownloadPngButton
+          svgRef={svgRef}
+          filename="52-por-cento-acham-museus-monotonos.png"
+          width={VIEW.w}
+          height={VIEW.h}
+          namespace="Audience"
+        />
+        <ShareLink labelKey="shareFigure" variant="ghost" size="sm" />
+      </div>
     </figure>
   );
 }

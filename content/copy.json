@@ -8,7 +8,6 @@
     "title": "A serviço do museu",
     "titleSubtitle": "Diretrizes de experiência para a instituição museo-educativa",
     "byline": "por Letícia França e Nicoly Dandara",
-    "introParagraph1": "Uma explicação mais amigável de uma pesquisa de design. Menos academiquês e explicações mais gentis sobre design e museologia.",
     "downloadPdf": "Baixar a versão acadêmica",
     "readDigest": "Ler resumo",
     "researcher": "Pesquisadora",
@@ -44,6 +43,7 @@
     "tacticalDescription": "Como deve ser feito",
     "operationalLabel": "Operacional",
     "operationalDescription": "Passos necessários para realizar",
+    "alt": "Os três níveis de planejamento. O estratégico — o que deve ser feito — aparece desenhado por inteiro, em azul; o tático — como deve ser feito — e o operacional — os passos necessários para realizar — aparecem esboçados, em cinza e com linhas tracejadas.",
     "caption": "Esquematização dos três níveis de planejamento.",
     "source": "Fonte: adaptado de IBRAM (2026)."
   },

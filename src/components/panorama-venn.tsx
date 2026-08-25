@@ -251,7 +251,7 @@ export function PanoramaVenn() {
           three quarters of the reading measure, and two raised plates on one
           row wrapped raggedly there. Two underlined labels fit. `flex-wrap`
           keeps the narrow case honest. */}
-      <div className="mt-4 flex flex-row flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-row flex-wrap items-center justify-start gap-2 text-left">
         <DownloadPngButton
           svgRef={svgRef}
           filename="panorama-a-servico-do-museu.png"

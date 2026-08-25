@@ -29,14 +29,7 @@ export default function DigestPage() {
             padding. `svh` rather than `vh` so the mobile browser chrome
             doesn't push the centre off the bottom of the screen. */}
         <header className="relative mx-auto flex min-h-[calc(100svh-6rem)] w-10/12 max-w-3xl flex-col items-center justify-center gap-10 px-6 text-center">
-          <p className="font-inter text-lg tracking-tight text-balance">
-            {t("introParagraph1")}
-          </p>
-
-          {/* The 2rem taken off `main`'s top padding, spent here instead:
-              margin stacks on top of the flex `gap`, so the title gets more
-              air from the introduction than the rest of the column does. */}
-          <h1 className="font-newsreader font-medium tracking-tight mt-8 text-4xl text-balance italic">
+          <h1 className="font-newsreader font-medium tracking-tight text-4xl text-balance italic">
             {t("title")}{" "}
             <span className="lowercase text-gray-500">
               {t("titleSubtitle")}

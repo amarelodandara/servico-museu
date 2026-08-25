@@ -6,8 +6,17 @@ import { ScrollLink } from "@/components/scroll-link";
 import { buttonClass } from "@/components/ui/button";
 import { OVERLAY_BANNER, OVERLAY_POPOVER } from "@/components/ui/overlay";
 
-/** How long a reader stays before the invitation is offered. */
-const DELAY_MS = 60_000;
+/**
+ * How long a reader stays before the invitation is offered.
+ *
+ * It was a minute, on the argument that anyone still there is reading
+ * rather than passing through and is therefore the only population worth
+ * interrupting. Three seconds is a different bet: the card is now a small
+ * inset thing that does not cover what is being read and closes on an X, so
+ * the cost of asking early is low, and asking a minute in means asking the
+ * reader who has already scrolled past the point of deciding.
+ */
+const DELAY_MS = 3_000;
 
 /** Where the invitation sends them. Owned by `InstitutionCta`. */
 const TARGET_ID = "colaborar";
@@ -23,14 +32,14 @@ const SEEN_KEY = "nudge-seen";
 const GAP = "0.75rem";
 
 /**
- * A minute in, a card floats in at the top of the page inviting the reader
- * to take part; taking it up scrolls to the form at the foot of the page and
- * leaves a way back.
+ * A few seconds in, a card floats in at the top of the page inviting the
+ * reader to take part; taking it up scrolls to the form at the foot of the
+ * page and leaves a way back.
  *
- * The delay is the whole point. Asking on arrival asks someone who has not
- * yet read what they would be agreeing to; a minute is long enough that
- * anyone still here is reading rather than passing through, which is the
- * only population worth interrupting.
+ * The delay is still deliberate, just much shorter — see DELAY_MS. It is
+ * long enough that the card arrives *after* the page has settled, so it
+ * reads as something offered rather than as part of the layout, and short
+ * enough to reach a reader who is still at the top of the digest.
  *
  * It is a card inset from all four sides rather than a strip pinned across
  * the window, and it hangs off the navigation bar's bottom edge rather than
