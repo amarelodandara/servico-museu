@@ -1,6 +1,5 @@
 {
   "Theme": {
-    "label": "Tema",
     "switchToDark": "Apagar a luz (modo escuro)",
     "switchToLight": "Acender a luz (modo claro)"
   },
@@ -10,9 +9,7 @@
     "titleSubtitle": "Diretrizes de experiência para a instituição museo-educativa",
     "byline": "por Letícia França e Nicoly Dandara",
     "introParagraph1": "Uma explicação mais amigável de uma pesquisa de design. Menos academiquês e explicações mais gentis sobre design e museologia.",
-    "introParagraph2": "Agora com menos academiquês e explicações mais gentis sobre design e museologia",
     "downloadPdf": "Baixar a versão acadêmica",
-    "downloadPdfNote": "Disponível em formato PDF",
     "readDigest": "Ler resumo",
     "researcher": "Pesquisadora",
     "advisor": "Orientadora",
@@ -28,7 +25,6 @@
     "close": "Fechar"
   },
   "Footer": {
-    "credit": "A serviço do museu — pesquisa em design de serviços, UEMG, 2026",
     "about": "Ver mais sobre esse site",
     "developedBy": "Desenvolvido por <link>Nicoly Dandara</link>",
     "aboutTitle": "Sobre esse site",

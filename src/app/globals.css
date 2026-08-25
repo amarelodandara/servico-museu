@@ -285,13 +285,17 @@ body {
 }
 
 /* Same reasoning for the glossary: the definition lives in an overlay that
-   nothing can open, so without script it is shown beside the term instead. */
-.glossary-definition {
+   nothing can open, so without script it is shown beside the term instead.
+   And for the contact channels, which live inside a card only a client-side
+   search can produce. */
+.glossary-definition,
+.contact-fallback {
   display: none;
 }
 
 @media (scripting: none) {
-  .sidenote-desktop {
+  .sidenote-desktop,
+  .contact-fallback {
     display: block;
   }
 

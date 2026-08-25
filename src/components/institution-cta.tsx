@@ -65,7 +65,14 @@ export function InstitutionCta() {
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Escape") {
-      reset();
+      /* Escape means "start over" while the search is still failing —
+         someone who mistyped wants to try again, which is the case the
+         reset was written for. It does not mean that once a museum has been
+         found: a reader with the card open and the terms half-read would
+         lose the match, the card and everything they typed, with no undo.
+         Clearing something that took effort to produce is not what a
+         cancel key is for. */
+      if (!selected) reset();
       return;
     }
     if (!showList) return;
@@ -307,6 +314,16 @@ export function InstitutionCta() {
               </div>
             </div>
           )}
+
+          {/* The card above is produced by a client-side search, so without
+              script it can never open — and with it goes every way of
+              reaching anyone, which is the one thing this section exists to
+              do. The channels are shown unconditionally where nothing can
+              search, and hidden again the moment something can, so the
+              search keeps doubling as the scope filter for everyone else. */}
+          <div className="contact-fallback mx-auto w-full max-w-md text-left lg:mx-0">
+            <ContactChannels />
+          </div>
         </div>
       </div>
     </section>
