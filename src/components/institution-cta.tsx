@@ -98,7 +98,11 @@ export function InstitutionCta() {
       id="colaborar"
       tabIndex={-1}
       aria-labelledby={`${listId}-title`}
-      className="mx-auto w-10/12 px-6 py-24 outline-none"
+      /* Wider than the digest's own column below `lg`. Once the two
+         columns stack there is nothing in the margin to protect, and at
+         10/12 plus the `px-6` gutter the measure was noticeably narrower
+         than the reading column above it. */
+      className="mx-auto w-11/12 px-6 py-24 outline-none lg:w-10/12"
     >
       {/*
         Two columns from `lg` up: the terms of taking part on the left, the

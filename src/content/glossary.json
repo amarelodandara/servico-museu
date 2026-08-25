@@ -27,6 +27,18 @@
     "term": "Design de serviços",
     "definition": "Abordagem que integra as necessidades dos usuários finais com as capacidades e objetivos das organizações que prestam o serviço, usando ferramentas visuais, processos colaborativos e uma mentalidade centrada no humano."
   },
+  "design-de-informacao": {
+    "term": "Design da informação",
+    "definition": "Prática de organizar e apresentar informação para que ela possa ser compreendida e usada: estrutura, hierarquia e linguagem visual a serviço de quem precisa agir a partir dela."
+  },
+  "nivel-estrategico": {
+    "term": "Nível estratégico",
+    "definition": "O nível de planejamento que define o que deve ser feito e por quê. Abaixo dele vêm o tático, que trata de como fazer, e o operacional, que trata dos passos para realizar."
+  },
+  "jornada-de-visitacao": {
+    "term": "Jornada de visitação",
+    "definition": "O percurso completo de quem visita, do primeiro contato com o museu ao que fica depois da saída — e não apenas o tempo passado dentro da exposição."
+  },
   "estatuto-dos-museus": {
     "term": "Estatuto Brasileiro de Museus",
     "definition": "Lei nº 11.904, de 14 de janeiro de 2009, que define juridicamente o que é considerado museu no Brasil e estabelece obrigações para essas instituições."
