@@ -139,13 +139,13 @@ export function CollaborateNudge() {
         /* Two layouts, because three things in a row do not fit a phone.
            From `sm` up the card is sized by what it says — it was pinned
            to `inset-x-[10%]`, which stretched one short sentence across
-           most of a desktop screen. Below `sm` that same `w-fit` collapsed
-           the sentence into a column barely wider than the button beside
-           it, so the card takes the width it is given and stacks: the line
-           on its own, the invitation under it, and the dismissal out of
-           the flow in the corner. `pr-12` is the room the corner X needs;
-           `items-stretch` is what makes the button full width there. */
-        className={`${OVERLAY_BANNER} fixed left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col items-stretch gap-3 rounded-2xl border border-black/8 bg-[var(--raise-plate)] py-3 pr-12 pl-5 text-[var(--foreground)] shadow-[var(--shadow-higher)] sm:w-fit sm:flex-row sm:items-center sm:gap-6 sm:pr-5 dark:border-white/10`}
+           most of a desktop screen. Below `sm` it takes the width it is
+           given and stacks, centred: the line, then the two controls side
+           by side under it. Centred rather than flush left because at that
+           width the card is the whole measure, and a left-aligned column
+           inside a full-width card reads as a layout that ran out rather
+           than one that was placed. */
+        className={`${OVERLAY_BANNER} fixed left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col items-center gap-3 rounded-2xl border border-black/8 bg-[var(--raise-plate)] px-5 py-3 text-center text-[var(--foreground)] shadow-[var(--shadow-higher)] sm:w-fit sm:flex-row sm:items-center sm:gap-6 sm:text-left dark:border-white/10`}
       >
         {/*
           The line wraps rather than scrolling. It used to be a marquee: the
@@ -159,33 +159,61 @@ export function CollaborateNudge() {
         <p className="font-lato min-w-0 text-sm text-balance">{t("text")}</p>
 
 
-        <ScrollLink
-          targetId={TARGET_ID}
-          onNavigate={accept}
-          /* The same control as the landing page's "Ler resumo": `primary`
-             at the default size. It was a size down, which read as a
-             lesser version of the same offer. */
-          className={buttonClass({ variant: "primary", className: "shrink-0" })}
-        >
-          {t("cta")}
-        </ScrollLink>
+        {/* Their own row below `sm`, so the invitation and the way out of
+            it sit side by side rather than stacking into a second column
+            of controls. From `sm` up this contributes nothing — the card
+            is already a row and these are two more items in it. */}
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:contents">
+          <ScrollLink
+            targetId={TARGET_ID}
+            onNavigate={accept}
+            /* The same control as the landing page's "Ler resumo":
+               `primary` at the default size. It was a size down, which read
+               as a lesser version of the same offer. */
+            className={buttonClass({
+              variant: "primary",
+              className: "w-fit shrink-0",
+            })}
+          >
+            {t("cta")}
+          </ScrollLink>
 
         {/*
-          An icon and nothing else. A worded dismissal next to a worded
-          invitation reads as a second offer and asks to be compared with
-          the first; an X is the one control on a card whose meaning nobody
-          has to weigh.
+          Two dismissals, one per layout, and only ever one of them in the
+          document at a time — `hidden` takes an element out of the
+          accessibility tree as well as the page, so a screen reader is
+          never offered the same control twice.
 
-          `QUIET_ICON` rather than a button variant: the raised tiers all
-          rise a plate under the pointer, which is far too much ceremony
-          for a dismissal sitting beside the thing being offered.
+          From `sm` up it is an icon and nothing else: a worded dismissal
+          next to a worded invitation reads as a second offer and asks to
+          be compared with the first. Below `sm` the two controls share a
+          row of their own, and there an X floating beside a full button
+          reads as an afterthought — so it becomes the second thing in the
+          row and takes the `ghost` tier, the same underlined text the
+          figures use for their actions.
+
+          `QUIET_ICON` for the icon rather than a button variant: the
+          raised tiers all rise a plate under the pointer, which is far too
+          much ceremony for a dismissal sitting beside the thing offered.
         */}
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className={buttonClass({
+              variant: "ghost",
+              className: "w-fit shrink-0 sm:hidden",
+            })}
+          >
+            {t("close")}
+          </button>
+        </div>
+
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label={t("close")}
           title={t("close")}
-          className={`${QUIET_ICON} absolute top-1.5 right-1.5 shrink-0 sm:static`}
+          className={`${QUIET_ICON} hidden shrink-0 sm:block`}
         >
           <svg
             viewBox="0 0 16 16"

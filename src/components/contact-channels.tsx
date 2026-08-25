@@ -26,9 +26,9 @@ const INSTAGRAM_URL = "https://www.instagram.com/nicolydandara/";
 export function ContactChannels() {
   const t = copy("Channels");
 
-  /* Four bullets, held as a list so the copy stays in the locale files and
-     the markup doesn't have to grow a key per line. */
-  const terms = ["termsFirst", "termsLength", "termsPlace", "termsMethods"];
+  /* Held as a list so the copy stays in the locale file and the markup
+     doesn't have to grow a key per line. */
+  const terms = ["termsLength", "termsPlace", "termsMethods"];
 
   return (
     <div className="flex flex-col gap-6">
@@ -48,8 +48,10 @@ export function ContactChannels() {
 
         {/* Wraps rather than a fixed row: three labels in Portuguese don't
             fit one line in the CTA's narrow column, and a squeezed row would
-            break the labels before it broke the layout. */}
-        <div className="flex flex-wrap items-center gap-2">
+            break the labels before it broke the layout. Centred while they
+            are wrapping and flush left once they fit, so a stack of three
+            never sits ragged against the margin. */}
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("mailSubject"))}`}
             className={buttonClass({ variant: "primary" })}
@@ -74,9 +76,6 @@ export function ContactChannels() {
           </a>
         </div>
 
-        <p className="font-lato text-xs text-neutral-500 dark:text-neutral-500">
-          {t("emailAddress", { email: CONTACT_EMAIL })}
-        </p>
       </div>
     </div>
   );

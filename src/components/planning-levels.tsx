@@ -111,20 +111,6 @@ export function PlanningLevels() {
                 strokeWidth={STROKE}
                 strokeDasharray={level.settled ? undefined : DASH}
               />
-              {/* Sits centred on the box's left edge, so it needs a ground
-                  of its own — drawn hollow, the box's own outline ran
-                  straight through the middle of it. The page's background
-                  rather than white: this figure has no plate and turns over
-                  with the theme, and by the time a reader reaches it the
-                  page wash has settled to its end colour. */}
-              <circle
-                cx={LINK.to}
-                cy={middle}
-                r="6"
-                fill="var(--background-end)"
-                strokeWidth={STROKE}
-              />
-
               <rect
                 x={BOX.x}
                 y={top}
@@ -144,6 +130,22 @@ export function PlanningLevels() {
               >
                 {t(`${level.key}Description`)}
               </text>
+
+              {/* Last, and that ordering is the whole fix. The dot sits
+                  centred on the box's left edge, so it has to be painted
+                  *after* the box or the box's own outline is drawn straight
+                  through the middle of it — which is what a filled dot
+                  drawn earlier still looked like. The page's background
+                  rather than white: this figure has no plate and turns over
+                  with the theme, and by the time a reader reaches it the
+                  page wash has settled to its end colour. */}
+              <circle
+                cx={LINK.to}
+                cy={middle}
+                r="6"
+                fill="var(--background-end)"
+                strokeWidth={STROKE}
+              />
             </g>
           );
         })}

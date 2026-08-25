@@ -113,7 +113,11 @@ export function InstitutionCta() {
       <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <aside className="flex flex-col gap-8 text-left text-sm">
           <div className="flex flex-col gap-8">
-            <p className="text-2xl text-balance leading-tight">
+            {/* `text-balance` only where there is a second column to
+                balance against. Stacked it evens out line lengths the
+                reader never asked for, leaving short ragged lines with
+                empty measure to their right. */}
+            <p className="text-2xl leading-tight lg:text-balance">
               {t("readyTitle")}
               <br />
               <span className="text-[var(--accent)]">
