@@ -16,11 +16,8 @@ import { OVERLAY_PANEL, OVERLAY_SCRIM } from "@/components/ui/overlay";
 const LINK_CLASS =
   "underline decoration-neutral-400 underline-offset-2 transition-colors duration-150 ease-out hover:text-neutral-900 hover:decoration-neutral-600 dark:hover:text-neutral-100";
 
-// TODO: placeholder hrefs — swap in the real project write-up, GitHub repo
-// and Paper Shaders URLs once they exist.
-const WRITEUP_HREF = "#";
-const GITHUB_HREF = "#";
-const PAPER_SHADERS_HREF = "#";
+const GITHUB_HREF = "https://github.com/amarelodandara/servico-museu";
+const PAPER_SHADERS_HREF = "https://paper.design/shaders";
 
 export function AboutSiteDialog() {
   const t = copy("Footer");
@@ -180,16 +177,6 @@ export function AboutSiteDialog() {
                 name: (chunks) => (
                   <a
                     href="https://adandara.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className={LINK_CLASS}
-                  >
-                    {chunks}
-                  </a>
-                ),
-                writeup: (chunks) => (
-                  <a
-                    href={WRITEUP_HREF}
                     target="_blank"
                     rel="noreferrer"
                     className={LINK_CLASS}

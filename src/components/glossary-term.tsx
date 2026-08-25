@@ -1,5 +1,6 @@
 "use client";
 
+import { copy } from "@/lib/copy";
 import {
   useCallback,
   useEffect,
@@ -60,6 +61,7 @@ export function GlossaryTerm({
   id: string;
   children: ReactNode;
 }) {
+  const t = copy("Glossary");
   const entry = DATA[id];
   const [open, setOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -115,7 +117,13 @@ export function GlossaryTerm({
   const onKeyDown = (event: ReactKeyboardEvent<HTMLSpanElement>) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
-    handleOpen();
+    /* Toggles. A pointer never reached the non-toggling path — once the
+       panel is open the full-page catcher sits over the term, so a second
+       click lands on the catcher and closes it — but the keyboard goes
+       straight to this handler and bypasses the catcher entirely, so
+       pressing Enter twice used to re-measure and re-open. */
+    if (open) close();
+    else handleOpen();
   };
 
   return (
@@ -133,11 +141,20 @@ export function GlossaryTerm({
         {children}
       </span>
 
+      {/* Without script neither presentation can be opened — the popover is
+          portalled and the drawer is Vaul's — so the definition would exist
+          nowhere in the document. Shown beside the term instead, and hidden
+          again the moment anything can open a panel. */}
+      <span className="glossary-definition text-neutral-600 dark:text-neutral-400">
+        {" "}
+        ({entry.definition})
+      </span>
+
       {isDesktop ? (
         <OverlayPortal>
           <button
             type="button"
-            aria-label="close"
+            aria-label={t("close")}
             tabIndex={-1}
             aria-hidden={!open}
             data-open={open}

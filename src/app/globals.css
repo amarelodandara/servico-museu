@@ -236,6 +236,70 @@ body {
   }
 }
 
+/*
+ * Sidenote numbering, in document order, with or without script.
+ *
+ * The number a marker shows comes from registration order — see the note in
+ * `sidenote.tsx` for why that is the right call — which means it is not
+ * known until the registration effects have run. Before that
+ * `order.indexOf(id)` is -1 and every marker on the page reads `0`, which
+ * is what a reader without script was left with permanently. So the
+ * component renders the number when it knows it and renders nothing when it
+ * does not, and this counter fills the gap: `:empty` is what tells the two
+ * cases apart. Document order is exactly what a CSS counter is for, and it
+ * cannot drift the way a render-time counter does.
+ */
+.digest-unfold {
+  counter-reset: sidenote;
+}
+
+.sidenote-marker-slot {
+  counter-increment: sidenote;
+}
+
+.sidenote-marker:empty::before {
+  content: counter(sidenote);
+}
+
+.sidenote-number:empty::before {
+  content: counter(sidenote) ".";
+}
+
+/*
+ * The margin note is in the document at every width, and CSS decides where
+ * it can be read: in the margin from `lg` up, and inline where nothing can
+ * open the sheet that would otherwise hold it. It used to render only on
+ * the desktop branch, and since the component starts every visit assuming a
+ * narrow window, the server rendered the *sheet* — which renders nothing
+ * until it is opened. Two of the digest's three definitions of "museum"
+ * were simply not on the page.
+ */
+.sidenote-desktop {
+  display: none;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-lato), sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* Same reasoning for the glossary: the definition lives in an overlay that
+   nothing can open, so without script it is shown beside the term instead. */
+.glossary-definition {
+  display: none;
+}
+
+@media (scripting: none) {
+  .sidenote-desktop {
+    display: block;
+  }
+
+  .glossary-definition {
+    display: inline;
+  }
+}
+
 @media (min-width: 1024px) {
   .aside-float {
     float: right;
@@ -254,21 +318,19 @@ body {
 
   .sidenote-desktop {
     display: block;
-    margin-top: 0.75rem;
-    margin-bottom: 0.75rem;
-    font-family: var(--font-lato), sans-serif;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    opacity: 0.75;
   }
 
+  /* The column's resting state is where it belongs, and the margin is
+     visible. That is the whole point of the `scripting: enabled` gate
+     below: the fold used to be the resting state and the unfold was applied
+     by script, so a reader without JavaScript — disabled, blocked, or an
+     error away — read the digest in a column shoved a third of the way into
+     its own right margin, with every sidenote and margin figure invisible,
+     for the whole visit. A decoration must not be able to fail into
+     hiding the content it decorates. */
   .digest-unfold {
     transform: translateX(0);
     transition: transform 700ms var(--ease-in-out);
-  }
-
-  .digest-unfold[data-unfolded="false"] {
-    transform: translateX(37.5%);
   }
 
   .digest-unfold .aside-float {
@@ -283,10 +345,17 @@ body {
     opacity: 0.75;
   }
 
-  .digest-unfold[data-unfolded="false"] .aside-float,
-  .digest-unfold[data-unfolded="false"] .aside-float.sidenote-desktop {
-    opacity: 0;
-    transform: translateX(-1rem);
+  /* Only ever folded where something can unfold it again. */
+  @media (scripting: enabled) {
+    .digest-unfold[data-unfolded="false"] {
+      transform: translateX(37.5%);
+    }
+
+    .digest-unfold[data-unfolded="false"] .aside-float,
+    .digest-unfold[data-unfolded="false"] .aside-float.sidenote-desktop {
+      opacity: 0;
+      transform: translateX(-1rem);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

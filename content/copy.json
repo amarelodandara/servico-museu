@@ -24,6 +24,9 @@
   "Sidenote": {
     "back": "Voltar"
   },
+  "Glossary": {
+    "close": "Fechar"
+  },
   "Footer": {
     "credit": "A serviço do museu — pesquisa em design de serviços, UEMG, 2026",
     "about": "Ver mais sobre esse site",
@@ -31,7 +34,7 @@
     "aboutTitle": "Sobre esse site",
     "aboutClose": "Fechar",
     "aboutBody": "Esse site é um pequeno projeto adjacente a nossa pesquisa construído principalmente com o objetivo de facilitar a primeira comunicação com os museus, transparecendo a régua de qualidade da nossa pesquisa.",
-    "aboutCredit": "Foi completamente escrito, desenhado e desenvolvido por <name>Dandara</name> com a ajuda do Claude Code. Você pode ler sobre o projeto <writeup>aqui</writeup> ou conferir a fonte no <github>Github</github>.",
+    "aboutCredit": "Foi completamente escrito, desenhado e desenvolvido por <name>Dandara</name> com a ajuda do Claude Code. Você pode conferir a fonte no <github>Github</github>.",
     "colophonFrameworkLabel": "Framework",
     "colophonHostingLabel": "Hospedagem",
     "colophonTypefaceLabel": "Tipografia",

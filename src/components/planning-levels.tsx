@@ -1,15 +1,41 @@
 import { copy } from "@/lib/copy";
+import { figurePalette } from "@/lib/figure-palette";
 
 /**
  * Coded rebuild of TCC Figura 2 — "Esquematização dos três níveis de
  * planejamento". Reproduces the source's structure: a colored label chip
  * connected by a line-and-dot to an outlined description box, one row per
- * level, keeping the IBRAM black/yellow/pink coding (via --fig-* tokens).
+ * level, keeping the IBRAM black/yellow/pink coding.
+ *
+ * The coding is the one thing this figure exists to say, so it comes from
+ * `figurePalette` as literals rather than from theme tokens. It used to
+ * reach for `--fig-*` custom properties that the OKLCH rebuild deleted,
+ * which left every fill transparent, every connector invisible and every
+ * outline at the body colour — three levels drawn identically.
+ *
+ * Literals mean this is a light figure on a dark page, the same trade the
+ * Venn and the audience card already make: the drawing is a drawing, and it
+ * has to be the same picture whichever way the page is turned.
+ */
+/*
+ * `label` is the chip's own text colour rather than one value for all three,
+ * because the three fills are not equally dark: white sits at 11:1 on the
+ * ink and 7:1 on the magenta, and at 2.8:1 on the yellow — which is a bold
+ * uppercase line nobody could read. The yellow chip takes the ink instead,
+ * at 6:1.
  */
 const LEVELS = [
-  { key: "strategic", color: "var(--fig-ink)" },
-  { key: "tactical", color: "var(--fig-yellow)" },
-  { key: "operational", color: "var(--fig-magenta)" },
+  { key: "strategic", color: figurePalette.ink, label: figurePalette.card },
+  {
+    key: "tactical",
+    color: figurePalette.yellow,
+    label: figurePalette.foreground,
+  },
+  {
+    key: "operational",
+    color: figurePalette.magenta,
+    label: figurePalette.card,
+  },
 ] as const;
 
 export function PlanningLevels() {
@@ -28,7 +54,7 @@ export function PlanningLevels() {
               className="font-lato w-36 shrink-0 px-3 py-2 text-center text-sm font-bold tracking-wide uppercase"
               style={{
                 backgroundColor: level.color,
-                color: "var(--fig-card)",
+                color: level.label,
               }}
             >
               {t(`${level.key}Label`)}
@@ -47,7 +73,11 @@ export function PlanningLevels() {
               className="w-1/2 shrink-0 border-2 px-3 py-2 text-center text-sm"
               style={{
                 borderColor: level.color,
-                backgroundColor: "var(--fig-card)",
+                backgroundColor: figurePalette.card,
+                /* Explicit, because the box is white in both themes — an
+                   inherited foreground would go pale on the dark page and
+                   take the text with it. */
+                color: figurePalette.foreground,
               }}
             >
               {t(`${level.key}Description`)}

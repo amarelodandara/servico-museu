@@ -6,8 +6,7 @@
  * These were written as a mirror of `--fig-*` tokens in globals.css, but
  * those tokens no longer exist — the OKLCH rebuild (35e8ff3) dropped their
  * definitions and left the usages behind, so this file is now the source
- * rather than a copy of one. `planning-levels.tsx` still reaches for the
- * missing tokens and renders uncoloured because of it.
+ * rather than a copy of one, and `planning-levels.tsx` reads it directly.
  */
 export const figurePalette = {
   /* The site's own accent and text ink, not figure colours — the audience

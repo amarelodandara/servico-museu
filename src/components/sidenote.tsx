@@ -105,7 +105,7 @@ export function Sidenote({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <sup className="select-none">
+      <sup className="sidenote-marker-slot select-none">
         {/* `p-1.5 -m-1.5` grows the tap target well past the glyph's own
             box without shifting surrounding text — padding expands the
             hit area, the matching negative margin cancels it back out of
@@ -117,34 +117,50 @@ export function Sidenote({ children }: { children: ReactNode }) {
           aria-pressed={highlighted}
           onClick={() => {
             setHighlighted((value) => !value);
-            if (!isDesktop) setOpen(true);
+            /* Toggles, like every other press-to-open control on the site.
+               It used to re-open the sheet that was already open, so a
+               second press changed the highlight and nothing else — which
+               is not the thing the reader was reaching for. */
+            if (!isDesktop) setOpen((value) => !value);
           }}
           className={
-            "-m-1.5 inline cursor-pointer appearance-none rounded p-1.5 text-[0.7em] font-medium " +
+            "sidenote-marker -m-1.5 inline cursor-pointer appearance-none rounded p-1.5 text-[0.7em] font-medium " +
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] " +
             markerColor +
             (isDesktop ? "" : " underline decoration-dotted underline-offset-2")
           }
         >
-          {number}
+          {/* Nothing rather than `0` until registration has run: the CSS
+              counter on `.sidenote-marker:empty` supplies the number in the
+              meantime, and for a reader who never gets the effects at all. */}
+          {number > 0 ? number : null}
         </button>
       </sup>
 
-      {isDesktop ? (
-        <span className="aside-float sidenote-desktop" role="note">
+      {/* Rendered at every width, not only the desktop branch — `.sidenote-
+          desktop` decides where it can be read. This is the note's content,
+          and content does not get to depend on which branch a media query
+          landed on before hydration. */}
+      <span className="aside-float sidenote-desktop" role="note">
           {/* The rule rides on this inner box, not on the floated one: the
               float has to keep its percentage width for the margin-column
               geometry, while the line is supposed to measure the note's own
               text. See `.sidenote-rule` in globals.css. */}
-          <span
-            className="sidenote-rule"
-            data-highlighted={highlighted || undefined}
-          >
-            <span className={`mr-1 font-medium ${markerColor}`}>{number}.</span>
-            {children}
+        <span
+          className="sidenote-rule"
+          data-highlighted={highlighted || undefined}
+        >
+          <span className={`sidenote-number mr-1 font-medium ${markerColor}`}>
+            {number > 0 ? `${number}.` : null}
           </span>
+          {children}
         </span>
-      ) : (
+      </span>
+
+      {/* The sheet is the narrow-window presentation and it is client-only
+          by nature — it is portalled, and it renders nothing until opened.
+          Inside it the number is always known, so it is written plainly. */}
+      {!isDesktop && (
         <OverlayPortal>
           <div
             id={panelId}
