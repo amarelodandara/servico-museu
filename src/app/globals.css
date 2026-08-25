@@ -25,6 +25,14 @@
   --blue-800: #082f5b;
   --blue-900: #031c3a;
   --blue-950: #010a1c;
+
+  /* The hero shader's yellow, lifted from its `colors` array so the two
+     stay one decision. `-ink` is the same hue darkened to carry text: at
+     `#beae60` a sidenote's marker sits at about 2:1 on the light page,
+     which is a number nobody can read. On the dark page the yellow already
+     clears 9:1, so it is used straight there. */
+  --yellow-shader: #beae60;
+  --yellow-shader-ink: #756a2f;
 }
 
 
@@ -38,6 +46,13 @@
     --dark-foreground: var(--neutral-100);
 
     --accent: var(--blue-500);
+
+    /* What a pressed sidenote switches to: rule, tint and marker. The rule
+       and tint take the yellow as-is in both themes; the marker is text and
+       takes the darkened one on the light page. */
+    --sidenote-highlight: var(--yellow-shader);
+    --sidenote-highlight-ink: var(--yellow-shader-ink);
+    --dark-sidenote-highlight-ink: var(--yellow-shader);
 
     /* How far the sidenote's tint falls from its rule before the note
        is just sitting on the page. */
@@ -164,6 +179,7 @@
   --shadow-high: var(--dark-shadow-high);
   --shadow-high-hover: var(--dark-shadow-high-hover);
   --raise-plate: var(--dark-raise-plate);
+  --sidenote-highlight-ink: var(--dark-sidenote-highlight-ink);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -177,6 +193,7 @@
     --shadow-high: var(--dark-shadow-high);
     --shadow-high-hover: var(--dark-shadow-high-hover);
     --raise-plate: var(--dark-raise-plate);
+    --sidenote-highlight-ink: var(--dark-sidenote-highlight-ink);
   }
 }
 

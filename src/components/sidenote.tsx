@@ -89,8 +89,10 @@ export function Sidenote({ children }: { children: ReactNode }) {
   const [highlighted, setHighlighted] = useState(false);
   const panelId = useId();
 
+  /* `-ink`, not the highlight itself: the marker is a numeral, and the
+     highlight yellow only carries text on the dark page. */
   const markerColor = highlighted
-    ? "text-[var(--sidenote-highlight)]"
+    ? "text-[var(--sidenote-highlight-ink)]"
     : "text-[var(--accent)]";
 
   useEffect(() => {
