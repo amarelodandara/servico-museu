@@ -65,6 +65,12 @@
     "downloadPng": "Baixar como PNG",
     "downloadFailed": "Não deu para baixar"
   },
+  "Figure": {
+    "title": "Um dado da pesquisa",
+    "eyebrow": "um dado da pesquisa",
+    "backToDigest": "Ler a pesquisa",
+    "previewTitle": "A serviço do museu — um dado da pesquisa"
+  },
   "Cta": {
     "title": "Seu museu combina com essa pesquisa?",
     "intro": "O estudo tem um escopo bem claro, estamos olhando para os museus de modelo tradicional de Belo Horizonte que oferecem atividades educativas e visitações escolares.",

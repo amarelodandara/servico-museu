@@ -5,6 +5,7 @@ import { copy } from "@/lib/copy";
 import { figureVar } from "@/lib/figure-palette";
 import { DownloadPngButton } from "@/components/download-png";
 import { ShareLink } from "@/components/share-link";
+import { FIGURES } from "@/content/figures";
 
 /**
  * The digest's one data figure, and the thing the site gets shared as: of
@@ -185,7 +186,12 @@ export function AudienceVerdict() {
           height={VIEW.h}
           namespace="Audience"
         />
-        <ShareLink labelKey="shareFigure" variant="ghost" size="sm" />
+        <ShareLink
+          labelKey="shareFigure"
+          variant="ghost"
+          size="sm"
+          path={FIGURES.audiencia.path}
+        />
       </div>
     </figure>
   );

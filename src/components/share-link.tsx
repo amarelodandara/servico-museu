@@ -20,11 +20,18 @@ export function ShareLink({
   labelKey = "share",
   variant = "primary",
   size = "md",
+  path,
 }: {
   labelKey?: "share" | "shareFigure";
   /** `ghost` for the pair beside a figure; `primary` everywhere else. */
   variant?: "primary" | "ghost";
   size?: "sm" | "md";
+  /**
+   * What to pass on. Defaults to the page the reader is on; a figure gives
+   * its own route, so what arrives in someone's chat is a preview of the
+   * number rather than of the site.
+   */
+  path?: string;
 }) {
   const t = copy("Share");
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -35,7 +42,7 @@ export function ShareLink({
   };
 
   const share = async () => {
-    const url = window.location.origin + window.location.pathname;
+    const url = window.location.origin + (path ?? window.location.pathname);
 
     if (navigator.share) {
       try {
