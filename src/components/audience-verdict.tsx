@@ -37,11 +37,17 @@ import { ShareLink } from "@/components/share-link";
  */
 
 /**
- * 4:3, in the drawing's own coordinate space — every position below is
+ * 5:3, in the drawing's own coordinate space — every position below is
  * lifted straight off the artboard rather than converted, so comparing the
- * two means comparing like with like. Exports at 2x, so 4000x3000.
+ * two means comparing like with like. Exports at 2x, so 4000x2400.
+ *
+ * It was 4:3, and the artboard's proportions were carrying about 300 units
+ * of empty card above the lead line and another 350 below the last
+ * statement — air that reads as deliberate on a printed board and as a
+ * layout that lost its content on a screen. The margins are the horizontal
+ * one now: whatever `MARGIN_X` is, top and bottom match it.
  */
-const VIEW = { w: 2000, h: 1500 };
+const VIEW = { w: 2000, h: 1200 };
 
 /** Everything hangs off one flush-left margin. */
 const MARGIN_X = 175;
@@ -51,14 +57,20 @@ const MARGIN_X = 175;
  * rhythm *is* the design here — there is no data geometry to derive it
  * from, so these numbers are the layout and are meant to be read as a set.
  *
- * The block sits a little above centre rather than where the drawing put
- * it, which was about 150 units below: that reads as bottom-heavy once the
- * card is on its own, and optical centring wants the mass slightly high.
+ * The gaps *between* the three blocks are the ones the drawing set and are
+ * unchanged: 130 units from the lead's last baseline to the number's cap,
+ * 133 from the number's baseline to the statement's. Tightening the card
+ * took the dead margin off the top and bottom, not the rhythm out of the
+ * middle.
+ *
+ * The block still sits a hair above centre: optical centring wants the mass
+ * slightly high, so the visual span (171–1023) centres at 597 against the
+ * card's 600.
  */
 const Y = {
-  lead: 322,
-  value: 837,
-  statement: 970,
+  lead: 210,
+  value: 710,
+  statement: 843,
 } as const;
 
 /** Line advance within each block, at that block's size. */
@@ -90,7 +102,7 @@ export function AudienceVerdict() {
           see `.figure-stack` in globals.css. It comes before the card in
           source because that is where the float needs it to sit level with
           the card's top; the single-column order is fixed in CSS. */}
-      <div className="aside-float flex flex-col items-start gap-3">
+      <div className="aside-float flex flex-row flex-wrap items-center gap-2">
         <DownloadPngButton
           svgRef={svgRef}
           filename="52-por-cento-acham-museus-monotonos.png"
@@ -98,7 +110,7 @@ export function AudienceVerdict() {
           height={VIEW.h}
           namespace="Audience"
         />
-        <ShareLink labelKey="shareFigure" />
+        <ShareLink labelKey="shareFigure" variant="ghost" size="sm" />
       </div>
 
       <svg

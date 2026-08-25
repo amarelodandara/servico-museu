@@ -18,8 +18,13 @@ import { LabelSwap, SwapLabel } from "@/components/ui/label-swap";
  */
 export function ShareLink({
   labelKey = "share",
+  variant = "primary",
+  size = "md",
 }: {
   labelKey?: "share" | "shareFigure";
+  /** `ghost` for the pair beside a figure; `primary` everywhere else. */
+  variant?: "primary" | "ghost";
+  size?: "sm" | "md";
 }) {
   const t = copy("Share");
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -65,7 +70,7 @@ export function ShareLink({
     <button
       type="button"
       onClick={() => void share()}
-      className={buttonClass({ variant: "primary", className: "w-fit" })}
+      className={buttonClass({ variant, size, className: "w-fit" })}
     >
       <LabelSwap>
         <SwapLabel visible={state === "idle"}>{idle}</SwapLabel>

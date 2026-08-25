@@ -246,11 +246,12 @@ export function PanoramaVenn() {
         {t("vennCaption")}
       </figcaption>
 
-      {/* Stacked rather than side by side: from `lg` up this figure is
-          authored inside an `Aside`, so it sits in the margin column with
-          roughly three quarters of the reading measure — two buttons on one
-          row would wrap raggedly at that width. */}
-      <div className="mt-4 flex flex-col items-start gap-3">
+      {/* One row now that both are flat: the reason these were stacked was
+          that from `lg` up this figure sits in the margin column, at roughly
+          three quarters of the reading measure, and two raised plates on one
+          row wrapped raggedly there. Two underlined labels fit. `flex-wrap`
+          keeps the narrow case honest. */}
+      <div className="mt-4 flex flex-row flex-wrap items-center gap-2">
         <DownloadPngButton
           svgRef={svgRef}
           filename="panorama-a-servico-do-museu.png"
@@ -258,7 +259,7 @@ export function PanoramaVenn() {
           height={VIEW.h}
           namespace="Panorama"
         />
-        <ShareLink labelKey="shareFigure" />
+        <ShareLink labelKey="shareFigure" variant="ghost" size="sm" />
       </div>
     </figure>
   );

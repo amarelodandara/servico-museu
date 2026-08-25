@@ -43,7 +43,11 @@ export function DownloadPngButton({
     <button
       type="button"
       onClick={() => void download()}
-      className={buttonClass({ variant: "secondary", className: "w-fit" })}
+      className={buttonClass({
+        variant: "ghost",
+        size: "sm",
+        className: "w-fit",
+      })}
     >
       <LabelSwap>
         <SwapLabel visible={!failed}>{t("downloadPng")}</SwapLabel>

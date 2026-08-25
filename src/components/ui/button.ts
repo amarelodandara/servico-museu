@@ -4,8 +4,13 @@
  * below). Reach for those. `outline` is the one flat original left, for the
  * place where a control genuinely is part of the surface it sits on: the
  * document pile's arrows, inside the image.
+ *
+ * `ghost` is flat too, and it is for a control that should not read as a
+ * button at all — the download/share pair beside a figure, where two raised
+ * plates in a row compete with the drawing they belong to. Colour and an
+ * underline are the whole control.
  */
-type ButtonVariant = "primary" | "secondary" | "tertiary" | "outline";
+type ButtonVariant = "primary" | "secondary" | "tertiary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md";
 
 const BASE_STATIC =
@@ -96,6 +101,19 @@ const GRAIN_FILL =
 
 const PLATE_FILL = "bg-[var(--raise-plate)] text-[var(--foreground)]";
 
+/*
+ * No plate, no shadow, no lift: the resting state is muted text under a
+ * still more muted rule, and interaction brings both up — the text to the
+ * body colour, the rule to the accent. Both properties are already in
+ * FLAT_TRANSITION, so this adds no second `transition-*` to race with it.
+ */
+const GHOST_LINK =
+  "bg-transparent underline underline-offset-4 " +
+  "text-neutral-600 decoration-neutral-400 " +
+  "dark:text-neutral-400 dark:decoration-neutral-600 " +
+  "hoverable:text-[var(--foreground)] hoverable:decoration-[var(--accent)] " +
+  "focus-visible:text-[var(--foreground)] focus-visible:decoration-[var(--accent)]";
+
 function variantClass(variant: ButtonVariant): string {
   switch (variant) {
     case "primary":
@@ -112,6 +130,8 @@ function variantClass(variant: ButtonVariant): string {
         " border border-black/8 hover:bg-neutral-100" +
         " dark:border-white/10 dark:hover:bg-neutral-800"
       );
+    case "ghost":
+      return `${FLAT_TRANSITION} ${GHOST_LINK}`;
   }
 }
 
