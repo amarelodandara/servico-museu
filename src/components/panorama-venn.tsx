@@ -2,7 +2,7 @@
 
 import { copy } from "@/lib/copy";
 import { useRef } from "react";
-import { figurePalette } from "@/lib/figure-palette";
+import { figureVar } from "@/lib/figure-palette";
 import { DownloadPngButton } from "@/components/download-png";
 import { ShareLink } from "@/components/share-link";
 
@@ -62,8 +62,8 @@ const FIELDS = [
     key: "museology",
     /** Degrees clockwise from 3 o'clock, in SVG's y-down space. */
     angle: 210,
-    tint: "#F5EBEF",
-    line: "#C9AEB8",
+    tint: "var(--fig-tint-museology)",
+    line: "var(--fig-line-museology)",
     labelX: 24,
     labelY: 46,
     anchor: "start",
@@ -71,8 +71,8 @@ const FIELDS = [
   {
     key: "serviceDesign",
     angle: 330,
-    tint: "#F4F0E6",
-    line: "#C3B9A0",
+    tint: "var(--fig-tint-service)",
+    line: "var(--fig-line-service)",
     labelX: VIEW.w - 24,
     labelY: 46,
     anchor: "end",
@@ -80,8 +80,8 @@ const FIELDS = [
   {
     key: "informationDesign",
     angle: 90,
-    tint: "#ECEAF2",
-    line: "#AFA9BE",
+    tint: "var(--fig-tint-information)",
+    line: "var(--fig-line-information)",
     labelX: VIEW.w / 2,
     labelY: 782,
     anchor: "middle",
@@ -94,7 +94,7 @@ const FIELDS = [
  * lost the drawn, deliberate edge that is half of what separates it from
  * the dashed provisional circles around it.
  */
-const CENTER_LINE = "#10437e";
+const CENTER_LINE = figureVar.accentLine;
 
 const DASH = "14 11";
 
@@ -181,16 +181,16 @@ export function PanoramaVenn() {
         className="w-full"
         fontFamily="var(--font-lato), sans-serif"
       >
-        {/* An explicit ground, not the page showing through. The tints are
-            mixed for white and the labels are set in near-black, so on a dark
-            page the figure would lose its labels entirely — and the exported
-            PNG has to be the same picture as the one on screen. */}
+        {/* An explicit ground, not the page showing through — but one that
+            turns over with the theme, so the figure is a plate on the page
+            rather than a lit rectangle in the middle of the dark one. The
+            exported PNG stays the light print; see `lib/svg-png.ts`. */}
         <rect
           x="0"
           y="0"
           width={VIEW.w}
           height={VIEW.h}
-          fill={figurePalette.card}
+          fill={figureVar.card}
         />
 
         {FIELDS.map((field, index) => (
@@ -209,7 +209,7 @@ export function PanoramaVenn() {
 
         <path
           d={lens}
-          fill={figurePalette.accent}
+          fill={figureVar.accent}
           stroke={CENTER_LINE}
           strokeWidth="3"
         />
@@ -221,7 +221,7 @@ export function PanoramaVenn() {
             y={field.labelY}
             textAnchor={field.anchor}
             fontSize="28"
-            fill={figurePalette.foreground}
+            fill={figureVar.foreground}
           >
             {t(`field_${field.key}`)}
           </text>
@@ -235,7 +235,7 @@ export function PanoramaVenn() {
           textAnchor="middle"
           fontSize="30"
           fontWeight="700"
-          fill={figurePalette.card}
+          fill={figureVar.card}
         >
           <tspan x={CLUSTER.x} dy="0">
             {t("centerLine1")}

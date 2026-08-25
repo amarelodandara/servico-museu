@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { copy } from "@/lib/copy";
-import { figurePalette } from "@/lib/figure-palette";
+import { figureVar } from "@/lib/figure-palette";
 import { DownloadPngButton } from "@/components/download-png";
 import { ShareLink } from "@/components/share-link";
 
@@ -107,14 +107,16 @@ export function AudienceVerdict() {
         className="w-full"
         fontFamily="var(--font-inter), sans-serif"
       >
-        {/* White in both themes, and deliberately: this is a print, and the
-            file that leaves the site has to be the file people see. */}
+        {/* The plate turns over with the page. The *export* does not: it
+            resolves these properties against a forced-light context, so
+            the file that leaves the site is the same print whoever made
+            it, whatever theme they were reading in. */}
         <rect
           x="0"
           y="0"
           width={VIEW.w}
           height={VIEW.h}
-          fill={figurePalette.card}
+          fill={figureVar.card}
         />
 
         {/* Who is speaking and when — the framing a scaled-up number can't
@@ -123,7 +125,7 @@ export function AudienceVerdict() {
           x={MARGIN_X}
           y={Y.lead}
           fontSize="52"
-          fill={figurePalette.foreground}
+          fill={figureVar.foreground}
         >
           {leadLines.map((line, index) => (
             <tspan key={line} x={MARGIN_X} dy={index === 0 ? 0 : LEAD_LEADING}>
@@ -137,7 +139,7 @@ export function AudienceVerdict() {
           y={Y.value}
           fontSize="420"
           fontWeight="700"
-          fill={figurePalette.accent}
+          fill={figureVar.accent}
         >
           {PERCENT}%
         </text>
@@ -147,7 +149,7 @@ export function AudienceVerdict() {
           y={Y.statement}
           fontSize="72"
           fontWeight="700"
-          fill={figurePalette.foreground}
+          fill={figureVar.foreground}
         >
           {statementLines.map((line, index) => (
             <tspan
@@ -164,7 +166,7 @@ export function AudienceVerdict() {
           <tspan
             x={MARGIN_X}
             dy={STATEMENT_LEADING}
-            fill={figurePalette.accent}
+            fill={figureVar.accent}
           >
             {t("cardStatementAccent")}
           </tspan>

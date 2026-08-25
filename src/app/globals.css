@@ -47,6 +47,32 @@
 
     --accent: var(--blue-500);
 
+    /*
+     * The two exportable figures, on screen. They were literal hexes mixed
+     * for white and stayed white whichever way the page was turned, which
+     * put two lit rectangles in the middle of the dark theme.
+     *
+     * The file that leaves the site is still the light print — the export
+     * resolves these against a forced-light context rather than against
+     * the reader's theme, so a PNG shared into a chat is the same drawing
+     * whoever exported it. See `lib/svg-png.ts`.
+     *
+     * The dark plate is a step *below* the page rather than above it: a
+     * drawing is something looked into, and a lighter panel would read as
+     * a raised control. The blue comes up two steps on the dark side,
+     * because the accent that carries on white is muddy on near-black.
+     */
+    --dark-fig-plate: var(--neutral-800);
+    --dark-fig-ink: var(--neutral-100);
+    --dark-fig-accent: var(--blue-300);
+    --dark-fig-accent-line: var(--blue-200);
+    --dark-fig-tint-museology: #2a2126;
+    --dark-fig-tint-service: #29261d;
+    --dark-fig-tint-information: #22202c;
+    --dark-fig-line-museology: #6e5b63;
+    --dark-fig-line-service: #6b6350;
+    --dark-fig-line-information: #5d586b;
+
     /* What a pressed sidenote switches to: rule, tint and marker. The rule
        and tint take the yellow as-is in both themes; the marker is text and
        takes the darkened one on the light page. */
@@ -165,6 +191,16 @@
   --shadow-high-hover: var(--dark-shadow-high-hover);
   --raise-plate: var(--dark-raise-plate);
   --sidenote-highlight-ink: var(--dark-sidenote-highlight-ink);
+  --fig-plate: var(--dark-fig-plate);
+  --fig-ink: var(--dark-fig-ink);
+  --fig-accent: var(--dark-fig-accent);
+  --fig-accent-line: var(--dark-fig-accent-line);
+  --fig-tint-museology: var(--dark-fig-tint-museology);
+  --fig-tint-service: var(--dark-fig-tint-service);
+  --fig-tint-information: var(--dark-fig-tint-information);
+  --fig-line-museology: var(--dark-fig-line-museology);
+  --fig-line-service: var(--dark-fig-line-service);
+  --fig-line-information: var(--dark-fig-line-information);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -179,7 +215,43 @@
     --shadow-high-hover: var(--dark-shadow-high-hover);
     --raise-plate: var(--dark-raise-plate);
     --sidenote-highlight-ink: var(--dark-sidenote-highlight-ink);
+  --fig-plate: var(--dark-fig-plate);
+  --fig-ink: var(--dark-fig-ink);
+  --fig-accent: var(--dark-fig-accent);
+  --fig-accent-line: var(--dark-fig-accent-line);
+  --fig-tint-museology: var(--dark-fig-tint-museology);
+  --fig-tint-service: var(--dark-fig-tint-service);
+  --fig-tint-information: var(--dark-fig-tint-information);
+  --fig-line-museology: var(--dark-fig-line-museology);
+  --fig-line-service: var(--dark-fig-line-service);
+  --fig-line-information: var(--dark-fig-line-information);
   }
+}
+
+/*
+ * The light figure palette, declared on the root and on the context the PNG
+ * export resolves against.
+ *
+ * It has to be a class rather than `[data-theme="light"]` on a descendant:
+ * every theme swap in this file targets `:root`, so stamping a nested
+ * element with a theme attribute changes nothing — it just goes on
+ * inheriting whatever the root resolved to. `lib/svg-png.ts` puts this
+ * class on a detached probe and reads the values off it, which is how a
+ * file exported from the dark theme comes out as the same print as one
+ * exported from the light.
+ */
+:root,
+.fig-light-context {
+    --fig-plate: #ffffff;
+    --fig-ink: var(--neutral-700);
+    --fig-accent: var(--blue-500);
+    --fig-accent-line: var(--blue-700);
+    --fig-tint-museology: #f5ebef;
+    --fig-tint-service: #f4f0e6;
+    --fig-tint-information: #eceaf2;
+    --fig-line-museology: #c9aeb8;
+    --fig-line-service: #c3b9a0;
+    --fig-line-information: #afa9be;
 }
 
 body {

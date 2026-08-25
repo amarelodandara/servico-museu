@@ -1,13 +1,25 @@
 /**
- * Literal hexes for the surfaces that can't read CSS custom properties: the
- * SVG→canvas PNG export (the serialized SVG is an isolated document) and the
- * next/og ImageResponse cards.
+ * The figure colours, as CSS custom properties and as the literal hexes
+ * behind them.
  *
- * These were written as a mirror of `--fig-*` tokens in globals.css, but
- * those tokens no longer exist — the OKLCH rebuild (35e8ff3) dropped their
- * definitions and left the usages behind, so this file is now the source
- * rather than a copy of one, and `planning-levels.tsx` reads it directly.
+ * Two surfaces cannot read custom properties and need the literals: the
+ * `next/og` ImageResponse cards, which render outside the document
+ * entirely, and — historically — the SVG→canvas PNG export. The export now
+ * resolves the properties itself against a forced-light context, so the
+ * file that leaves the site is the light print whichever theme the reader
+ * is in; see `lib/svg-png.ts`.
+ *
+ * `figureVar` is what the on-page figures use. `figurePalette` is the light
+ * value of each, for the surfaces that have no document to ask.
  */
+export const figureVar = {
+  accent: "var(--fig-accent)",
+  accentLine: "var(--fig-accent-line)",
+  foreground: "var(--fig-ink)",
+  card: "var(--fig-plate)",
+  surface: "var(--fig-plate)",
+} as const;
+
 export const figurePalette = {
   /* The site's own accent and text ink, not figure colours — the audience
      card is set in the interface palette rather than the museum-figure one,

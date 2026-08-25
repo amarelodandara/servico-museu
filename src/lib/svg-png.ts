@@ -20,6 +20,9 @@ import { figurePalette } from "@/lib/figure-palette";
 /** Matches the `var(--font-x)` tokens the figures author their text with. */
 const FONT_VAR = /var\((--font-[\w-]+)\)/g;
 
+/** Matches the `var(--fig-x)` colours the figures are painted with. */
+const FIG_VAR = /var\((--fig-[\w-]+)\)/g;
+
 /** `url("…")`, `url('…')` or bare, out of a `src:` descriptor. */
 const SRC_URL = /url\(["']?([^"')]+)["']?\)/;
 
@@ -48,6 +51,43 @@ function resolveFontVars(xml: string): string {
       return value === "" ? "" : value.replace(/"/g, "'");
     })
     .replace(/font-family="\s*,\s*/g, 'font-family="');
+}
+
+/**
+ * Resolves the `--fig-*` colours against a forced-light context rather than
+ * against the reader's own theme.
+ *
+ * The figures turn over with the page now, which is right on screen and
+ * wrong in a file: a PNG exported from the dark theme and one exported from
+ * the light theme would be two different pictures of the same number, and
+ * the drawing is meant to be a print. So the values are read off a probe
+ * carrying `.fig-light-context`, which re-declares the light palette on
+ * itself — a theme attribute would not do, because every swap in
+ * `globals.css` targets `:root` and a descendant just inherits whatever the
+ * root resolved to. The probe goes into the document, because
+ * `getComputedStyle` will not resolve a custom property on an element that
+ * is not, at zero size and hidden so nothing flickers.
+ *
+ * An unresolvable token is left alone rather than dropped: a wrong colour
+ * is a bug worth seeing, and a silently missing fill is what hid the last
+ * one of these for months.
+ */
+function resolveFigureVars(xml: string): string {
+  const probe = document.createElement("div");
+  probe.className = "fig-light-context";
+  probe.style.cssText =
+    "position:absolute;width:0;height:0;visibility:hidden;pointer-events:none";
+  document.body.appendChild(probe);
+
+  try {
+    const light = getComputedStyle(probe);
+    return xml.replace(FIG_VAR, (token, name: string) => {
+      const value = light.getPropertyValue(name).trim();
+      return value === "" ? token : value;
+    });
+  } finally {
+    probe.remove();
+  }
 }
 
 /** Every family named anywhere in the markup, lowercased for comparison. */
@@ -153,7 +193,9 @@ export async function downloadSvgAsPng(
   clone.setAttribute("width", String(width));
   clone.setAttribute("height", String(height));
 
-  let xml = resolveFontVars(new XMLSerializer().serializeToString(clone));
+  let xml = resolveFigureVars(
+    resolveFontVars(new XMLSerializer().serializeToString(clone)),
+  );
 
   const faces = await inlineFontFaces(xml);
   if (faces !== "") {
