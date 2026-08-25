@@ -1,6 +1,7 @@
 import { copy } from "@/lib/copy";
 import { AboutSiteDialog } from "@/components/about-site-dialog";
 import { Contributors } from "@/components/contributors";
+import { CurrentYear } from "@/components/current-year";
 import { ShareLink } from "@/components/share-link";
 import { buttonClass } from "@/components/ui/button";
 
@@ -27,7 +28,7 @@ import { buttonClass } from "@/components/ui/button";
 export async function Footer() {
   const t = copy("Footer");
   const tDigest = copy("Digest");
-  const year = new Date().getFullYear();
+  const buildYear = new Date().getFullYear();
 
   return (
     <footer className="relative px-6 py-12 text-sm">
@@ -95,7 +96,7 @@ export async function Footer() {
               </a>
             ),
           })}{" "}
-          — {year}
+          — <CurrentYear buildYear={buildYear} />
         </p>
 
         <AboutSiteDialog />

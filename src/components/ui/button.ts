@@ -14,14 +14,16 @@ const BASE_STATIC =
 
 /*
  * The flat variant animates background/border/color on hover, plus a press
- * scale from PRESS below. Raised variants own `transform`
+ * scale from PRESS below — and it names `scale`, not `transform`, because
+ * `active:scale-*` emits the individual `scale` property and a transition
+ * naming `transform` does not cover it. Raised variants own their movement
  * themselves (RAISED_BASE, translateY + the shadow crossfade) so they carry
  * their own transition instead of this one — one CSS property, one utility
  * class claiming it, no same-layer conflict between two `transition-*`
  * utilities on the same element.
  */
 const FLAT_TRANSITION =
-  "transition-[background-color,border-color,color,text-decoration-color,transform] duration-150 ease-out";
+  "transition-[background-color,border-color,color,text-decoration-color,scale] duration-150 ease-out";
 
 /*
  * Press recoil for the flat variant. Held apart from BASE_STATIC because the
@@ -30,8 +32,6 @@ const FLAT_TRANSITION =
  * to stylesheet order rather than intent.
  */
 const PRESS = "active:scale-[0.97] motion-reduce:active:scale-100";
-
-export const INTERACTION = `${BASE_STATIC} ${FLAT_TRANSITION} ${PRESS}`;
 
 const SIZE = {
   sm: "px-3 py-1",

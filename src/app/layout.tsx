@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Neuton, Lato, Inter, Newsreader } from "next/font/google";
 import { Agentation } from "agentation";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -41,8 +41,29 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
-  title: "A serviço do museu",
+  /*
+   * A template, so a child segment's own title says which site it belongs
+   * to. The 404's title used to read "esta página não existe" and nothing
+   * else, which named no site at all to a reader with several tabs open.
+   */
+  title: {
+    default: "A serviço do museu",
+    template: "%s — A serviço do museu",
+  },
   description: "Diretrizes de experiência para a instituição museo-educativa.",
+};
+
+/*
+ * The manifest pins one colour for both themes, so a browser tinting its
+ * own chrome from it tinted light even for a reader on the dark page. These
+ * two are the same values the stylesheet resolves `--background-end` to,
+ * and browsers prefer them over the manifest's.
+ */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fdfdfe" },
+    { media: "(prefers-color-scheme: dark)", color: "#171d25" },
+  ],
 };
 
 export default function RootLayout({

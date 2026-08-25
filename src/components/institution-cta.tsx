@@ -19,9 +19,10 @@ import { fuzzySearch, normalize } from "@/lib/fuzzy";
  * whose isn't is told that just as plainly, and still gets the same ways
  * to reach out — the answer changes, the door doesn't.
  *
- * The institution list is a placeholder (`content/institutions.ts`) until
- * the real one arrives; nothing here reads anything but names and aliases,
- * so swapping the file is the whole migration.
+ * The institution list is `content/institutions.ts` — the national
+ * registry's Belo Horizonte entries as captured on a stated date, plus a
+ * handful added by hand. Nothing here reads anything but names and aliases,
+ * so re-capturing the registry is the whole migration.
  */
 export function InstitutionCta() {
   const t = copy("Cta");

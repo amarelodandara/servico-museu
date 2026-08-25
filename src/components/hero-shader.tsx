@@ -3,7 +3,7 @@
 /* oxlint-disable anti-slop/no-shape-in-symbol-names --
    `shape` is Paper Shaders' own prop on GrainGradient, naming which
    pattern it draws. Not a symbol this codebase gets to rename. */
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import { GrainGradient } from "@paper-design/shaders-react";
 import { FramedArtwork } from "@/components/contributors";
 import { useMotionValueEvent, useReducedMotion, useSpring } from "motion/react";
@@ -63,8 +63,22 @@ export function HeroShader() {
     setSpeed((prev) => (prev === next ? prev : next));
   });
 
-  const hold = () => springSpeed.set(SPEED.held);
-  const resume = () => springSpeed.set(SPEED.running);
+  /*
+   * Pointer events only, and only from a device that can hover. On a touch
+   * screen a tap registers as the pointer entering and stops the wave,
+   * while whether and when it is reported as leaving is up to the browser
+   * — commonly not until the reader touches somewhere else, so the wave
+   * could stay stopped for the rest of the visit. There is no hover on a
+   * touch screen, and stopping is a hover interaction: nothing to stop.
+   */
+  const hold = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") return;
+    springSpeed.set(SPEED.held);
+  };
+  const resume = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") return;
+    springSpeed.set(SPEED.running);
+  };
 
   return (
     /*
