@@ -21,47 +21,6 @@ const DELAY_MS = 3_000;
 /** Where the invitation sends them. Owned by `InstitutionCta`. */
 const TARGET_ID = "colaborar";
 
-/**
- * Per tab, not per browser: a reader who comes back tomorrow is a different
- * visit and can be asked again, but one who reloads mid-read has not earned
- * a second interruption.
- *
- * `sessionStorage` survives a reload, which is exactly the point and also
- * the trap — see `alreadyAsked` below.
- */
-const SEEN_KEY = "nudge-seen";
-
-/**
- * Both halves are guarded, and neither is allowed to take the card down
- * with it. A browser set to block site data throws on the *access*, not on
- * the call, so an unguarded read here would throw inside the effect rather
- * than return null — and the reader who blocks storage would get no
- * invitation at all rather than one that is simply offered every visit.
- * The theme toggle's write is guarded for the same reason.
- *
- * The development bypass is not laziness. The flag is written when the card
- * is *shown*, so the first load of a tab burns it and every reload after
- * that shows nothing — which makes the card impossible to work on, since
- * working on it means reloading. Production keeps the once-per-tab promise
- * intact.
- */
-function alreadyAsked(): boolean {
-  if (process.env.NODE_ENV !== "production") return false;
-  try {
-    return sessionStorage.getItem(SEEN_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
-
-function rememberAsked(): void {
-  try {
-    sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    // Site data blocked — the card is simply offered again next visit.
-  }
-}
-
 /** Air between the banner and whatever edge it is currently hanging from. */
 const GAP = "0.75rem";
 
@@ -93,16 +52,19 @@ export function CollaborateNudge() {
   const [travelled, setTravelled] = useState(false);
   const bannerRef = useRef<HTMLElement>(null);
 
+  /*
+   * Offered on every load, with nothing remembered between them.
+   *
+   * There was a `nudge-seen` flag in `sessionStorage` and it is gone on
+   * purpose — not overlooked, and not the "only remembered on acceptance"
+   * bug it grew out of. The card is a small inset thing that covers nothing
+   * and closes on an X, so being offered it again costs a reader one press;
+   * the flag cost the *researcher* every reader who arrived, glanced away
+   * and came back. Nothing here reads or writes storage now, which also
+   * means there is nothing to throw when a browser blocks site data.
+   */
   useEffect(() => {
-    if (alreadyAsked()) return;
-    const timer = setTimeout(() => {
-      setOpen(true);
-      /* Marked seen on being *shown*, not on being accepted. The reader who
-         ignores the card is exactly the reader who has answered it, and
-         asking them again on the next reload is the interruption this delay
-         exists to avoid. */
-      rememberAsked();
-    }, DELAY_MS);
+    const timer = setTimeout(() => setOpen(true), DELAY_MS);
     return () => clearTimeout(timer);
   }, []);
 

@@ -8,12 +8,10 @@ import { ScrollLink } from "@/components/scroll-link";
 import { DigestUnfold } from "@/components/digest-unfold";
 import { HeroShader } from "@/components/hero-shader";
 import { CollaborateNudge } from "@/components/collaborate-nudge";
-import { ACADEMIC_WORD_COUNT, getDigestWordCount } from "@/lib/word-count";
+import { ACADEMIC_WORD_COUNT, DIGEST_WORD_COUNT } from "@/lib/word-count";
 
 export default function DigestPage() {
   const t = copy("Digest");
-  const digestWords = getDigestWordCount();
-
   return (
     <div className="text-[var(--foreground)]">
       {/* Fixed to the viewport, so it sits outside the reading column
@@ -55,7 +53,8 @@ export default function DigestPage() {
               {/* Blue here is a live test, not a decision — the other count
                   below is still the neutral it was, for comparison. */}
               <span className="font-lato text-xs text-[var(--accent)]">
-                {digestWords.toLocaleString("pt-BR")} {t("wordCountShort")}
+                {DIGEST_WORD_COUNT.toLocaleString("pt-BR")}{" "}
+                {t("wordCountShort")}
               </span>
             </div>
 

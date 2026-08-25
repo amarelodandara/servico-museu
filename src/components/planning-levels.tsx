@@ -1,42 +1,37 @@
 import { copy } from "@/lib/copy";
-import { figurePalette } from "@/lib/figure-palette";
 
 /**
  * Coded rebuild of TCC Figura 2 — "Esquematização dos três níveis de
  * planejamento": strategic (what should be done), tactical (how), and
  * operational (the steps to do it).
  *
- * Drawn in the same grammar as `panorama-venn.tsx`, because they sit in the
- * same article and a reader should not have to learn two visual languages
- * to read one digest. Settled things get a solid outline and a filled
- * accent-blue interior; provisional things get a pale wash behind a dashed
- * outline. There the settled thing was the intersection; here it is the
- * strategic level.
+ * A line drawing. No plate, no fills, no washes — every shape is an outline
+ * and the page shows through, which is why this is the one figure on the
+ * site that is *not* pinned to a white ground: with nothing filled there is
+ * nothing that needs white behind it, so it can take the page's own colours
+ * and turn over with the theme like the text around it. The Venn and the
+ * audience card stay literal because they are filled, and because they
+ * leave the site as PNGs.
  *
- * That is the argument. Museums have the strategic level — the sector says
- * what should be done, and says it well. What is missing is the tactical
- * and operational: how, and by what steps. So the first row is drawn as a
- * thing that exists and the other two as things that are still sketched,
- * and the connector to each says the same — a line that arrives, then two
- * that trail off.
+ * Dashes are spent on one thing only: the connector. That is the argument.
+ * Museums have the strategic level — the sector says what should be done,
+ * and says it well. What is missing is the tactical and the operational:
+ * how, and by what steps. So the strategic row's line arrives, and the
+ * other two trail off. Every box is drawn solid, because all three levels
+ * are real things; it is the reaching between them that is not there.
  *
- * Two colours and no more, per the same reasoning the Venn gives for
- * leaving blue out of its three fields: everything saturated in this figure
- * should be the level that is working. The rest is grey.
+ * Two colours and no more, for the reason the Venn gives for leaving blue
+ * out of its three fields: everything saturated here should be the level
+ * that is working. The rest is the page's own muted ink.
  *
  * It was three coloured chips in HTML — black, yellow and pink from IBRAM's
- * own coding — which said the three levels are different in kind rather
- * than that two of them are missing, and shared nothing with the figures
- * around it.
- *
- * Every colour is a literal hex rather than a CSS variable, matching the
- * other figures: white in both themes, because the tints are mixed for
- * white and the labels are near-black. See `lib/figure-palette.ts`.
+ * own coding — which said the three levels differ in kind rather than that
+ * two of them are missing, and shared nothing with the figures around it.
  */
-const VIEW = { w: 800, h: 430 };
+const VIEW = { w: 800, h: 400 };
 
-/** Row geometry: three bands down the plate, and the columns they share. */
-const ROW = { height: 84, gap: 34, top: 55 };
+/** Row geometry: three bands down the figure, and the columns they share. */
+const ROW = { height: 78, gap: 30, top: 44 };
 const CHIP = { x: 45, width: 200 };
 const BOX = { x: 315, width: 440 };
 
@@ -47,18 +42,14 @@ const LINK = { from: CHIP.x + CHIP.width, to: BOX.x };
 const DASH = "14 11";
 
 /**
- * Two steps down the blue ramp from the fill, exactly as the Venn's centre
- * does it: at one step the outline and the interior read as one flat shape.
+ * One weight for every stroke. The figure used to carry two — a heavier one
+ * on the settled row — which read as the blue row being nearer rather than
+ * more certain, and with the fills gone there is nothing left for weight to
+ * mean.
  */
-const ACCENT_LINE = "#10437e";
+const STROKE = "2";
 
-/** The provisional pair — a wash and a line, both pulled well down. */
-const GHOST_FILL = "#EFF2F4";
-const GHOST_LINE = "#B5BDC8";
-
-/** Description text, a step quieter than the level it belongs to. */
-const MUTED_INK = "#606771";
-
+/** `settled` is the one level the sector actually has. */
 const LEVELS = [
   { key: "strategic", settled: true },
   { key: "tactical", settled: false },
@@ -78,87 +69,72 @@ export function PlanningLevels() {
         className="w-full"
         fontFamily="var(--font-lato), sans-serif"
       >
-        <rect
-          x="0"
-          y="0"
-          width={VIEW.w}
-          height={VIEW.h}
-          fill={figurePalette.card}
-        />
-
         {LEVELS.map((level, index) => {
           const top = ROW.top + index * (ROW.height + ROW.gap);
           const middle = top + ROW.height / 2;
-          const line = level.settled ? ACCENT_LINE : GHOST_LINE;
-          const dash = level.settled ? undefined : DASH;
-          const weight = level.settled ? "2.5" : "2";
+          /* `currentColor` for the muted rows rather than a literal: the
+             figure has no ground of its own, so its ink has to be the
+             page's, at the weight a caption would take. */
+          const stroke = level.settled ? "var(--accent)" : "currentColor";
+          const opacity = level.settled ? "1" : "0.45";
 
           return (
-            <g key={level.key}>
-              {/* The level's name. Filled on the one that exists, washed on
-                  the two that do not. */}
+            <g key={level.key} stroke={stroke} strokeOpacity={opacity}>
               <rect
                 x={CHIP.x}
                 y={top}
                 width={CHIP.width}
                 height={ROW.height}
                 rx="6"
-                fill={level.settled ? figurePalette.accent : GHOST_FILL}
-                fillOpacity={level.settled ? "1" : "0.72"}
-                stroke={line}
-                strokeWidth={weight}
-                strokeDasharray={dash}
+                fill="none"
+                strokeWidth={STROKE}
               />
               <text
                 x={CHIP.x + CHIP.width / 2}
-                y={middle + 9}
+                y={middle + 8}
                 textAnchor="middle"
-                fontSize="26"
-                fontWeight="700"
-                fill={level.settled ? figurePalette.card : figurePalette.foreground}
+                fontSize="25"
+                stroke="none"
+                fill={stroke}
+                fillOpacity={opacity}
               >
                 {t(`${level.key}Label`)}
               </text>
 
-              {/* A line that arrives, or one that trails off. */}
+              {/* The one dashed thing, and the whole argument: a line that
+                  arrives, then two that trail off. */}
               <line
                 x1={LINK.from}
                 y1={middle}
                 x2={LINK.to}
                 y2={middle}
-                stroke={line}
-                strokeWidth={weight}
-                strokeDasharray={dash}
+                strokeWidth={STROKE}
+                strokeDasharray={level.settled ? undefined : DASH}
               />
               <circle
                 cx={LINK.to}
                 cy={middle}
-                r="7"
-                fill={level.settled ? figurePalette.accent : figurePalette.card}
-                stroke={line}
-                strokeWidth={weight}
+                r="6"
+                fill="none"
+                strokeWidth={STROKE}
               />
 
-              {/* What the level is for. Outlined rather than filled even on
-                  the settled row: the claim is the level, and a second
-                  filled shape on the same line would split it in two. */}
               <rect
                 x={BOX.x}
                 y={top}
                 width={BOX.width}
                 height={ROW.height}
                 rx="6"
-                fill={level.settled ? figurePalette.card : GHOST_FILL}
-                fillOpacity={level.settled ? "1" : "0.72"}
-                stroke={line}
-                strokeWidth={weight}
-                strokeDasharray={dash}
+                fill="none"
+                strokeWidth={STROKE}
               />
               <text
                 x={BOX.x + 26}
                 y={middle + 8}
-                fontSize="24"
-                fill={level.settled ? figurePalette.foreground : MUTED_INK}
+                fontSize="23"
+                stroke="none"
+                fill="currentColor"
+                fillOpacity={level.settled ? "0.85" : "0.55"}
               >
                 {t(`${level.key}Description`)}
               </text>

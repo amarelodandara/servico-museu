@@ -10,10 +10,11 @@ import type { ReactNode } from "react";
  * measure is what makes it read as set apart, and it does that without
  * drawing a mark of its own.
  *
- * Set in Lato rather than the body's Neuton. A quote is someone else
- * speaking, and switching the face says so before the attribution does —
- * the same reasoning that puts captions, sidenotes and figure labels on the
- * sans while the running prose stays on the serif.
+ * Set in Inter rather than the body's Neuton. A quote is someone else
+ * speaking, and switching the face says so before the attribution does.
+ * Inter specifically, not the Lato the rest of the apparatus uses: the
+ * audience card directly above this is set in Inter, and at display size
+ * the two would read as a mismatch rather than as a system.
  */
 export function Quote({
   id,
@@ -27,7 +28,7 @@ export function Quote({
   return (
     <blockquote
       id={id}
-      className="font-lato my-6 pl-8 text-2xl tracking-tight text-[var(--blue-700)] dark:text-[var(--blue-200)] [&>p]:text-2xl"
+      className="font-inter my-6 pl-8 text-2xl tracking-tight text-[var(--blue-700)] dark:text-[var(--blue-200)] [&>p]:text-2xl"
     >
       {children}
       {/* No em dash. The attribution sits on its own line in a smaller,
