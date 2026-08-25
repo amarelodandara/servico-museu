@@ -135,6 +135,14 @@ export function InstitutionCta() {
                 an indent with nothing beside it. */}
             <p className="w-full lg:w-3/4">{t("meetingIntro")}</p>
 
+            {/* Sits with the terms rather than by the search, because it
+                answers a question the search can't: the field asks which
+                museum you work at, and someone who left one has no answer
+                to give. Said here, before they get there. */}
+            <p className="font-lato w-full text-sm text-neutral-600 lg:w-3/4 dark:text-neutral-400">
+              {t("formerWorkers")}
+            </p>
+
           </div>
         </aside>
 
