@@ -42,3 +42,6 @@ export const AUTHORS = [{ name: "Letícia França" }, { name: "Nicoly Dandara" }
 /** The advisor, and the institution the research was done at. */
 export const ADVISOR = "Simone Souza";
 export const INSTITUTION = "Universidade do Estado de Minas Gerais";
+
+/** The day the work was defended, ISO 8601 for the structured data. */
+export const DEFENDED_ON = "2026-07-02";

@@ -86,6 +86,14 @@ O site é **pt-BR apenas** — não há negociação de idioma, e por isso `copy
 
 ## Direitos
 
-Sem licença de código aberto: todos os direitos reservados. O texto da pesquisa,
-as figuras e os retratos em `public/contributors/` são das autoras e das pessoas
-retratadas. Se quiser reaproveitar alguma coisa, é só perguntar.
+Duas coisas diferentes moram neste repositório, e elas não têm a mesma licença.
+
+**O código é [MIT](LICENSE).** Os componentes, o layout, as ferramentas —
+pegue, use, modifique, publique. É para isso que está aberto.
+
+**O conteúdo da pesquisa não é.** O texto em `src/content/` e `content/`, as
+figuras, o PDF acadêmico e os retratos em `public/contributors/` são das autoras
+e das pessoas retratadas: todos os direitos reservados. Citar com atribuição,
+sempre; republicar, só perguntando antes.
+
+Defendida em 2 de julho de 2026, na UEMG.

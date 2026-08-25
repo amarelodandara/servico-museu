@@ -1,5 +1,11 @@
 import { copy } from "@/lib/copy";
-import { ADVISOR, AUTHORS, INSTITUTION, SITE_URL } from "@/lib/site";
+import {
+  ADVISOR,
+  AUTHORS,
+  DEFENDED_ON,
+  INSTITUTION,
+  SITE_URL,
+} from "@/lib/site";
 
 /**
  * What the digest is, in the vocabulary a search engine reads.
@@ -10,9 +16,10 @@ import { ADVISOR, AUTHORS, INSTITUTION, SITE_URL } from "@/lib/site";
  * say all of it, which is the difference between a blue link and a result
  * that carries the authors' names.
  *
- * `datePublished` is absent because nobody has told the site when the work
- * was defended. It belongs here once it is known — it is one of the few
- * fields a search engine will actually show.
+ * No `license` field: the code in this repository is MIT and the research
+ * is not, so a licence declared on the article would be claiming the wrong
+ * one. `isAccessibleForFree` is the true and separate thing — free to read,
+ * which is not free to reuse.
  *
  * Rendered as a raw script tag, which is the only way structured data can
  * be delivered. `JSON.stringify` is what builds the string, so nothing
@@ -29,6 +36,7 @@ export function ResearchJsonLd() {
     headline: `${t("title")}: ${t("titleSubtitle")}`,
     description: t("titleSubtitle"),
     inLanguage: "pt-BR",
+    datePublished: DEFENDED_ON,
     url: SITE_URL,
     author: AUTHORS.map((author) => ({ "@type": "Person", ...author })),
     contributor: { "@type": "Person", name: ADVISOR },
