@@ -38,7 +38,14 @@ function resolveFontVars(xml: string): string {
   return xml
     .replace(FONT_VAR, (token, name: string) => {
       const value = root.getPropertyValue(name).trim();
-      return value === "" ? "" : value;
+      /* `next/font` computes to a double-quoted family list (`"Inter",
+         "Inter Fallback"`), and this is being substituted into a
+         `font-family="…"` attribute that is itself double-quoted — leave the
+         quotes alone and the attribute closes at the first inner one, the
+         serialized SVG is malformed XML, and the browser refuses to decode
+         it. Single quotes are equally valid CSS and survive an XML
+         attribute intact. */
+      return value === "" ? "" : value.replace(/"/g, "'");
     })
     .replace(/font-family="\s*,\s*/g, 'font-family="');
 }
@@ -123,16 +130,26 @@ async function inlineFontFaces(xml: string): Promise<string> {
   return faces.filter((face) => face !== null).join("");
 }
 
+/**
+ * Serializes the drawing, rasterizes it at 2x and hands the reader a PNG.
+ *
+ * Resolves `true` once the file has been handed over and `false` on any
+ * failure — a caller that offers this as a button is expected to say so.
+ * Every earlier version of this returned nothing and swallowed the one
+ * failure that mattered: a malformed serialization fires `image.onerror`,
+ * and with nothing listening the canvas was never drawn, `toBlob` never
+ * called, and the press was indistinguishable from a dead button.
+ */
 export async function downloadSvgAsPng(
   svg: SVGSVGElement,
   filename: string,
   width: number,
   height: number,
-) {
+): Promise<boolean> {
   /* Explicit width/height on the clone, not just a viewBox: an SVG with no
      intrinsic size is not reliably drawable as an <img> across browsers. */
   const clone = svg.cloneNode(true);
-  if (!(clone instanceof SVGSVGElement)) return;
+  if (!(clone instanceof SVGSVGElement)) return false;
   clone.setAttribute("width", String(width));
   clone.setAttribute("height", String(height));
 
@@ -146,26 +163,51 @@ export async function downloadSvgAsPng(
   const url = URL.createObjectURL(
     new Blob([xml], { type: "image/svg+xml;charset=utf-8" }),
   );
-  const image = new Image();
-  image.onload = () => {
-    const scale = 2;
-    const canvas = document.createElement("canvas");
-    canvas.width = width * scale;
-    canvas.height = height * scale;
-    const context = canvas.getContext("2d");
-    if (!context) return;
-    context.fillStyle = figurePalette.surface;
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  try {
+    const image = await decodeSvg(url);
+    const blob = await rasterize(image, width, height);
+    if (blob === null) return false;
+
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(href);
+    return true;
+  } catch {
+    return false;
+  } finally {
     URL.revokeObjectURL(url);
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = filename;
-      link.click();
-      URL.revokeObjectURL(link.href);
-    }, "image/png");
-  };
-  image.src = url;
+  }
+}
+
+/** Rejects rather than hanging when the serialized document won't decode. */
+function decodeSvg(url: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("SVG failed to decode"));
+    image.src = url;
+  });
+}
+
+function rasterize(
+  image: HTMLImageElement,
+  width: number,
+  height: number,
+): Promise<Blob | null> {
+  const scale = 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const context = canvas.getContext("2d");
+  if (!context) return Promise.resolve(null);
+
+  context.fillStyle = figurePalette.surface;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 }

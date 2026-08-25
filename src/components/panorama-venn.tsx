@@ -3,9 +3,8 @@
 import { copy } from "@/lib/copy";
 import { useRef } from "react";
 import { figurePalette } from "@/lib/figure-palette";
-import { downloadSvgAsPng } from "@/lib/svg-png";
+import { DownloadPngButton } from "@/components/download-png";
 import { ShareLink } from "@/components/share-link";
-import { buttonClass } from "@/components/ui/button";
 
 /**
  * The research-panorama Venn: museology ∩ service design ∩ information
@@ -167,16 +166,6 @@ export function PanoramaVenn() {
   const [museology, serviceDesign, informationDesign] = centres;
   const lens = lensPath(museology, serviceDesign, informationDesign);
 
-  const downloadPng = () => {
-    if (!svgRef.current) return;
-    void downloadSvgAsPng(
-      svgRef.current,
-      "panorama-a-servico-do-museu.png",
-      VIEW.w,
-      VIEW.h,
-    );
-  };
-
   return (
     <figure className="my-8">
       <svg
@@ -262,13 +251,13 @@ export function PanoramaVenn() {
           roughly three quarters of the reading measure — two buttons on one
           row would wrap raggedly at that width. */}
       <div className="mt-4 flex flex-col items-start gap-3">
-        <button
-          type="button"
-          onClick={downloadPng}
-          className={buttonClass({ variant: "secondary", className: "w-fit" })}
-        >
-          {t("downloadPng")}
-        </button>
+        <DownloadPngButton
+          svgRef={svgRef}
+          filename="panorama-a-servico-do-museu.png"
+          width={VIEW.w}
+          height={VIEW.h}
+          namespace="Panorama"
+        />
         <ShareLink labelKey="shareFigure" />
       </div>
     </figure>

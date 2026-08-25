@@ -3,9 +3,8 @@
 import { useRef } from "react";
 import { copy } from "@/lib/copy";
 import { figurePalette } from "@/lib/figure-palette";
-import { downloadSvgAsPng } from "@/lib/svg-png";
+import { DownloadPngButton } from "@/components/download-png";
 import { ShareLink } from "@/components/share-link";
-import { buttonClass } from "@/components/ui/button";
 
 /**
  * The digest's one data figure, and the thing the site gets shared as: of
@@ -92,21 +91,13 @@ export function AudienceVerdict() {
           source because that is where the float needs it to sit level with
           the card's top; the single-column order is fixed in CSS. */}
       <div className="aside-float flex flex-col items-start gap-3">
-        <button
-          type="button"
-          onClick={() => {
-            if (!svgRef.current) return;
-            void downloadSvgAsPng(
-              svgRef.current,
-              "52-por-cento-acham-museus-monotonos.png",
-              VIEW.w,
-              VIEW.h,
-            );
-          }}
-          className={buttonClass({ variant: "secondary", className: "w-fit" })}
-        >
-          {t("downloadPng")}
-        </button>
+        <DownloadPngButton
+          svgRef={svgRef}
+          filename="52-por-cento-acham-museus-monotonos.png"
+          width={VIEW.w}
+          height={VIEW.h}
+          namespace="Audience"
+        />
         <ShareLink labelKey="shareFigure" />
       </div>
 
