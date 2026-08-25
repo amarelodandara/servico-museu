@@ -54,7 +54,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={lit ? t("switchToDark") : t("switchToLight")}
       title={lit ? t("switchToDark") : t("switchToLight")}
-      className={`group rounded-[2px] transition-[border-color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`}
+      className={`group rounded-[2px] transition-[border-color,scale] duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`}
     >
       {/* `overflow-hidden` keeps the light inside the box however far the
           cone is drawn. The box is square and the 36x24 viewBox letterboxes

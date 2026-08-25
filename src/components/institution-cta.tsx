@@ -174,7 +174,7 @@ export function InstitutionCta() {
                   role="listbox"
                   className={
                     "absolute z-10 mt-1 w-full overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-higher)] dark:bg-neutral-900 " +
-                    "transition-[opacity,transform] duration-150 ease-out " +
+                    "transition-[opacity,translate] duration-150 ease-out " +
                     "starting:opacity-0 starting:-translate-y-1 motion-reduce:starting:translate-y-0"
                   }
                 >
@@ -243,7 +243,7 @@ export function InstitutionCta() {
                 id={`${listId}-why`}
                 className={
                   "font-lato mt-3 flex flex-col gap-2 rounded-lg bg-[var(--background-end)] px-4 py-3 text-sm text-neutral-600 dark:text-neutral-400 " +
-                  "transition-[opacity,transform] duration-150 ease-out " +
+                  "transition-[opacity,translate] duration-150 ease-out " +
                   "starting:opacity-0 starting:-translate-y-1 motion-reduce:starting:translate-y-0"
                 }
               >
@@ -270,7 +270,7 @@ export function InstitutionCta() {
               <div
                 className={
                   "rounded-sm border border-neutral-200 bg-white px-8 py-8 text-left dark:border-neutral-800 dark:bg-neutral-900 " +
-                  "transition-[opacity,transform] duration-[220ms] ease-out " +
+                  "transition-[opacity,scale] duration-[220ms] ease-out " +
                   "starting:opacity-0 starting:scale-[0.97] motion-reduce:starting:scale-100"
                 }
                 style={{ boxShadow: "var(--shadow-high)" }}

@@ -17,6 +17,14 @@
  * `motion-reduce:` pins scale/translate to identity in both the closed and
  * starting states — movement is suppressed under reduced motion, the
  * opacity crossfade still happens.
+ *
+ * Each transition list names `scale` or `translate` rather than `transform`,
+ * and that distinction is the whole difference between an overlay that moves
+ * and one that only fades. Tailwind's `scale-*` and `translate-*` utilities
+ * emit the *individual* `scale` and `translate` CSS properties, not
+ * `transform` — a transition that names `transform` covers neither of them.
+ * (`transition-transform`, the shorthand the raised buttons use, expands to
+ * all four; only the arbitrary lists here have to say it themselves.)
  */
 
 export const OVERLAY_SCRIM =
@@ -27,7 +35,7 @@ export const OVERLAY_SCRIM =
 
 export const OVERLAY_PANEL =
   "opacity-100 scale-100 " +
-  "transition-[opacity,transform,display] duration-200 ease-out transition-discrete " +
+  "transition-[opacity,scale,display] duration-200 ease-out transition-discrete " +
   "data-[open=false]:hidden data-[open=false]:opacity-0 data-[open=false]:scale-[0.96] data-[open=false]:duration-150 " +
   "starting:data-[open=true]:opacity-0 starting:data-[open=true]:scale-[0.96] " +
   "motion-reduce:data-[open=false]:scale-100 motion-reduce:starting:data-[open=true]:scale-100";
@@ -35,7 +43,7 @@ export const OVERLAY_PANEL =
 /** Reads `--popover-origin` (set inline per instance) for its scale-in anchor; falls back to `center`. */
 export const OVERLAY_POPOVER =
   "opacity-100 scale-100 [transform-origin:var(--popover-origin,center)] " +
-  "transition-[opacity,transform,display] duration-150 ease-out transition-discrete " +
+  "transition-[opacity,scale,display] duration-150 ease-out transition-discrete " +
   "data-[open=false]:hidden data-[open=false]:opacity-0 data-[open=false]:scale-[0.97] data-[open=false]:duration-[120ms] " +
   "starting:data-[open=true]:opacity-0 starting:data-[open=true]:scale-[0.97] " +
   "motion-reduce:data-[open=false]:scale-100 motion-reduce:starting:data-[open=true]:scale-100";
@@ -43,14 +51,14 @@ export const OVERLAY_POPOVER =
 /** Slides down from the top edge — the page-wide banner counterpart to OVERLAY_SHEET. */
 export const OVERLAY_BANNER =
   "opacity-100 translate-y-0 " +
-  "transition-[opacity,transform,display] duration-[400ms] ease-drawer transition-discrete " +
+  "transition-[opacity,translate,display] duration-[400ms] ease-drawer transition-discrete " +
   "data-[open=false]:hidden data-[open=false]:opacity-0 data-[open=false]:-translate-y-full data-[open=false]:duration-200 " +
   "starting:data-[open=true]:opacity-0 starting:data-[open=true]:-translate-y-full " +
   "motion-reduce:data-[open=false]:translate-y-0 motion-reduce:starting:data-[open=true]:translate-y-0";
 
 export const OVERLAY_SHEET =
   "opacity-100 translate-y-0 " +
-  "transition-[opacity,transform,display] duration-[250ms] ease-drawer transition-discrete " +
+  "transition-[opacity,translate,display] duration-[250ms] ease-drawer transition-discrete " +
   "data-[open=false]:hidden data-[open=false]:opacity-0 data-[open=false]:translate-y-full data-[open=false]:duration-200 " +
   "starting:data-[open=true]:opacity-0 starting:data-[open=true]:translate-y-full " +
   "motion-reduce:data-[open=false]:translate-y-0 motion-reduce:starting:data-[open=true]:translate-y-0";
