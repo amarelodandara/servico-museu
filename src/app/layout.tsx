@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Neuton, Lato, Inter, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Agentation } from "agentation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FrameMark } from "@/components/frame-mark";
@@ -195,6 +196,7 @@ export default function RootLayout({
 
           {children}
         </div>
+        <Analytics />
         {process.env.NODE_ENV === "development" && (
           <>
             <Agentation endpoint="http://localhost:4747" />
