@@ -1,4 +1,8 @@
 {
+  "Chrome": {
+    "skipToContent": "Pular para o conteúdo",
+    "home": "Início"
+  },
   "Theme": {
     "switchToDark": "Apagar a luz (modo escuro)",
     "switchToLight": "Acender a luz (modo claro)"
@@ -14,7 +18,9 @@
     "advisor": "Orientadora",
     "institution": "UEMG",
     "institutionLabel": "Instituição",
-    "institutionAlt": "Foto do prédio da UEMG"
+    "institutionAlt": "Foto do prédio da UEMG",
+    "artworkPause": "Pausar a animação da capa",
+    "artworkResume": "Retomar a animação da capa"
   },
   "Sidenote": {
     "back": "Voltar"
@@ -75,7 +81,7 @@
     "title": "Seu museu combina com essa pesquisa?",
     "intro": "O estudo tem um escopo bem claro, estamos olhando para os museus de modelo tradicional de Belo Horizonte que oferecem atividades educativas e visitações escolares.",
     "searchLabel": "Pesquise se sua instituição está na nossa lista",
-    "searchPlaceholder": "Busque pelo nome do museu em que você trabalha",
+    "searchPlaceholder": "Museu da Imagem e do Som…",
     "noMatch": "Não encontramos essa instituição no nosso recorte. A pesquisa começa por Belo Horizonte, mas queremos ouvir você mesmo assim.",
     "whyLink": "Por que meu museu não está aqui?",
     "whySource": "A lista vem do cadastro nacional de museus, consultada em agosto de 2026, mais algumas instituições que acrescentamos à mão — coleções universitárias e municipais que fazem parte do recorte estejam elas no cadastro ou não.",

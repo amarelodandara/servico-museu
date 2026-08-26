@@ -74,16 +74,38 @@ export function ShareLink({
   const idle = t(labelKey);
 
   return (
-    <button
-      type="button"
-      onClick={() => void share()}
-      className={buttonClass({ variant, size, className: "w-fit" })}
-    >
-      <LabelSwap>
-        <SwapLabel visible={state === "idle"}>{idle}</SwapLabel>
-        <SwapLabel visible={state === "copied"}>{t("copied")}</SwapLabel>
-        <SwapLabel visible={state === "failed"}>{t("failed")}</SwapLabel>
-      </LabelSwap>
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={() => void share()}
+        className={buttonClass({ variant, size, className: "w-fit" })}
+      >
+        <LabelSwap>
+          <SwapLabel visible={state === "idle"}>{idle}</SwapLabel>
+          <SwapLabel visible={state === "copied"}>{t("copied")}</SwapLabel>
+          <SwapLabel visible={state === "failed"}>{t("failed")}</SwapLabel>
+        </LabelSwap>
+      </button>
+
+      {/*
+        The outcome, said out loud. `LabelSwap` crossfades three labels that
+        are all in the document at once, with `aria-hidden` picking the live
+        one — which is right for the drawing and silent for a screen reader:
+        the button's name changes under the reader's own focus and nothing
+        announces it, so a copy that worked and a copy that failed both read
+        as nothing happening.
+
+        Rendered at every state rather than mounted on success, because a
+        live region has to be in the document *before* its content changes
+        to be announced at all. Empty while idle, which announces nothing.
+      */}
+      <span role="status" className="sr-only">
+        {state === "copied"
+          ? t("copied")
+          : state === "failed"
+            ? t("failed")
+            : ""}
+      </span>
+    </>
   );
 }

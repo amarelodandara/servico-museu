@@ -4,6 +4,7 @@ import { copy } from "@/lib/copy";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { buttonClass } from "@/components/ui/button";
+import { MAIN_ID } from "@/lib/site";
 
 /**
  * `decodeURIComponent` throws a `URIError` on a malformed escape sequence
@@ -33,7 +34,13 @@ export function NotFoundContent() {
   const attempted = readable(pathname.slice(1));
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-24 text-center text-[var(--foreground)]">
+    /* A `main`, like the other two routes — it was the one page on the site
+       whose content sat in no landmark at all, so the skip link had nothing
+       to point at here and a screen reader had no region to jump to. */
+    <main
+      id={MAIN_ID}
+      className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-24 text-center text-[var(--foreground)]"
+    >
       <p className="font-lato text-sm tracking-wide text-neutral-500 uppercase">
         {t("eyebrow")}
       </p>
@@ -45,6 +52,6 @@ export function NotFoundContent() {
       <Link href="/" className={buttonClass({ variant: "secondary" })}>
         {t("backHome")}
       </Link>
-    </div>
+    </main>
   );
 }

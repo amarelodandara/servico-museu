@@ -40,19 +40,29 @@ export function DownloadPngButton({
   };
 
   return (
-    <button
-      type="button"
-      onClick={() => void download()}
-      className={buttonClass({
-        variant: "ghost",
-        size: "sm",
-        className: "w-fit",
-      })}
-    >
-      <LabelSwap>
-        <SwapLabel visible={!failed}>{t("downloadPng")}</SwapLabel>
-        <SwapLabel visible={failed}>{t("downloadFailed")}</SwapLabel>
-      </LabelSwap>
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={() => void download()}
+        className={buttonClass({
+          variant: "ghost",
+          size: "sm",
+          className: "w-fit",
+        })}
+      >
+        <LabelSwap>
+          <SwapLabel visible={!failed}>{t("downloadPng")}</SwapLabel>
+          <SwapLabel visible={failed}>{t("downloadFailed")}</SwapLabel>
+        </LabelSwap>
+      </button>
+
+      {/* The failure label is the whole reason this component exists, and
+          it was visible only. A press that produces no file has to say so
+          to a reader who cannot see the label change — see the same region
+          in `share-link.tsx`. */}
+      <span role="status" className="sr-only">
+        {failed ? t("downloadFailed") : ""}
+      </span>
+    </>
   );
 }

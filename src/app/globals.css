@@ -38,6 +38,16 @@
 
 :root {
 
+    /*
+     * What the browser paints for itself: scrollbars, the caret, the
+     * default field chrome, the flash behind a form control before our own
+     * styles land. It is not inherited from the page's colours, so a dark
+     * theme built entirely out of custom properties still gets a light
+     * scrollbar and a light-mode caret unless it says this. Both the
+     * attribute and the media-query dark blocks below set the other half.
+     */
+    color-scheme: light;
+
     --background-start: var(--neutral-100);
     --background-end: var(--neutral-50);
     --foreground: var(--neutral-700);
@@ -181,6 +191,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --background-start: var(--dark-background-start);
   --background-end: var(--dark-background-end);
   --foreground: var(--dark-foreground);
@@ -205,6 +216,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    color-scheme: dark;
     --background-start: var(--dark-background-start);
     --background-end: var(--dark-background-end);
     --foreground: var(--dark-foreground);
@@ -259,6 +271,32 @@ body {
   color: var(--foreground);
   font-family: var(--font-neuton), serif;
   transition: color 300ms var(--ease-out);
+
+  /*
+   * Off, deliberately rather than by default. WebKit paints a translucent
+   * grey box over whatever is tapped, sized to the element's own box —
+   * which on this site means a grey slab flashing behind a raised plate
+   * that is already answering the press with a scale and a shadow, and a
+   * grey rectangle behind an inline glossary term that is meant to read as
+   * running text. Every interactive control here has its own press state;
+   * this is the platform's stand-in for one, and there is nothing left for
+   * it to stand in for.
+   */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * No 300ms wait on a tap before a browser decides it was not the first half
+ * of a double-tap-to-zoom. `manipulation` keeps pinch zoom and panning —
+ * it gives up double-tap zoom alone, which is not a gesture anything on
+ * this page wants: the text reflows and the figures are vector.
+ */
+button,
+a,
+[role="button"],
+summary,
+label {
+  touch-action: manipulation;
 }
 
 @media (prefers-reduced-motion: reduce) {

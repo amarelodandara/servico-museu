@@ -133,6 +133,11 @@ export function AboutSiteDialog() {
           hover and no cursor change to tell the two apart. */}
       <button
         type="button"
+        /* `haspopup`, not just `expanded`: what opens is a dialogue, and
+           `aria-expanded` alone tells a screen reader the control reveals
+           something further down the page — which is where the reader then
+           looks for it. */
+        aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
         className={buttonClass({ variant: "ghost", size: "sm" })}
@@ -156,7 +161,12 @@ export function AboutSiteDialog() {
         aria-label={t("aboutTitle")}
         tabIndex={-1}
         data-open={open}
-        className={`${OVERLAY_PANEL} fixed inset-x-4 top-1/2 z-50 max-h-[80vh] -translate-y-1/2 overflow-y-auto rounded-lg border border-neutral-300 bg-[var(--background-start)] p-8 text-left shadow-[var(--shadow-higher)] sm:inset-x-auto sm:left-1/2 sm:w-[min(48rem,calc(100vw-3rem))] sm:-translate-x-1/2 sm:p-10 dark:border-neutral-700`}
+        /* `overscroll-contain`: the panel scrolls on a short window, and
+           without this a flick that reaches its end hands the rest of the
+           gesture to the page behind — which is locked but still scrolls
+           on iOS, so the reader ends up somewhere else with the dialogue
+           still open on top of it. */
+        className={`${OVERLAY_PANEL} fixed inset-x-4 top-1/2 z-50 max-h-[80vh] -translate-y-1/2 overflow-y-auto overscroll-contain rounded-lg border border-neutral-300 bg-[var(--background-start)] p-8 text-left shadow-[var(--shadow-higher)] sm:inset-x-auto sm:left-1/2 sm:w-[min(48rem,calc(100vw-3rem))] sm:-translate-x-1/2 sm:p-10 dark:border-neutral-700`}
       >
         <div className="flex justify-end">
           <button
@@ -200,6 +210,7 @@ export function AboutSiteDialog() {
                     href={GITHUB_HREF}
                     target="_blank"
                     rel="noreferrer"
+                    translate="no"
                     className={LINK_CLASS}
                   >
                     {chunks}
@@ -219,7 +230,15 @@ export function AboutSiteDialog() {
                   <span className="font-lato shrink-0 text-neutral-500">
                     {row.label}
                   </span>
-                  <span className="shrink-0 text-right">{row.value}</span>
+                  {/* `translate="no"`: the values are product names —
+                      Next.js, Vercel, Neuton, Tailwind — and a browser's
+                      auto-translate will happily render "Vercel" into
+                      something else, or turn a typeface's name into the
+                      common noun it was borrowed from. The labels beside
+                      them are ordinary words and are left to translate. */}
+                  <span translate="no" className="shrink-0 text-right">
+                    {row.value}
+                  </span>
                 </div>
               ))}
             </div>

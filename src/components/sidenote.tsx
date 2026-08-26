@@ -152,7 +152,7 @@ export function Sidenote({ children }: { children: ReactNode }) {
           and content does not get to depend on which branch a media query
           landed on before hydration. */}
       <span className="aside-float sidenote-desktop" role="note">
-          {/* The rule rides on this inner box, not on the floated one: the
+        {/* The rule rides on this inner box, not on the floated one: the
               float has to keep its percentage width for the margin-column
               geometry, while the line is supposed to measure the note's own
               text. See `.sidenote-rule` in globals.css. */}
@@ -192,7 +192,20 @@ export function Sidenote({ children }: { children: ReactNode }) {
             aria-hidden={!open}
             tabIndex={-1}
             data-open={open}
-            className={`${OVERLAY_SHEET} fixed inset-x-0 bottom-0 z-50 max-h-[60vh] overflow-y-auto border-t border-neutral-300 bg-[var(--background-start)] p-4 shadow-[0_-4px_16px_rgba(0,0,0,0.15)] dark:border-neutral-700`}
+            /* Two things on top of the sheet's own look:
+               `overscroll-contain`, so a flick that runs out of note does
+               not carry on scrolling the page underneath it; and the safe
+               insets, because the sheet is pinned to the bottom edge of a
+               phone and `p-4` alone puts its last line under the home
+               indicator, its first characters under a landscape notch.
+               `max()` keeps the ordinary 1rem wherever there is no inset
+               to clear. */
+            className={
+              `${OVERLAY_SHEET} fixed inset-x-0 bottom-0 z-50 max-h-[60vh] overflow-y-auto overscroll-contain ` +
+              "border-t border-neutral-300 bg-[var(--background-start)] p-4 " +
+              "pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] " +
+              "shadow-[0_-4px_16px_rgba(0,0,0,0.15)] dark:border-neutral-700"
+            }
           >
             <div className="mx-auto flex max-w-2xl flex-col gap-3">
               <button

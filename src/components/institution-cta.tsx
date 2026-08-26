@@ -1,7 +1,13 @@
 "use client";
 
 import { copy } from "@/lib/copy";
-import { useId, useMemo, useRef, useState } from "react";
+import {
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { ContactChannels, CONTACT_EMAIL } from "@/components/contact-channels";
 import { ResearchTimeline } from "@/components/research-timeline";
 import { INSTITUTIONS, type Institution } from "@/content/institutions";
@@ -24,10 +30,66 @@ import { fuzzySearch, normalize } from "@/lib/fuzzy";
  * handful added by hand. Nothing here reads anything but names and aliases,
  * so re-capturing the registry is the whole migration.
  */
+
+/** The query parameter a found museum is written to. See `SLUG_OF`. */
+const SELECTED_PARAM = "museu";
+
+/**
+ * A museum's name in a form that survives a URL: the same normalisation the
+ * search matches on — lowercased, unaccented, punctuation reduced — with
+ * the spaces hyphenated.
+ *
+ * Derived rather than authored, so the list stays a list of names and
+ * aliases and nothing has to remember to keep a second identifier in step.
+ */
+function slugOf(name: string): string {
+  return normalize(name).replaceAll(" ", "-");
+}
+
+/**
+ * The museum named in the address bar, if it names one.
+ *
+ * Read through `useSyncExternalStore` — the same shape as `CurrentYear` and
+ * `OverlayPortal` — rather than in an effect that sets state on mount. The
+ * server has no URL to read and renders as though there were no parameter;
+ * React swaps in the client's answer itself, so the two agree by
+ * construction instead of by a second render that corrects the first.
+ *
+ * There is nothing to subscribe to: the parameter is where the reader
+ * arrived, and everything after arrival is driven by the search below.
+ */
+const noSubscription = () => () => {};
+const readParam = () =>
+  new URLSearchParams(window.location.search).get(SELECTED_PARAM);
+const noParam = () => null;
+
 export function InstitutionCta() {
   const t = copy("Cta");
-  const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<Institution | null>(null);
+
+  const arrivedWith = useSyncExternalStore(noSubscription, readParam, noParam);
+  const arrivedAt = useMemo(
+    () =>
+      INSTITUTIONS.find(
+        (institution) => slugOf(institution.name) === arrivedWith,
+      ) ?? null,
+    [arrivedWith],
+  );
+
+  /*
+   * `null` and `undefined` both mean "the reader hasn't touched this yet",
+   * which is what lets the parameter seed the field without being a second
+   * source of truth the search has to keep fighting: until something is
+   * typed or chosen, both fall through to whatever the URL arrived with.
+   * The first keystroke takes over and the URL stops being consulted.
+   */
+  const [typed, setTyped] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<Institution | null | undefined>(
+    undefined,
+  );
+
+  const query = typed ?? arrivedAt?.name ?? "";
+  const selected = chosen === undefined ? arrivedAt : chosen;
+
   const [activeIndex, setActiveIndex] = useState(0);
   /* Not auto-opened on a failed search: someone who mistyped wants to try
      again, not read about where the list came from. Opening it for them
@@ -51,15 +113,39 @@ export function InstitutionCta() {
   const showNoMatch = searched && matches.length === 0 && !selected;
   const showList = !selected && matches.length > 0;
 
+  /*
+   * The found museum, in the address bar.
+   *
+   * A match is the one piece of state in this section worth carrying: it
+   * is what someone forwards to a colleague — "we're in the study, look" —
+   * and before this the link they sent opened an empty search field. So
+   * the match is written to the URL and read back on arrival.
+   *
+   * `replaceState`, not `pushState`: the search is one control being
+   * refined, not a sequence of pages, and pushing an entry per selection
+   * would turn the browser's Back button into an undo for typing — a
+   * reader trying to leave the site would have to press it once for every
+   * museum they looked at.
+   */
+  const writeParam = (institution: Institution | null) => {
+    const url = new URL(window.location.href);
+    if (institution)
+      url.searchParams.set(SELECTED_PARAM, slugOf(institution.name));
+    else url.searchParams.delete(SELECTED_PARAM);
+    history.replaceState(null, "", url);
+  };
+
   const choose = (institution: Institution) => {
-    setSelected(institution);
-    setQuery(institution.name);
+    setChosen(institution);
+    setTyped(institution.name);
+    writeParam(institution);
   };
 
   const reset = () => {
-    setSelected(null);
-    setQuery("");
+    setChosen(null);
+    setTyped("");
     setActiveIndex(0);
+    writeParam(null);
     inputRef.current?.focus();
   };
 
@@ -102,7 +188,14 @@ export function InstitutionCta() {
          columns stack there is nothing in the margin to protect, and at
          10/12 plus the `px-6` gutter the measure was noticeably narrower
          than the reading column above it. */
-      className="mx-auto w-11/12 px-6 py-24 outline-none lg:w-10/12"
+      /* The section takes focus when the nudge's invitation lands the
+         scroll here, so the suppressed outline needs a replacement — see
+         the same pair on the digest column in `(site)/page.tsx`, including
+         why this is the `outline` shorthand rather than Tailwind's scale. */
+      className={
+        "mx-auto w-11/12 scroll-mt-24 px-6 py-24 [outline:none] lg:w-10/12 " +
+        "focus-visible:[outline:2px_solid_var(--accent)] focus-visible:[outline-offset:4px]"
+      }
     >
       {/*
         Two columns from `lg` up: the terms of taking part on the left, the
@@ -150,7 +243,6 @@ export function InstitutionCta() {
             <p className="font-lato w-full text-sm text-neutral-600 lg:w-3/4 dark:text-neutral-400">
               {t("formerWorkers")}
             </p>
-
           </div>
         </aside>
 
@@ -182,7 +274,17 @@ export function InstitutionCta() {
               <input
                 id={`${listId}-input`}
                 ref={inputRef}
-                type="text"
+                /* `search`, not `text`: it is one, and saying so is what
+                   gets the reader a clear control in the field and a
+                   "search" key instead of a "go" key on a phone. */
+                type="search"
+                enterKeyHint="search"
+                /* A form control with no `name` is a control the browser
+                   cannot describe to itself — nothing to restore on a
+                   back-forward, nothing to label an autofill entry. It is
+                   not submitted anywhere; that is not the only thing a
+                   name is for. */
+                name="museu"
                 role="combobox"
                 aria-expanded={showList}
                 aria-controls={listId}
@@ -191,12 +293,20 @@ export function InstitutionCta() {
                   showList ? `${listId}-option-${activeIndex}` : undefined
                 }
                 autoComplete="off"
+                /* Museum names are proper nouns and half of them are not
+                   in any dictionary — spellcheck underlines the whole
+                   field in red and corrects nothing. */
+                spellCheck={false}
                 value={query}
                 placeholder={t("searchPlaceholder")}
                 onChange={(event) => {
-                  setQuery(event.target.value);
-                  setSelected(null);
+                  setTyped(event.target.value);
+                  setChosen(null);
                   setActiveIndex(0);
+                  /* Typing over a match un-finds it, so the address bar
+                     must not go on naming the museum the reader just
+                     backspaced out of. */
+                  if (selected) writeParam(null);
                 }}
                 onKeyDown={onKeyDown}
                 className={selected ? FIELD_MATCHED_CLASS : FIELD_CLASS}

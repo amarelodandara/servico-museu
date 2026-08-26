@@ -45,3 +45,14 @@ export const INSTITUTION = "Universidade do Estado de Minas Gerais";
 
 /** The day the work was defended, ISO 8601 for the structured data. */
 export const DEFENDED_ON = "2026-07-02";
+
+/**
+ * What the skip link in the root layout points at, and therefore the `id`
+ * every route's `main` has to carry.
+ *
+ * A constant rather than a literal repeated four times: the link lives in
+ * the layout and the targets live in the routes, so nothing but agreement
+ * on this string keeps the first control on the page from pointing at
+ * nothing.
+ */
+export const MAIN_ID = "conteudo";

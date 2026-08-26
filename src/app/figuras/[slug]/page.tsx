@@ -6,7 +6,7 @@ import { FIGURE_SLUGS, findFigure } from "@/content/figures";
 import { AudienceVerdict } from "@/components/audience-verdict";
 import { PanoramaVenn } from "@/components/panorama-venn";
 import { buttonClass } from "@/components/ui/button";
-import { OPEN_GRAPH_SITE } from "@/lib/site";
+import { MAIN_ID, OPEN_GRAPH_SITE } from "@/lib/site";
 
 export function generateStaticParams() {
   return FIGURE_SLUGS.map((slug) => ({ slug }));
@@ -75,7 +75,10 @@ export default async function FigurePage({
   const figure = copy(found.namespace);
 
   return (
-    <main className="mx-auto flex w-11/12 max-w-2xl flex-1 flex-col justify-center gap-8 px-6 py-24 text-[var(--foreground)] lg:w-10/12">
+    <main
+      id={MAIN_ID}
+      className="mx-auto flex w-11/12 max-w-2xl flex-1 flex-col justify-center gap-8 px-6 py-24 text-[var(--foreground)] lg:w-10/12"
+    >
       {/* An `h1` rather than the `p` this was: the eyebrow is the only
           words on the page that name what it holds, so a page whose whole
           content is a drawing had no heading at all. It is set in small

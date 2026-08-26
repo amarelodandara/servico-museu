@@ -9,6 +9,7 @@ import { DigestUnfold } from "@/components/digest-unfold";
 import { HeroShader } from "@/components/hero-shader";
 import { CollaborateNudge } from "@/components/collaborate-nudge";
 import { ResearchJsonLd } from "@/components/research-jsonld";
+import { MAIN_ID } from "@/lib/site";
 
 export default function DigestPage() {
   const t = copy("Digest");
@@ -23,7 +24,7 @@ export default function DigestPage() {
       {/* `main` spans the full width and each section opts into the reading
           column itself, so the carousel can simply be 100% wide instead of
           fighting its way out of a centered container. */}
-      <main className="flex flex-1 flex-col gap-6 pt-8 pb-16">
+      <main id={MAIN_ID} className="flex flex-1 flex-col gap-6 pt-8 pb-16">
         {/* The hero takes the first screen to itself and centres in what's
             left of it — 6rem covers the nav above plus `main`'s own top
             padding. `svh` rather than `vh` so the mobile browser chrome
@@ -44,7 +45,10 @@ export default function DigestPage() {
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
             <ScrollLink
               targetId="digest-content"
-              className={buttonClass({ variant: "primary", className: "w-fit" })}
+              className={buttonClass({
+                variant: "primary",
+                className: "w-fit",
+              })}
             >
               {t("readDigest")}
             </ScrollLink>
@@ -52,7 +56,10 @@ export default function DigestPage() {
             <a
               href="/academic.pdf"
               download
-              className={buttonClass({ variant: "secondary", className: "w-fit" })}
+              className={buttonClass({
+                variant: "secondary",
+                className: "w-fit",
+              })}
             >
               {t("downloadPdf")}
             </a>
@@ -69,9 +76,22 @@ export default function DigestPage() {
         <div className="mx-auto flex w-10/12 flex-col gap-6 px-6 mt-48">
           <SidenoteProvider>
             <div className="grid grid-cols-1 lg:grid-cols-[repeat(20,minmax(0,1fr))]">
+              {/* The digest takes focus when "Ler resumo" lands the scroll
+                  here, so the outline it suppresses has to be replaced
+                  rather than simply dropped — otherwise a keyboard reader
+                  following that link is moved somewhere the page never
+                  shows them. Written as the `outline` shorthand rather
+                  than Tailwind's `outline-*` scale on purpose: those
+                  resolve their style through `--tw-outline-style`, which
+                  `outline-none` pins to `none` for every state including
+                  this one. `offset-4` so the rule sits off the text rather
+                  than through it. */}
               <DigestUnfold
                 id="digest-content"
-                className="col-span-1 space-y-6 outline-none lg:col-span-8 lg:col-start-4"
+                className={
+                  "col-span-1 scroll-mt-24 space-y-6 [outline:none] lg:col-span-8 lg:col-start-4 " +
+                  "focus-visible:[outline:2px_solid_var(--accent)] focus-visible:[outline-offset:4px]"
+                }
               >
                 <div className="col-span-1 space-y-6 lg:col-span-8 text-center">
                   <p className="font-newsreader font-medium tracking-tight text-3xl text-balance text-gray-700">

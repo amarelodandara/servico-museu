@@ -164,7 +164,22 @@ export function GlossaryTerm({
           <div
             id={panelId}
             role="dialog"
-            aria-modal={open}
+            /*
+             * No `aria-modal`. It said one, and it is not one: focus is
+             * never moved into the panel, nothing traps Tab inside it, the
+             * page behind goes on scrolling, and `lib/modal-dialog.ts` —
+             * which supplies exactly those things for the two overlays
+             * that do claim it — is not used on this branch. Telling a
+             * screen reader the rest of the document is inert while a Tab
+             * walks straight back into it is worse than not claiming
+             * anything.
+             *
+             * A definition anchored to the word that raised it is a
+             * popover, not a dialogue: Escape closes it and focus returns
+             * to the term (see `close`), which is the whole contract this
+             * one actually keeps. The mobile branch is a real modal and
+             * gets the rest from Vaul.
+             */
             data-open={open}
             /* SAFETY: every field but the last is a real CSSProperties
                key, and React passes a `--`-prefixed key straight through to
@@ -192,7 +207,17 @@ export function GlossaryTerm({
             <Drawer.Overlay className="fixed inset-0 z-40 bg-neutral-900/40" />
             <Drawer.Content
               id={panelId}
-              className="fixed inset-x-0 bottom-0 z-50 rounded-t-lg border-t border-neutral-300 bg-[var(--background-start)] p-4 pb-8 text-sm outline-none dark:border-neutral-700"
+              /* The extra bottom padding was a flat `pb-8` — enough air on
+                 a phone with a bezel, and the definition's last line under
+                 the home indicator on one without. `max()` keeps the 2rem
+                 wherever there is no inset to clear, and the horizontal
+                 pair covers a landscape notch. */
+              className={
+                "fixed inset-x-0 bottom-0 z-50 overscroll-contain rounded-t-lg border-t border-neutral-300 " +
+                "bg-[var(--background-start)] p-4 " +
+                "pr-[max(1rem,env(safe-area-inset-right))] pb-[max(2rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] " +
+                "text-sm outline-none dark:border-neutral-700"
+              }
             >
               {/* Vaul draws the handle itself; the override is only to take
                   it off its own hardcoded grey and onto ours. Its injected

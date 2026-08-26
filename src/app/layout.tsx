@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { Neuton, Lato, Inter, Newsreader } from "next/font/google";
 import { Agentation } from "agentation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FrameMark } from "@/components/frame-mark";
 import { ColorPanel } from "@/components/color-panel";
-import { AUTHORS, OPEN_GRAPH_SITE, SITE_URL } from "@/lib/site";
+import { copy } from "@/lib/copy";
+import { AUTHORS, MAIN_ID, OPEN_GRAPH_SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const neuton = Neuton({
@@ -106,6 +108,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const t = copy("Chrome");
+
   return (
     <html
       lang="pt-BR"
@@ -134,6 +138,30 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
+        {/*
+          First thing in the document and invisible until it is focused,
+          which is the whole design: a keyboard reader lands on it before
+          the mark and the lamp, and everyone else never knows it is there.
+          Every route puts `MAIN_ID` on its own `main` — see `lib/site.ts`.
+
+          `focus` rather than `focus-visible`: this is only ever reached by
+          keyboard, so there is no pointer focus to hide from, and Safari
+          has historically not matched `:focus-visible` on a link tabbed to
+          — which would leave the control permanently invisible.
+        */}
+        <a
+          href={`#${MAIN_ID}`}
+          className={
+            "font-lato sr-only " +
+            "focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] " +
+            "focus:rounded-lg focus:bg-[var(--raise-plate)] focus:px-4 focus:py-2 focus:text-sm " +
+            "focus:text-[var(--foreground)] focus:shadow-[var(--shadow-higher)] " +
+            "focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent)]"
+          }
+        >
+          {t("skipToContent")}
+        </a>
+
         {/* Carries the page wash — it has to span the whole document, so
               it takes over the body's flex column rather than sitting
               inside it. */}
@@ -145,9 +173,23 @@ export default function RootLayout({
         >
           {/* The mark and the lamp, one at each end. The bar held only the
               lamp before, flush right; the mark is what gives the other
-              corner something to be. */}
-          <nav className="flex items-center justify-between px-6 py-4">
-            <FrameMark className="h-7 w-7" />
+              corner something to be.
+
+              The mark is a link home, which is also what makes this a `nav`
+              rather than a bar that merely claims to be one: it held a
+              decorative image and a theme toggle, and neither of those
+              navigates anywhere. From a figure page or the 404 it is the
+              way back that a reader will try first. */}
+          <nav
+            aria-label={t("home")}
+            className="flex items-center justify-between px-6 py-4"
+          >
+            <Link
+              href="/"
+              className="rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              <FrameMark className="h-7 w-7" />
+            </Link>
             <ThemeToggle />
           </nav>
 
