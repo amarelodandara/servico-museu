@@ -11,6 +11,9 @@ import { CollaborateNudge } from "@/components/collaborate-nudge";
 import { ResearchJsonLd } from "@/components/research-jsonld";
 import { MAIN_ID } from "@/lib/site";
 
+const DIGEST_WORD_COUNT = 500;
+const ACADEMIC_WORD_COUNT = 7000;
+
 export default function DigestPage() {
   const t = copy("Digest");
   return (
@@ -42,27 +45,49 @@ export default function DigestPage() {
             className="flex flex-wrap justify-center gap-4 sm:gap-6"
           />
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-            <ScrollLink
-              targetId="digest-content"
-              className={buttonClass({
-                variant: "primary",
-                className: "w-fit",
-              })}
-            >
-              {t("readDigest")}
-            </ScrollLink>
+          {/* Each button states the length of what it opens, so the choice
+              between the two is made before the click rather than after it.
+              Both numbers are stated, not measured: the academic PDF is
+              already submitted and cannot move, and the digest's is a round
+              number on purpose — a count that tracks the prose to the word
+              invites a reader to check it, and being out by ninety is worse
+              than being approximate deliberately. */}
+          <div className="flex flex-wrap items-start justify-center gap-x-6 gap-y-4">
+            <div className="flex flex-col items-center gap-1.5">
+              <ScrollLink
+                targetId="digest-content"
+                className={buttonClass({
+                  variant: "primary",
+                  className: "w-fit",
+                })}
+              >
+                {t("readDigest")}
+              </ScrollLink>
+              {/* Accent on the digest's count and neutral on the PDF's:
+                  the two sit side by side, and the colour is what says
+                  which of them the page would rather you read. */}
+              <span className="font-lato text-xs text-[var(--accent)]">
+                {DIGEST_WORD_COUNT.toLocaleString("pt-BR")}{" "}
+                {t("wordCountShort")}
+              </span>
+            </div>
 
-            <a
-              href="/academic.pdf"
-              download
-              className={buttonClass({
-                variant: "secondary",
-                className: "w-fit",
-              })}
-            >
-              {t("downloadPdf")}
-            </a>
+            <div className="flex flex-col items-center gap-1.5">
+              <a
+                href="/academic.pdf"
+                download
+                className={buttonClass({
+                  variant: "secondary",
+                  className: "w-fit",
+                })}
+              >
+                {t("downloadPdf")}
+              </a>
+              <span className="font-lato text-xs text-neutral-500 dark:text-neutral-400">
+                {ACADEMIC_WORD_COUNT.toLocaleString("pt-BR")}{" "}
+                {t("wordCountShort")}
+              </span>
+            </div>
           </div>
         </header>
 
