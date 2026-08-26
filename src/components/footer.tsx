@@ -51,7 +51,7 @@ export async function Footer() {
             screens, and without a limit here the title would straighten out
             into one very long line. ~44ch breaks both the Portuguese and the
             English title across two, and `text-balance` evens them out. */}
-        <p className="font-newsreader max-w-[44ch] text-3xl tracking-tight text-balance italic">
+        <p className="font-newsreader max-w-[44ch] text-2xl tracking-tight text-balance italic sm:text-3xl">
           {tDigest("title")}{" "}
           <span className="lowercase text-gray-500">
             {tDigest("titleSubtitle")}
@@ -60,10 +60,7 @@ export async function Footer() {
 
         {/* Extra air around the portrait row: at this size the frames need
             to read as a band of their own, not as another line of type. */}
-        <Contributors
-          className="my-6 flex flex-wrap justify-center gap-6"
-          textClassName="text-base"
-        />
+        <Contributors className="my-6 flex flex-wrap justify-center gap-4 sm:gap-6" />
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <ShareLink />

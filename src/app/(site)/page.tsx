@@ -29,8 +29,8 @@ export default function DigestPage() {
             left of it — 6rem covers the nav above plus `main`'s own top
             padding. `svh` rather than `vh` so the mobile browser chrome
             doesn't push the centre off the bottom of the screen. */}
-        <header className="relative mx-auto flex min-h-[calc(100svh-6rem)] w-10/12 max-w-3xl flex-col items-center justify-center gap-10 px-6 text-center">
-          <h1 className="font-newsreader font-medium tracking-tight text-4xl text-balance italic">
+        <header className="relative mx-auto flex min-h-[calc(100svh-6rem)] w-full max-w-3xl flex-col items-center justify-center gap-8 px-6 text-center sm:w-10/12 sm:gap-10">
+          <h1 className="font-newsreader font-medium tracking-tight text-2xl text-balance italic sm:text-3xl md:text-4xl">
             {t("title")}{" "}
             <span className="lowercase text-gray-500">
               {t("titleSubtitle")}
@@ -39,7 +39,7 @@ export default function DigestPage() {
 
           <Contributors
             showInstitution={false}
-            className="flex flex-wrap justify-center gap-6"
+            className="flex flex-wrap justify-center gap-4 sm:gap-6"
           />
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
@@ -73,7 +73,7 @@ export default function DigestPage() {
             in globals.css — occupies cols 12-17 (6 cols, 30%), three
             quarters of the reading column's width. */}
 
-        <div className="mx-auto flex w-10/12 flex-col gap-6 px-6 mt-48">
+        <div className="mx-auto mt-24 flex w-full flex-col gap-6 px-6 sm:mt-48 sm:w-10/12">
           <SidenoteProvider>
             <div className="grid grid-cols-1 lg:grid-cols-[repeat(20,minmax(0,1fr))]">
               {/* The digest takes focus when "Ler resumo" lands the scroll
@@ -94,7 +94,7 @@ export default function DigestPage() {
                 }
               >
                 <div className="col-span-1 space-y-6 lg:col-span-8 text-center">
-                  <p className="font-newsreader font-medium tracking-tight text-3xl text-balance text-gray-700">
+                  <p className="font-newsreader font-medium tracking-tight text-xl text-balance text-gray-700 sm:text-2xl md:text-3xl">
                     <span className="text-black">{t("title")}:</span>{" "}
                     {/* Same trick as the hero h1: the subtitle is stored
                         capitalised so it can stand alone, and lowercased

@@ -87,7 +87,7 @@ export function FramedArtwork({
 export function Contributors({
   className = "",
   showInstitution = true,
-  textClassName = "",
+  textClassName = "text-sm sm:text-base",
 }: {
   className?: string;
   showInstitution?: boolean;
@@ -102,7 +102,7 @@ export function Contributors({
           key={person.name}
           className="flex flex-col items-center space-y-2 text-center"
         >
-          <FramedArtwork>
+          <FramedArtwork className="aspect-[3/4] h-28 sm:h-40">
             <Image
               src={person.portrait}
               alt=""
@@ -127,7 +127,7 @@ export function Contributors({
            entry than a person, and a wider gap is a small, legible way to
            say so without a rule or a label. */
         <div className="ml-4 flex flex-col items-center space-y-2 text-center">
-          <FramedArtwork>
+          <FramedArtwork className="aspect-[3/4] h-28 sm:h-40">
             <Image
               src={uemgPhoto}
               alt={t("institutionAlt")}
