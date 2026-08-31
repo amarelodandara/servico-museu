@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { figureVar } from "@/lib/figure-palette";
 import { DownloadPngButton } from "@/components/download-png";
 import { ShareLink } from "@/components/share-link";
-import { FIGURES } from "@/content/figures";
+import { sharePath } from "@/content/figures";
 
 /**
  * The research-panorama Venn: museology ∩ service design ∩ information
@@ -268,7 +268,7 @@ export function PanoramaVenn() {
           labelKey="shareFigure"
           variant="ghost"
           size="sm"
-          path={FIGURES.panorama.path}
+          path={sharePath("panorama")}
         />
       </div>
     </figure>

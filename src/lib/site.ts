@@ -4,13 +4,24 @@ import { copy } from "@/lib/copy";
  * The site's own address, and the metadata that has to say the same thing
  * on every page.
  *
- * `SITE_URL` was written out three times — `layout.tsx`, `sitemap.ts` and
- * `robots.ts` each read the variable and each carried its own localhost
- * fallback. One copy, so a change to the fallback cannot reach two of the
- * three and leave the third pointing somewhere else.
+ * It was written out three times — `layout.tsx`, `sitemap.ts` and
+ * `robots.ts` each read the variable and each carried its own fallback. One
+ * copy, so a change cannot reach two of the three and leave the third
+ * pointing somewhere else.
+ *
+ * The fallback is production, not localhost. Every absolute URL the site
+ * emits is for somebody else to fetch — a crawler resolving `og:image`, a
+ * reader opening a link out of a chat — and none of them can reach a
+ * machine running `next dev`. A link copied off a dev server naming
+ * `localhost:3000` is not a link that is merely untested; it is a link that
+ * cannot work for whoever it was sent to, which is a worse failure than the
+ * one the localhost fallback was avoiding.
+ *
+ * `NEXT_PUBLIC_SITE_URL` still overrides it, for a preview deployment that
+ * wants to be previewed as itself.
  */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://servico-museu.vercel.app";
 
 /** The name the site calls itself, from the same string the hero prints. */
 export const SITE_NAME = copy("Digest")("title");

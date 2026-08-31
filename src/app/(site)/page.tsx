@@ -9,7 +9,65 @@ import { DigestUnfold } from "@/components/digest-unfold";
 import { HeroShader } from "@/components/hero-shader";
 import { CollaborateNudge } from "@/components/collaborate-nudge";
 import { ResearchJsonLd } from "@/components/research-jsonld";
-import { MAIN_ID } from "@/lib/site";
+import { MAIN_ID, OPEN_GRAPH_SITE } from "@/lib/site";
+import { FIGURE_PARAM, figureFromParam } from "@/content/figures";
+import type { Metadata } from "next";
+
+/**
+ * The digest's own card, unless the link was a shared figure.
+ *
+ * "Compartilhar dado" passes on this page — the research is the thing worth
+ * sending — with `?figura=` naming the drawing the reader was looking at.
+ * The page it opens is the same page either way; only the preview changes,
+ * so what lands in someone's chat is the figure they were sent and what
+ * they arrive at is the argument it belongs to.
+ *
+ * An unknown or missing parameter falls through to the file-convention
+ * image at `(site)/opengraph-image.tsx`, which is why the no-figure branch
+ * returns an empty object rather than an `openGraph` naming a default: an
+ * `openGraph` here at all would replace the parent's, and the convention
+ * fills in the image only where nothing else has claimed it.
+ */
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const figure = figureFromParam((await searchParams)[FIGURE_PARAM]);
+  if (!figure) return {};
+
+  /* The drawing's own alt text, which is already written and is the best
+     one line there is about what the figure says. It is the only thing on
+     the card that names the figure — title and description stay the site's
+     — so without it a preview that is entirely a picture describes itself
+     to a screen reader as the digest in general. */
+  const describe = copy(figure.namespace);
+  const images = [
+    {
+      url: `/og/${figure.slug}`,
+      width: 1200,
+      height: 630,
+      alt: describe(figure.namespace === "Audience" ? "alt" : "vennAlt"),
+    },
+  ];
+
+  return {
+    /*
+     * Spread back in because metadata merges shallowly: setting `openGraph`
+     * at all replaces the root layout's, so without these the locale and
+     * the site name would go missing from exactly the links most likely to
+     * be shared. Title and description are left out on purpose — they are
+     * filled in from the root, because this is the whole site being passed
+     * on and not a page about one figure.
+     */
+    openGraph: { ...OPEN_GRAPH_SITE, url: "/", images },
+
+    /* Named rather than left to fall back on `og:image`: X reads
+       `twitter:image` first, and a card with a figure in it earns the
+       large format. */
+    twitter: { card: "summary_large_image", images },
+  };
+}
 
 const DIGEST_WORD_COUNT = 500;
 const ACADEMIC_WORD_COUNT = 7000;

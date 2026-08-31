@@ -56,10 +56,10 @@ export const metadata: Metadata = {
   description: "Diretrizes de experiência para a instituição museo-educativa.",
 
   /*
-   * One address for the digest, so the tracking parameters a share picks up
-   * on the way out — LinkedIn appends its own — don't read as a separate
-   * page each. Every route sets this to `/`: see the figure routes, which
-   * are share targets rather than destinations of their own.
+   * One address for the digest, so the parameters a share picks up on the
+   * way out don't read as a separate page each — the tracking ones
+   * LinkedIn appends, and the site's own `?figura=`, which asks for a
+   * different preview of the same page and nothing more.
    */
   alternates: { canonical: "/" },
 

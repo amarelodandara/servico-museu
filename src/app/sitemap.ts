@@ -2,19 +2,16 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 /**
- * The digest, and nothing else.
+ * The digest, and nothing else — which is now the whole site.
  *
- * The two figure routes were listed here until they were given a canonical
- * of `/` — they exist so that passing a figure on passes on the figure,
- * not so that a search lands on one drawing with the argument it belongs to
- * a press away. Listing a page while its own head names a different address
- * as the real one asks a crawler to settle a contradiction; saying it once
- * is better. Sharing is untouched by this: a card is built from the tags on
- * the page a scraper fetched, and neither the sitemap nor the canonical
- * has any part in it.
+ * The two figures had routes of their own for a while and were listed here
+ * until they were given a canonical of `/`; they are gone entirely now, and
+ * a shared figure is this same address with a `?figura=` marker asking for
+ * a different preview. Nothing to list but `/`, and nothing that would want
+ * listing: a parameter that changes only a card is not a page.
  *
- * `academic.pdf` is deliberately absent for the same reason — a PDF that
- * ranks is a PDF that takes the reader past the site.
+ * `academic.pdf` is deliberately absent — a PDF that ranks is a PDF that
+ * takes the reader past the site.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [{ url: `${SITE_URL}/`, lastModified: new Date(), priority: 1 }];

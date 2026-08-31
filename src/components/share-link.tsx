@@ -1,6 +1,7 @@
 "use client";
 
 import { copy } from "@/lib/copy";
+import { SITE_URL } from "@/lib/site";
 import { useState } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { LabelSwap, SwapLabel } from "@/components/ui/label-swap";
@@ -42,9 +43,34 @@ export function ShareLink({
   };
 
   const share = async () => {
-    const url = window.location.origin + (path ?? window.location.pathname);
+    /*
+     * Built from `SITE_URL`, not from `window.location.origin`.
+     *
+     * The origin is wherever this copy of the page happens to be running,
+     * and on a dev server that is `http://localhost:3000` — so what a
+     * reader copied while the site was being worked on was an address only
+     * that machine could open. The share is always a link to the published
+     * site: it is being handed to somebody else, and the only address that
+     * means anything to them is the public one.
+     */
+    const url = new URL(path ?? window.location.pathname, SITE_URL).toString();
 
-    if (navigator.share) {
+    /* The native sheet, only where there is one worth showing.
+       `navigator.share` being defined was the whole test, and on a desktop
+       browser that defines it anyway the press came to nothing a reader
+       could see: the call resolves once the menu is done with, and both
+       ways out of it — shared, dismissed — return without a word, so the
+       one branch that says "Link copiado!" was never reached on the
+       machines most people read this on. A coarse pointer is the honest
+       question, because it asks whether this is the kind of device where
+       the sheet *is* how sharing is done. Everywhere else, copying is the
+       action, and it announces itself. */
+    const sheet =
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches &&
+      typeof navigator.share === "function" &&
+      (navigator.canShare?.({ url }) ?? true);
+
+    if (sheet) {
       try {
         await navigator.share({ url });
         return;

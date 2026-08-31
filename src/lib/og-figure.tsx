@@ -1,26 +1,21 @@
 import { ImageResponse } from "next/og";
 import { copy } from "@/lib/copy";
 import { figureLight } from "@/lib/figure-palette";
-import { FIGURE_SLUGS, findFigure } from "@/content/figures";
+import { findFigure, type FigureSlug } from "@/content/figures";
 
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-
-export function generateStaticParams() {
-  return FIGURE_SLUGS.map((slug) => ({ slug }));
-}
-
-/**
- * One alt for both, rather than a `generateImageMetadata` pair. The precise
- * description of each drawing is already on the page as its `description`,
- * which is what a reader's screen reader and a crawler both get; this is
- * the fallback for the image alone.
- */
-export const alt = "Um dado da pesquisa A serviço do museu";
+export const OG_SIZE = { width: 1200, height: 630 };
 
 /**
  * The preview a shared figure arrives as: the research's title along the
  * top, the figure below it.
+ *
+ * It lives here rather than in the route that serves it because the two are
+ * answerable to different things. The digest is what gets shared — a reader
+ * passing on the Venn is passing on the research, not a drawing that
+ * happens to be hosted somewhere — so the link is `/` with a `?figura=`
+ * marker on it, `(site)/page.tsx` reads that marker to name this image in
+ * its own `og:image`, and `og/[slug]` is the address it names. This file is
+ * the picture; that route is only where it can be fetched.
  *
  * Both figures are *rebuilt* here rather than reused, for the reason
  * `(site)/opengraph-image.tsx` already gives — `next/og` lays out flexbox
@@ -44,19 +39,13 @@ export const alt = "Um dado da pesquisa A serviço do museu";
  * child kills the renderer outright — the request dies with an empty reply
  * and no error page.
  */
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
+export function figureOgImage(slug: FigureSlug): ImageResponse {
   const t = copy("Figure");
 
   /* The banner named the audience card on both previews — a Venn diagram
      went out over WhatsApp calling itself "um dado da pesquisa". Each
      figure carries its own label now, lowercased where it runs on from the
-     title, the way the digest's subtitle is. `findFigure` is allowed to
-     miss; here it cannot, since the route prerenders from `FIGURE_SLUGS`. */
+     title, the way the digest's subtitle is. */
   const found = findFigure(slug);
   const figure = found ? copy(found.namespace)("figureLabel").toLowerCase() : "";
 
@@ -97,7 +86,7 @@ export default async function Image({
         </div>
       </div>
     ),
-    size,
+    OG_SIZE,
   );
 }
 

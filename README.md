@@ -34,8 +34,9 @@ enfeite e não são —
 
 - **notas laterais** que ficam ao lado do parágrafo em vez de no rodapé;
 - **glossário embutido**, para que nenhum termo da museologia exija uma aba nova;
-- **figuras com página própria**, para que passar uma adiante passe a figura e
-  não a home ([exemplo](https://servico-museu.vercel.app/figuras/panorama));
+- **figuras compartilháveis**, para que passar uma adiante passe a pesquisa
+  inteira com aquela figura no cartão do link
+  ([exemplo](https://servico-museu.vercel.app/?figura=panorama));
 - **busca de instituições**, para que um museu descubra em um campo de texto se
   está no escopo do estudo;
 - **tema claro e escuro**, resolvido antes da primeira pintura.
@@ -52,15 +53,18 @@ npm run build   # build de produção
 npm run lint    # eslint + oxlint
 ```
 
-Uma variável de ambiente, opcional em desenvolvimento e necessária em produção:
+Uma variável de ambiente, opcional em todo lugar:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://servico-museu.vercel.app
 ```
 
-É a partir dela que se resolvem as URLs absolutas dos cartões de compartilhamento,
-do `sitemap.xml` e do `robots.txt`. Sem ela tudo cai no `localhost:3000`, que
-serve ao `next dev` e a mais nada.
+É a partir dela que se resolvem as URLs absolutas — o link que o botão de
+compartilhar copia, os cartões de pré-visualização, o `sitemap.xml` e o
+`robots.txt`. Sem ela tudo cai no endereço de produção, e é isso que se quer:
+todo link absoluto do site é para outra pessoa abrir, e ninguém alcança um
+`localhost`. Defina-a apenas num preview que precise se anunciar como ele
+mesmo.
 
 ## Onde as coisas estão
 
