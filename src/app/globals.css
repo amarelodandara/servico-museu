@@ -97,6 +97,16 @@
   --dark-fig-card: #1c1c1c;
   --dark-fig-grid: #2e2e2e;
 
+  --dark-grid-mark: #d95926;
+
+  /*
+   * The grid-button crosshair mark. Same orange as the dataviz slot, but
+   * given its own token because its job is different: charts use --series-2
+   * to distinguish one series from another, this marks a position. When the
+   * palette pass reassigns the chart hues, this one should be free to stay.
+   */
+  --grid-mark: #eb6834;
+
   /* Same shapes, flipped: light hairlines catch the edge on dark. */
   --dark-shadow-hairline: 0 0 0 1px rgb(255 255 255 / 0.12);
   --dark-shadow-inset-frame:
@@ -163,6 +173,7 @@
   --fig-magenta: var(--dark-fig-magenta);
   --fig-card: var(--dark-fig-card);
   --fig-grid: var(--dark-fig-grid);
+  --grid-mark: var(--dark-grid-mark);
   --shadow-hairline: var(--dark-shadow-hairline);
   --shadow-inset-frame: var(--dark-shadow-inset-frame);
   --shadow-float: var(--dark-shadow-float);
@@ -182,6 +193,7 @@
     --fig-magenta: var(--dark-fig-magenta);
     --fig-card: var(--dark-fig-card);
     --fig-grid: var(--dark-fig-grid);
+    --grid-mark: var(--dark-grid-mark);
     --shadow-hairline: var(--dark-shadow-hairline);
     --shadow-inset-frame: var(--dark-shadow-inset-frame);
     --shadow-float: var(--dark-shadow-float);
@@ -425,6 +437,241 @@ body {
     .combobox-list {
       transform: none;
     }
+  }
+}
+
+/*
+ * Grid button. The button isn't a shape sitting on a page, it's a position
+ * plotted on one — a survey grid runs through it and dissipates outward, the
+ * way the rules on a map sheet fade off the edge of the printed area.
+ *
+ * Four layers, all decorative, all behind the button (`z-index: -1` inside
+ * the wrapper's own stacking context, so they sit above the page and below
+ * the label):
+ *
+ *   ::before  the resting grid — a tight fade, barely past the button's bulk
+ *   ::after   the reaching grid — same ruling, a far wider fade, held at
+ *             opacity 0 until the pointer arrives
+ *   cross ::before / ::after   the orange crosshair arms, horizontal and
+ *             vertical, scaled in from the button's centre
+ *
+ * The dissipation is a radial mask, not a shorter gradient: the ruling is
+ * uniform everywhere and only its *visibility* falls off with distance, so
+ * the near and far layers stay in register and can crossfade. `farthest-side`
+ * makes the mask an ellipse fitted to the layer box, which is much wider than
+ * it is tall — so the lines survive further out sideways than they do above
+ * and below, matching the button's own proportions.
+ *
+ * Hover reaches (opacity, plus the far layer settling from 0.96 to 1) and
+ * press blooms (the crosshair overshoots to 1.18, the far grid to 1.06).
+ * Everything animated here is opacity or transform.
+ */
+.grid-button {
+  /* Ruling: 1px lines every --grid-cell, in both axes. */
+  --grid-cell: 12px;
+  --grid-line: color-mix(in oklab, var(--foreground) 26%, transparent);
+
+  /* How far past the button each grid layer is allowed to extend. */
+  --grid-x: 96px;
+  --grid-y: 64px;
+
+  /* Crosshair reach past the button edge, and arm thickness. */
+  --grid-arm: 20px;
+  --grid-arm-width: 6px;
+
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+}
+
+.grid-button::before,
+.grid-button::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--grid-y) * -1) calc(var(--grid-x) * -1);
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--grid-line) 0 1px,
+      transparent 1px var(--grid-cell)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--grid-line) 0 1px,
+      transparent 1px var(--grid-cell)
+    );
+  /*
+   * Half a pixel back from centre in both axes, so the ruling is *centred*
+   * on the button's centre rather than starting there — that crossing is
+   * where the orange crosshair lands.
+   */
+  background-position: calc(50% - 0.5px) calc(50% - 0.5px);
+}
+
+.grid-button::before {
+  -webkit-mask-image: radial-gradient(
+    ellipse farthest-side at center,
+    #000 20%,
+    rgb(0 0 0 / 0.45) 46%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse farthest-side at center,
+    #000 20%,
+    rgb(0 0 0 / 0.45) 46%,
+    transparent 76%
+  );
+}
+
+.grid-button::after {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+  -webkit-mask-image: radial-gradient(
+    ellipse farthest-side at center,
+    #000 34%,
+    rgb(0 0 0 / 0.5) 68%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse farthest-side at center,
+    #000 34%,
+    rgb(0 0 0 / 0.5) 68%,
+    transparent 100%
+  );
+}
+
+.grid-button-cross {
+  position: absolute;
+  inset: calc(var(--grid-arm) * -1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.grid-button-cross::before,
+.grid-button-cross::after {
+  content: "";
+  position: absolute;
+  background-color: var(--grid-mark);
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+/* Horizontal arm: full width of the cross box, scaled out from centre. */
+.grid-button-cross::before {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: var(--grid-arm-width);
+  margin-top: calc(var(--grid-arm-width) / -2);
+  transform: scaleX(0.25);
+}
+
+/* Vertical arm. */
+.grid-button-cross::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--grid-arm-width);
+  margin-left: calc(var(--grid-arm-width) / -2);
+  transform: scaleY(0.25);
+}
+
+/*
+ * Hover is gated: on touch, `:hover` sticks after a tap and the grid would
+ * stay reached out with nothing pointing at it. Keyboard focus gets the same
+ * treatment ungated, since that's a real, deliberate arrival.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .grid-button:hover::after {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  .grid-button:hover .grid-button-cross::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .grid-button:hover .grid-button-cross::after {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.grid-button:focus-within::after {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+.grid-button:focus-within .grid-button-cross::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.grid-button:focus-within .grid-button-cross::after {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/*
+ * Press. `:active` matches ancestors of the activated element, so the
+ * wrapper picks up the button's press without a `:has()` or any JS. The
+ * button itself expands (press: "out" in button.ts) and the grid expands
+ * with it, so the whole plotted point reads as pushing outward at once.
+ */
+.grid-button:active::after {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.grid-button:active .grid-button-cross::before {
+  opacity: 1;
+  transform: scaleX(1.18);
+}
+
+.grid-button:active .grid-button-cross::after {
+  opacity: 1;
+  transform: scaleY(1.18);
+}
+
+/*
+ * Reduced motion keeps the whole idea — the grid still reaches, the
+ * crosshair still marks the button — and drops only the movement: arms sit
+ * at full length from the start and fade, the far grid never scales.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .grid-button::after,
+  .grid-button:hover::after,
+  .grid-button:focus-within::after,
+  .grid-button:active::after {
+    transform: none;
+  }
+
+  .grid-button-cross::before,
+  .grid-button:hover .grid-button-cross::before,
+  .grid-button:focus-within .grid-button-cross::before,
+  .grid-button:active .grid-button-cross::before {
+    transform: scaleX(1);
+  }
+
+  .grid-button-cross::after,
+  .grid-button:hover .grid-button-cross::after,
+  .grid-button:focus-within .grid-button-cross::after,
+  .grid-button:active .grid-button-cross::after {
+    transform: scaleY(1);
+  }
+
+  .grid-button::after,
+  .grid-button-cross::before,
+  .grid-button-cross::after {
+    transition-property: opacity;
   }
 }
 

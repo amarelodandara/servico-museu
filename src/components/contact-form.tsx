@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { buttonClass } from "@/components/ui/button";
+import { GridButton } from "@/components/ui/grid-button";
 import { LabelSwap, SwapLabel } from "@/components/ui/label-swap";
 
 type Status = "idle" | "sending" | "sent" | "not_configured" | "error";
@@ -74,19 +74,18 @@ export function ContactForm({ institution }: { institution?: string } = {}) {
       </label>
 
       <div className="flex items-center gap-4">
-        <button
+        <GridButton
           type="submit"
           disabled={status === "sending"}
-          className={buttonClass({
-            size: "lg",
-            className: "w-fit disabled:opacity-50",
-          })}
+          size="lg"
+          className="disabled:opacity-50"
+          wrapperClassName="w-fit"
         >
           <LabelSwap>
             <SwapLabel visible={status !== "sending"}>{t("send")}</SwapLabel>
             <SwapLabel visible={status === "sending"}>{t("sending")}</SwapLabel>
           </LabelSwap>
-        </button>
+        </GridButton>
 
         <p aria-live="polite" className="text-sm">
           {status === "sent" && (

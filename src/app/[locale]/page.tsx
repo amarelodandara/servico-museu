@@ -5,6 +5,7 @@ import { InstitutionCta } from "@/components/institution-cta";
 import ContentPtBR from "@/content/pt-BR/index.mdx";
 import ContentEn from "@/content/en/index.mdx";
 import { buttonClass } from "@/components/ui/button";
+import { GridFrame } from "@/components/ui/grid-button";
 import { ScrollLink } from "@/components/scroll-link";
 import { DigestUnfold } from "@/components/digest-unfold";
 import { ACADEMIC_WORD_COUNT, getDigestWordCount } from "@/lib/word-count";
@@ -46,12 +47,17 @@ export default function DigestPage() {
 
           <div className="flex flex-wrap items-start justify-center gap-x-6 gap-y-4">
             <div className="flex flex-col items-center gap-1.5">
-              <ScrollLink
-                targetId="digest-content"
-                className={buttonClass({ className: "w-fit" })}
-              >
-                {t("readDigest")}
-              </ScrollLink>
+              {/* Only this one gets the grid. The PDF download beside it
+                  stays plain: at ~96px of reach each, two grids this close
+                  would merge into a single field with no primary in it. */}
+              <GridFrame>
+                <ScrollLink
+                  targetId="digest-content"
+                  className={buttonClass({ press: "out", className: "w-fit" })}
+                >
+                  {t("readDigest")}
+                </ScrollLink>
+              </GridFrame>
               <span className="font-lato text-xs text-neutral-500 dark:text-neutral-400">
                 {digestWords.toLocaleString(locale)} {t("wordCountShort")}
               </span>
